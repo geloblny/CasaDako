@@ -40,285 +40,415 @@ partial class LandingForm
 
     private void InitializeComponent()
     {
-        this.components = new System.ComponentModel.Container();
-        this.content = new System.Windows.Forms.FlowLayoutPanel();
-        this.pnlNav = new System.Windows.Forms.Panel();
-        this.lblBrand = new System.Windows.Forms.Label();
-        this.flowNav = new System.Windows.Forms.FlowLayoutPanel();
-        this.btnHome = new System.Windows.Forms.Button();
-        this.btnDeals = new System.Windows.Forms.Button();
-        this.btnAdmin = new System.Windows.Forms.Button();
-        this.pnlHero = new System.Windows.Forms.Panel();
-        this.lblHeroName = new System.Windows.Forms.Label();
-        this.lblHeroLoc = new System.Windows.Forms.Label();
-        this.lblHeroTag = new System.Windows.Forms.Label();
-        this.btnHeroDeals = new System.Windows.Forms.Button();
-        this.lblAboutTitle = new System.Windows.Forms.Label();
-        this.lblAbout = new System.Windows.Forms.Label();
-        this.lblAmenTitle = new System.Windows.Forms.Label();
-        this.flowAmenities = new System.Windows.Forms.FlowLayoutPanel();
-        this.lblReviewTitle = new System.Windows.Forms.Label();
-        this.flowReviews = new System.Windows.Forms.FlowLayoutPanel();
-        this.flowActions = new System.Windows.Forms.FlowLayoutPanel();
-        this.btnWriteReview = new System.Windows.Forms.Button();
-        this.btnSendConcern = new System.Windows.Forms.Button();
-        this.lblContactTitle = new System.Windows.Forms.Label();
-        this.pnlContact = new System.Windows.Forms.Panel();
-        this.lblAddress = new System.Windows.Forms.Label();
-        this.lblPhone = new System.Windows.Forms.Label();
-        this.lblEmail = new System.Windows.Forms.Label();
-        this.lblHours = new System.Windows.Forms.Label();
-        this.SuspendLayout();
+        content = new FlowLayoutPanel();
+        pnlHero = new Panel();
+        lblHeroName = new Label();
+        lblHeroLoc = new Label();
+        lblHeroTag = new Label();
+        btnHeroDeals = new Button();
+        lblAboutTitle = new Label();
+        lblAbout = new Label();
+        lblAmenTitle = new Label();
+        flowAmenities = new FlowLayoutPanel();
+        lblReviewTitle = new Label();
+        flowReviews = new FlowLayoutPanel();
+        flowActions = new FlowLayoutPanel();
+        btnWriteReview = new Button();
+        btnSendConcern = new Button();
+        lblContactTitle = new Label();
+        pnlContact = new Panel();
+        lblAddress = new Label();
+        lblPhone = new Label();
+        lblEmail = new Label();
+        lblHours = new Label();
+        pnlNav = new Panel();
+        lblBrand = new Label();
+        flowNav = new FlowLayoutPanel();
+        btnHome = new Button();
+        btnDeals = new Button();
+        btnAdmin = new Button();
+        content.SuspendLayout();
+        pnlHero.SuspendLayout();
+        flowActions.SuspendLayout();
+        pnlContact.SuspendLayout();
+        pnlNav.SuspendLayout();
+        flowNav.SuspendLayout();
+        SuspendLayout();
+        // 
         // content
-        this.content.Name = "content";
-        this.content.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.content.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-        this.content.WrapContents = false;
-        this.content.AutoScroll = true;
-        this.content.BackColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.Controls.Add(this.content);
-        // pnlNav
-        this.pnlNav.Name = "pnlNav";
-        this.pnlNav.Dock = System.Windows.Forms.DockStyle.Top;
-        this.pnlNav.Height = 64;
-        this.pnlNav.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.Controls.Add(this.pnlNav);
-        // lblBrand
-        this.lblBrand.Name = "lblBrand";
-        this.lblBrand.Text = "🏔  Casa Dako";
-        this.lblBrand.AutoSize = true;
-        this.lblBrand.Location = new System.Drawing.Point(20, 14);
-        this.lblBrand.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-        this.lblBrand.ForeColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.lblBrand.BackColor = System.Drawing.Color.Transparent;
-        this.pnlNav.Controls.Add(this.lblBrand);
-        // flowNav
-        this.flowNav.Name = "flowNav";
-        this.flowNav.Dock = System.Windows.Forms.DockStyle.Right;
-        this.flowNav.Width = 470;
-        this.flowNav.Padding = new System.Windows.Forms.Padding(0, 13, 10, 0);
-        this.pnlNav.Controls.Add(this.flowNav);
-        // btnHome
-        this.btnHome.Name = "btnHome";
-        this.btnHome.Text = "Home";
-        this.btnHome.Size = new System.Drawing.Size(100, 38);
-        this.btnHome.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnHome.ForeColor = System.Drawing.Color.White;
-        this.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnHome.FlatAppearance.BorderSize = 0;
-        this.btnHome.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnHome.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnHome.UseVisualStyleBackColor = false;
-        this.flowNav.Controls.Add(this.btnHome);
-        // btnDeals
-        this.btnDeals.Name = "btnDeals";
-        this.btnDeals.Text = "See Deals";
-        this.btnDeals.Size = new System.Drawing.Size(130, 38);
-        this.btnDeals.BackColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.btnDeals.ForeColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnDeals.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnDeals.FlatAppearance.BorderSize = 0;
-        this.btnDeals.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnDeals.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnDeals.UseVisualStyleBackColor = false;
-        this.flowNav.Controls.Add(this.btnDeals);
-        // btnAdmin
-        this.btnAdmin.Name = "btnAdmin";
-        this.btnAdmin.Text = "Admin Login";
-        this.btnAdmin.Size = new System.Drawing.Size(130, 38);
-        this.btnAdmin.BackColor = System.Drawing.Color.FromArgb(121, 85, 61);
-        this.btnAdmin.ForeColor = System.Drawing.Color.White;
-        this.btnAdmin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnAdmin.FlatAppearance.BorderSize = 0;
-        this.btnAdmin.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnAdmin.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnAdmin.UseVisualStyleBackColor = false;
-        this.flowNav.Controls.Add(this.btnAdmin);
+        // 
+        content.AutoScroll = true;
+        content.BackColor = Color.FromArgb(245, 238, 220);
+        content.Controls.Add(pnlHero);
+        content.Controls.Add(lblAboutTitle);
+        content.Controls.Add(lblAbout);
+        content.Controls.Add(lblAmenTitle);
+        content.Controls.Add(flowAmenities);
+        content.Controls.Add(lblReviewTitle);
+        content.Controls.Add(flowReviews);
+        content.Controls.Add(flowActions);
+        content.Controls.Add(lblContactTitle);
+        content.Controls.Add(pnlContact);
+        content.Dock = DockStyle.Fill;
+        content.FlowDirection = FlowDirection.TopDown;
+        content.Location = new Point(0, 64);
+        content.Name = "content";
+        content.Size = new Size(1100, 685);
+        content.TabIndex = 0;
+        content.WrapContents = false;
+        // 
         // pnlHero
-        this.pnlHero.Name = "pnlHero";
-        this.pnlHero.Size = new System.Drawing.Size(1040, 260);
-        this.pnlHero.BackColor = System.Drawing.Color.FromArgb(24, 62, 40);
-        this.pnlHero.Margin = new System.Windows.Forms.Padding(24, 20, 0, 6);
-        this.content.Controls.Add(this.pnlHero);
+        // 
+        pnlHero.BackColor = Color.FromArgb(24, 62, 40);
+        pnlHero.Controls.Add(lblHeroName);
+        pnlHero.Controls.Add(lblHeroLoc);
+        pnlHero.Controls.Add(lblHeroTag);
+        pnlHero.Controls.Add(btnHeroDeals);
+        pnlHero.Location = new Point(24, 20);
+        pnlHero.Margin = new Padding(24, 20, 0, 6);
+        pnlHero.Name = "pnlHero";
+        pnlHero.Size = new Size(1040, 260);
+        pnlHero.TabIndex = 0;
+        // 
         // lblHeroName
-        this.lblHeroName.Name = "lblHeroName";
-        this.lblHeroName.Text = "Casa Dako";
-        this.lblHeroName.AutoSize = true;
-        this.lblHeroName.Location = new System.Drawing.Point(36, 50);
-        this.lblHeroName.Font = new System.Drawing.Font("Segoe UI", 46F, System.Drawing.FontStyle.Bold);
-        this.lblHeroName.ForeColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.lblHeroName.BackColor = System.Drawing.Color.Transparent;
-        this.pnlHero.Controls.Add(this.lblHeroName);
+        // 
+        lblHeroName.AutoSize = true;
+        lblHeroName.BackColor = Color.Transparent;
+        lblHeroName.Font = new Font("Segoe UI", 46F, FontStyle.Bold);
+        lblHeroName.ForeColor = Color.FromArgb(245, 238, 220);
+        lblHeroName.Location = new Point(36, 50);
+        lblHeroName.Name = "lblHeroName";
+        lblHeroName.Size = new Size(335, 84);
+        lblHeroName.TabIndex = 0;
+        lblHeroName.Text = "Casa Dako";
+        // 
         // lblHeroLoc
-        this.lblHeroLoc.Name = "lblHeroLoc";
-        this.lblHeroLoc.Text = "Mount Balagbag, Philippines";
-        this.lblHeroLoc.AutoSize = true;
-        this.lblHeroLoc.Location = new System.Drawing.Point(40, 140);
-        this.lblHeroLoc.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Regular);
-        this.lblHeroLoc.ForeColor = System.Drawing.Color.White;
-        this.lblHeroLoc.BackColor = System.Drawing.Color.Transparent;
-        this.pnlHero.Controls.Add(this.lblHeroLoc);
+        // 
+        lblHeroLoc.AutoSize = true;
+        lblHeroLoc.BackColor = Color.Transparent;
+        lblHeroLoc.Font = new Font("Segoe UI", 16F);
+        lblHeroLoc.ForeColor = Color.White;
+        lblHeroLoc.Location = new Point(40, 140);
+        lblHeroLoc.Name = "lblHeroLoc";
+        lblHeroLoc.Size = new Size(287, 30);
+        lblHeroLoc.TabIndex = 1;
+        lblHeroLoc.Text = "Mount Balagbag, Philippines";
+        // 
         // lblHeroTag
-        this.lblHeroTag.Name = "lblHeroTag";
-        this.lblHeroTag.Text = "Mountain air • Nature views • Camping • Family fun";
-        this.lblHeroTag.AutoSize = true;
-        this.lblHeroTag.Location = new System.Drawing.Point(42, 180);
-        this.lblHeroTag.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic);
-        this.lblHeroTag.ForeColor = System.Drawing.Color.FromArgb(232, 220, 190);
-        this.lblHeroTag.BackColor = System.Drawing.Color.Transparent;
-        this.pnlHero.Controls.Add(this.lblHeroTag);
+        // 
+        lblHeroTag.AutoSize = true;
+        lblHeroTag.BackColor = Color.Transparent;
+        lblHeroTag.Font = new Font("Segoe UI", 12F, FontStyle.Italic);
+        lblHeroTag.ForeColor = Color.FromArgb(232, 220, 190);
+        lblHeroTag.Location = new Point(42, 180);
+        lblHeroTag.Name = "lblHeroTag";
+        lblHeroTag.Size = new Size(371, 21);
+        lblHeroTag.TabIndex = 2;
+        lblHeroTag.Text = "Mountain air • Nature views • Camping • Family fun";
+        // 
         // btnHeroDeals
-        this.btnHeroDeals.Name = "btnHeroDeals";
-        this.btnHeroDeals.Text = "See Deals";
-        this.btnHeroDeals.Size = new System.Drawing.Size(140, 42);
-        this.btnHeroDeals.BackColor = System.Drawing.Color.FromArgb(121, 85, 61);
-        this.btnHeroDeals.ForeColor = System.Drawing.Color.White;
-        this.btnHeroDeals.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnHeroDeals.FlatAppearance.BorderSize = 0;
-        this.btnHeroDeals.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnHeroDeals.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnHeroDeals.UseVisualStyleBackColor = false;
-        this.btnHeroDeals.Location = new System.Drawing.Point(40, 212);
-        this.pnlHero.Controls.Add(this.btnHeroDeals);
+        // 
+        btnHeroDeals.BackColor = Color.FromArgb(121, 85, 61);
+        btnHeroDeals.Cursor = Cursors.Hand;
+        btnHeroDeals.FlatAppearance.BorderSize = 0;
+        btnHeroDeals.FlatStyle = FlatStyle.Flat;
+        btnHeroDeals.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnHeroDeals.ForeColor = Color.White;
+        btnHeroDeals.Location = new Point(40, 212);
+        btnHeroDeals.Name = "btnHeroDeals";
+        btnHeroDeals.Size = new Size(140, 42);
+        btnHeroDeals.TabIndex = 3;
+        btnHeroDeals.Text = "See Deals";
+        btnHeroDeals.UseVisualStyleBackColor = false;
+        // 
         // lblAboutTitle
-        this.lblAboutTitle.Name = "lblAboutTitle";
-        this.lblAboutTitle.Text = "About Us";
-        this.lblAboutTitle.AutoSize = true;
-        this.lblAboutTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-        this.lblAboutTitle.ForeColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.lblAboutTitle.Margin = new System.Windows.Forms.Padding(24, 18, 0, 6);
-        this.content.Controls.Add(this.lblAboutTitle);
+        // 
+        lblAboutTitle.AutoSize = true;
+        lblAboutTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+        lblAboutTitle.ForeColor = Color.FromArgb(34, 87, 56);
+        lblAboutTitle.Location = new Point(24, 304);
+        lblAboutTitle.Margin = new Padding(24, 18, 0, 6);
+        lblAboutTitle.Name = "lblAboutTitle";
+        lblAboutTitle.Size = new Size(120, 32);
+        lblAboutTitle.TabIndex = 1;
+        lblAboutTitle.Text = "About Us";
+        // 
         // lblAbout
-        this.lblAbout.Name = "lblAbout";
-        this.lblAbout.AutoSize = true;
-        this.lblAbout.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
-        this.lblAbout.ForeColor = System.Drawing.Color.FromArgb(50, 50, 45);
-        this.lblAbout.MaximumSize = new System.Drawing.Size(1000, 0);
-        this.lblAbout.Margin = new System.Windows.Forms.Padding(26, 0, 0, 0);
-        this.content.Controls.Add(this.lblAbout);
+        // 
+        lblAbout.AutoSize = true;
+        lblAbout.Font = new Font("Segoe UI", 11F);
+        lblAbout.ForeColor = Color.FromArgb(50, 50, 45);
+        lblAbout.Location = new Point(26, 342);
+        lblAbout.Margin = new Padding(26, 0, 0, 0);
+        lblAbout.MaximumSize = new Size(1000, 0);
+        lblAbout.Name = "lblAbout";
+        lblAbout.Size = new Size(0, 20);
+        lblAbout.TabIndex = 2;
+        // 
         // lblAmenTitle
-        this.lblAmenTitle.Name = "lblAmenTitle";
-        this.lblAmenTitle.Text = "Amenities";
-        this.lblAmenTitle.AutoSize = true;
-        this.lblAmenTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-        this.lblAmenTitle.ForeColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.lblAmenTitle.Margin = new System.Windows.Forms.Padding(24, 18, 0, 6);
-        this.content.Controls.Add(this.lblAmenTitle);
+        // 
+        lblAmenTitle.AutoSize = true;
+        lblAmenTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+        lblAmenTitle.ForeColor = Color.FromArgb(34, 87, 56);
+        lblAmenTitle.Location = new Point(24, 380);
+        lblAmenTitle.Margin = new Padding(24, 18, 0, 6);
+        lblAmenTitle.Name = "lblAmenTitle";
+        lblAmenTitle.Size = new Size(128, 32);
+        lblAmenTitle.TabIndex = 3;
+        lblAmenTitle.Text = "Amenities";
+        // 
         // flowAmenities
-        this.flowAmenities.Name = "flowAmenities";
-        this.flowAmenities.Margin = new System.Windows.Forms.Padding(24, 0, 0, 0);
-        this.flowAmenities.AutoSize = true;
-        this.flowAmenities.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-        this.flowAmenities.MaximumSize = new System.Drawing.Size(1040, 0);
-        this.flowAmenities.Size = new System.Drawing.Size(1040, 10);
-        this.flowAmenities.BackColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.content.Controls.Add(this.flowAmenities);
+        // 
+        flowAmenities.AutoSize = true;
+        flowAmenities.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        flowAmenities.BackColor = Color.FromArgb(245, 238, 220);
+        flowAmenities.Location = new Point(24, 418);
+        flowAmenities.Margin = new Padding(24, 0, 0, 0);
+        flowAmenities.MaximumSize = new Size(1040, 0);
+        flowAmenities.Name = "flowAmenities";
+        flowAmenities.Size = new Size(0, 0);
+        flowAmenities.TabIndex = 4;
+        // 
         // lblReviewTitle
-        this.lblReviewTitle.Name = "lblReviewTitle";
-        this.lblReviewTitle.Text = "Guest Reviews";
-        this.lblReviewTitle.AutoSize = true;
-        this.lblReviewTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-        this.lblReviewTitle.ForeColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.lblReviewTitle.Margin = new System.Windows.Forms.Padding(24, 18, 0, 6);
-        this.content.Controls.Add(this.lblReviewTitle);
+        // 
+        lblReviewTitle.AutoSize = true;
+        lblReviewTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+        lblReviewTitle.ForeColor = Color.FromArgb(34, 87, 56);
+        lblReviewTitle.Location = new Point(24, 436);
+        lblReviewTitle.Margin = new Padding(24, 18, 0, 6);
+        lblReviewTitle.Name = "lblReviewTitle";
+        lblReviewTitle.Size = new Size(177, 32);
+        lblReviewTitle.TabIndex = 5;
+        lblReviewTitle.Text = "Guest Reviews";
+        // 
         // flowReviews
-        this.flowReviews.Name = "flowReviews";
-        this.flowReviews.Margin = new System.Windows.Forms.Padding(24, 0, 0, 0);
-        this.flowReviews.AutoSize = true;
-        this.flowReviews.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-        this.flowReviews.MaximumSize = new System.Drawing.Size(1040, 0);
-        this.flowReviews.Size = new System.Drawing.Size(1040, 10);
-        this.flowReviews.BackColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.content.Controls.Add(this.flowReviews);
+        // 
+        flowReviews.AutoSize = true;
+        flowReviews.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        flowReviews.BackColor = Color.FromArgb(245, 238, 220);
+        flowReviews.Location = new Point(24, 474);
+        flowReviews.Margin = new Padding(24, 0, 0, 0);
+        flowReviews.MaximumSize = new Size(1040, 0);
+        flowReviews.Name = "flowReviews";
+        flowReviews.Size = new Size(0, 0);
+        flowReviews.TabIndex = 6;
+        // 
         // flowActions
-        this.flowActions.Name = "flowActions";
-        this.flowActions.Size = new System.Drawing.Size(1040, 54);
-        this.flowActions.Margin = new System.Windows.Forms.Padding(24, 0, 0, 0);
-        this.content.Controls.Add(this.flowActions);
+        // 
+        flowActions.Controls.Add(btnWriteReview);
+        flowActions.Controls.Add(btnSendConcern);
+        flowActions.Location = new Point(24, 474);
+        flowActions.Margin = new Padding(24, 0, 0, 0);
+        flowActions.Name = "flowActions";
+        flowActions.Size = new Size(1040, 54);
+        flowActions.TabIndex = 7;
+        // 
         // btnWriteReview
-        this.btnWriteReview.Name = "btnWriteReview";
-        this.btnWriteReview.Text = "✍ Write a Review";
-        this.btnWriteReview.Size = new System.Drawing.Size(170, 40);
-        this.btnWriteReview.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnWriteReview.ForeColor = System.Drawing.Color.White;
-        this.btnWriteReview.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnWriteReview.FlatAppearance.BorderSize = 0;
-        this.btnWriteReview.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnWriteReview.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnWriteReview.UseVisualStyleBackColor = false;
-        this.flowActions.Controls.Add(this.btnWriteReview);
+        // 
+        btnWriteReview.BackColor = Color.FromArgb(34, 87, 56);
+        btnWriteReview.Cursor = Cursors.Hand;
+        btnWriteReview.FlatAppearance.BorderSize = 0;
+        btnWriteReview.FlatStyle = FlatStyle.Flat;
+        btnWriteReview.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnWriteReview.ForeColor = Color.White;
+        btnWriteReview.Location = new Point(3, 3);
+        btnWriteReview.Name = "btnWriteReview";
+        btnWriteReview.Size = new Size(170, 40);
+        btnWriteReview.TabIndex = 0;
+        btnWriteReview.Text = "✍ Write a Review";
+        btnWriteReview.UseVisualStyleBackColor = false;
+        // 
         // btnSendConcern
-        this.btnSendConcern.Name = "btnSendConcern";
-        this.btnSendConcern.Text = "✉ Send a Concern";
-        this.btnSendConcern.Size = new System.Drawing.Size(170, 40);
-        this.btnSendConcern.BackColor = System.Drawing.Color.FromArgb(121, 85, 61);
-        this.btnSendConcern.ForeColor = System.Drawing.Color.White;
-        this.btnSendConcern.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnSendConcern.FlatAppearance.BorderSize = 0;
-        this.btnSendConcern.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnSendConcern.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnSendConcern.UseVisualStyleBackColor = false;
-        this.flowActions.Controls.Add(this.btnSendConcern);
+        // 
+        btnSendConcern.BackColor = Color.FromArgb(121, 85, 61);
+        btnSendConcern.Cursor = Cursors.Hand;
+        btnSendConcern.FlatAppearance.BorderSize = 0;
+        btnSendConcern.FlatStyle = FlatStyle.Flat;
+        btnSendConcern.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnSendConcern.ForeColor = Color.White;
+        btnSendConcern.Location = new Point(179, 3);
+        btnSendConcern.Name = "btnSendConcern";
+        btnSendConcern.Size = new Size(170, 40);
+        btnSendConcern.TabIndex = 1;
+        btnSendConcern.Text = "✉ Send a Concern";
+        btnSendConcern.UseVisualStyleBackColor = false;
+        // 
         // lblContactTitle
-        this.lblContactTitle.Name = "lblContactTitle";
-        this.lblContactTitle.Text = "Contact & Resort Details";
-        this.lblContactTitle.AutoSize = true;
-        this.lblContactTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-        this.lblContactTitle.ForeColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.lblContactTitle.Margin = new System.Windows.Forms.Padding(24, 18, 0, 6);
-        this.content.Controls.Add(this.lblContactTitle);
+        // 
+        lblContactTitle.AutoSize = true;
+        lblContactTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+        lblContactTitle.ForeColor = Color.FromArgb(34, 87, 56);
+        lblContactTitle.Location = new Point(24, 546);
+        lblContactTitle.Margin = new Padding(24, 18, 0, 6);
+        lblContactTitle.Name = "lblContactTitle";
+        lblContactTitle.Size = new Size(275, 32);
+        lblContactTitle.TabIndex = 8;
+        lblContactTitle.Text = "Contact & Resort Details";
+        // 
         // pnlContact
-        this.pnlContact.Name = "pnlContact";
-        this.pnlContact.Size = new System.Drawing.Size(1040, 150);
-        this.pnlContact.BackColor = System.Drawing.Color.White;
-        this.pnlContact.Margin = new System.Windows.Forms.Padding(24, 0, 0, 30);
-        this.content.Controls.Add(this.pnlContact);
+        // 
+        pnlContact.BackColor = Color.White;
+        pnlContact.Controls.Add(lblAddress);
+        pnlContact.Controls.Add(lblPhone);
+        pnlContact.Controls.Add(lblEmail);
+        pnlContact.Controls.Add(lblHours);
+        pnlContact.Location = new Point(24, 584);
+        pnlContact.Margin = new Padding(24, 0, 0, 30);
+        pnlContact.Name = "pnlContact";
+        pnlContact.Size = new Size(1040, 150);
+        pnlContact.TabIndex = 9;
+        // 
         // lblAddress
-        this.lblAddress.Name = "lblAddress";
-        this.lblAddress.Text = "Address";
-        this.lblAddress.AutoSize = true;
-        this.lblAddress.Location = new System.Drawing.Point(18, 14);
-        this.lblAddress.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
-        this.lblAddress.ForeColor = System.Drawing.Color.FromArgb(50, 50, 45);
-        this.lblAddress.BackColor = System.Drawing.Color.Transparent;
-        this.pnlContact.Controls.Add(this.lblAddress);
+        // 
+        lblAddress.AutoSize = true;
+        lblAddress.BackColor = Color.Transparent;
+        lblAddress.Font = new Font("Segoe UI", 11F);
+        lblAddress.ForeColor = Color.FromArgb(50, 50, 45);
+        lblAddress.Location = new Point(18, 14);
+        lblAddress.Name = "lblAddress";
+        lblAddress.Size = new Size(62, 20);
+        lblAddress.TabIndex = 0;
+        lblAddress.Text = "Address";
+        // 
         // lblPhone
-        this.lblPhone.Name = "lblPhone";
-        this.lblPhone.Text = "Phone";
-        this.lblPhone.AutoSize = true;
-        this.lblPhone.Location = new System.Drawing.Point(18, 46);
-        this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
-        this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(50, 50, 45);
-        this.lblPhone.BackColor = System.Drawing.Color.Transparent;
-        this.pnlContact.Controls.Add(this.lblPhone);
+        // 
+        lblPhone.AutoSize = true;
+        lblPhone.BackColor = Color.Transparent;
+        lblPhone.Font = new Font("Segoe UI", 11F);
+        lblPhone.ForeColor = Color.FromArgb(50, 50, 45);
+        lblPhone.Location = new Point(18, 46);
+        lblPhone.Name = "lblPhone";
+        lblPhone.Size = new Size(50, 20);
+        lblPhone.TabIndex = 1;
+        lblPhone.Text = "Phone";
+        // 
         // lblEmail
-        this.lblEmail.Name = "lblEmail";
-        this.lblEmail.Text = "Email";
-        this.lblEmail.AutoSize = true;
-        this.lblEmail.Location = new System.Drawing.Point(18, 78);
-        this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
-        this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(50, 50, 45);
-        this.lblEmail.BackColor = System.Drawing.Color.Transparent;
-        this.pnlContact.Controls.Add(this.lblEmail);
+        // 
+        lblEmail.AutoSize = true;
+        lblEmail.BackColor = Color.Transparent;
+        lblEmail.Font = new Font("Segoe UI", 11F);
+        lblEmail.ForeColor = Color.FromArgb(50, 50, 45);
+        lblEmail.Location = new Point(18, 78);
+        lblEmail.Name = "lblEmail";
+        lblEmail.Size = new Size(46, 20);
+        lblEmail.TabIndex = 2;
+        lblEmail.Text = "Email";
+        // 
         // lblHours
-        this.lblHours.Name = "lblHours";
-        this.lblHours.Text = "Hours";
-        this.lblHours.AutoSize = true;
-        this.lblHours.Location = new System.Drawing.Point(18, 110);
-        this.lblHours.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
-        this.lblHours.ForeColor = System.Drawing.Color.FromArgb(50, 50, 45);
-        this.lblHours.BackColor = System.Drawing.Color.Transparent;
-        this.pnlContact.Controls.Add(this.lblHours);
-        // self
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.ClientSize = new System.Drawing.Size(1100, 760);
-        this.Name = "LandingForm";
-        this.Text = "Casa Dako - Mount Balagbag";
-        this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.BackColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.MinimumSize = new System.Drawing.Size(1100, 600);
-        this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-        this.ResumeLayout(false);
-        this.PerformLayout();
+        // 
+        lblHours.AutoSize = true;
+        lblHours.BackColor = Color.Transparent;
+        lblHours.Font = new Font("Segoe UI", 11F);
+        lblHours.ForeColor = Color.FromArgb(50, 50, 45);
+        lblHours.Location = new Point(18, 110);
+        lblHours.Name = "lblHours";
+        lblHours.Size = new Size(48, 20);
+        lblHours.TabIndex = 3;
+        lblHours.Text = "Hours";
+        // 
+        // pnlNav
+        // 
+        pnlNav.BackColor = Color.FromArgb(34, 87, 56);
+        pnlNav.Controls.Add(lblBrand);
+        pnlNav.Controls.Add(flowNav);
+        pnlNav.Dock = DockStyle.Top;
+        pnlNav.Location = new Point(0, 0);
+        pnlNav.Name = "pnlNav";
+        pnlNav.Size = new Size(1100, 64);
+        pnlNav.TabIndex = 1;
+        // 
+        // lblBrand
+        // 
+        lblBrand.AutoSize = true;
+        lblBrand.BackColor = Color.Transparent;
+        lblBrand.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+        lblBrand.ForeColor = Color.FromArgb(245, 238, 220);
+        lblBrand.Location = new Point(20, 14);
+        lblBrand.Name = "lblBrand";
+        lblBrand.Size = new Size(180, 32);
+        lblBrand.TabIndex = 0;
+        lblBrand.Text = "🏔  Casa Dako";
+        // 
+        // flowNav
+        // 
+        flowNav.Controls.Add(btnHome);
+        flowNav.Controls.Add(btnDeals);
+        flowNav.Controls.Add(btnAdmin);
+        flowNav.Dock = DockStyle.Right;
+        flowNav.Location = new Point(630, 0);
+        flowNav.Name = "flowNav";
+        flowNav.Padding = new Padding(0, 13, 10, 0);
+        flowNav.Size = new Size(470, 64);
+        flowNav.TabIndex = 1;
+        // 
+        // btnHome
+        // 
+        btnHome.BackColor = Color.FromArgb(34, 87, 56);
+        btnHome.Cursor = Cursors.Hand;
+        btnHome.FlatAppearance.BorderSize = 0;
+        btnHome.FlatStyle = FlatStyle.Flat;
+        btnHome.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnHome.ForeColor = Color.White;
+        btnHome.Location = new Point(3, 16);
+        btnHome.Name = "btnHome";
+        btnHome.Size = new Size(100, 38);
+        btnHome.TabIndex = 0;
+        btnHome.Text = "Home";
+        btnHome.UseVisualStyleBackColor = false;
+        // 
+        // btnDeals
+        // 
+        btnDeals.BackColor = Color.FromArgb(245, 238, 220);
+        btnDeals.Cursor = Cursors.Hand;
+        btnDeals.FlatAppearance.BorderSize = 0;
+        btnDeals.FlatStyle = FlatStyle.Flat;
+        btnDeals.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnDeals.ForeColor = Color.FromArgb(34, 87, 56);
+        btnDeals.Location = new Point(109, 16);
+        btnDeals.Name = "btnDeals";
+        btnDeals.Size = new Size(130, 38);
+        btnDeals.TabIndex = 1;
+        btnDeals.Text = "See Deals →";
+        btnDeals.UseVisualStyleBackColor = false;
+        // 
+        // btnAdmin
+        // 
+        btnAdmin.BackColor = Color.FromArgb(121, 85, 61);
+        btnAdmin.Cursor = Cursors.Hand;
+        btnAdmin.FlatAppearance.BorderSize = 0;
+        btnAdmin.FlatStyle = FlatStyle.Flat;
+        btnAdmin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnAdmin.ForeColor = Color.White;
+        btnAdmin.Location = new Point(245, 16);
+        btnAdmin.Name = "btnAdmin";
+        btnAdmin.Size = new Size(130, 38);
+        btnAdmin.TabIndex = 2;
+        btnAdmin.Text = "Admin Login";
+        btnAdmin.UseVisualStyleBackColor = false;
+        // 
+        // LandingForm
+        // 
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(245, 238, 220);
+        ClientSize = new Size(1100, 749);
+        Controls.Add(content);
+        Controls.Add(pnlNav);
+        MinimumSize = new Size(1100, 600);
+        Name = "LandingForm";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "Casa Dako - Mount Balagbag";
+        WindowState = FormWindowState.Maximized;
+        content.ResumeLayout(false);
+        content.PerformLayout();
+        pnlHero.ResumeLayout(false);
+        pnlHero.PerformLayout();
+        flowActions.ResumeLayout(false);
+        pnlContact.ResumeLayout(false);
+        pnlContact.PerformLayout();
+        pnlNav.ResumeLayout(false);
+        pnlNav.PerformLayout();
+        flowNav.ResumeLayout(false);
+        ResumeLayout(false);
     }
 }
