@@ -9,7 +9,7 @@ namespace CasaDako.Pages;
 public partial class ConcernsPage : UserControl
 {
     readonly MongoContext db = MongoContext.Instance;
-
+    
     public ConcernsPage()
     {
         InitializeComponent();
