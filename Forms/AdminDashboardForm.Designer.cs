@@ -38,6 +38,14 @@ partial class AdminDashboardForm
         btnReviews = new Button();
         btnInfo = new Button();
         label1 = new Label();
+        label2 = new Label();
+        label3 = new Label();
+        label4 = new Label();
+        label5 = new Label();
+        label6 = new Label();
+        label7 = new Label();
+        label8 = new Label();
+        label9 = new Label();
         host.SuspendLayout();
         side.SuspendLayout();
         pnlLogout.SuspendLayout();
@@ -46,6 +54,14 @@ partial class AdminDashboardForm
         // host
         // 
         host.BackColor = Color.FromArgb(245, 238, 220);
+        host.Controls.Add(label9);
+        host.Controls.Add(label8);
+        host.Controls.Add(label7);
+        host.Controls.Add(label6);
+        host.Controls.Add(label5);
+        host.Controls.Add(label4);
+        host.Controls.Add(label3);
+        host.Controls.Add(label2);
         host.Controls.Add(label1);
         host.Dock = DockStyle.Fill;
         host.Location = new Point(230, 0);
@@ -230,6 +246,78 @@ partial class AdminDashboardForm
         label1.TabIndex = 0;
         label1.Text = "MON CHI ";
         // 
+        // label2
+        // 
+        label2.AutoSize = true;
+        label2.Location = new Point(514, 383);
+        label2.Name = "label2";
+        label2.Size = new Size(62, 15);
+        label2.TabIndex = 1;
+        label2.Text = "MON CHI ";
+        // 
+        // label3
+        // 
+        label3.AutoSize = true;
+        label3.Location = new Point(541, 181);
+        label3.Name = "label3";
+        label3.Size = new Size(62, 15);
+        label3.TabIndex = 2;
+        label3.Text = "MON CHI ";
+        // 
+        // label4
+        // 
+        label4.AutoSize = true;
+        label4.Location = new Point(272, 337);
+        label4.Name = "label4";
+        label4.Size = new Size(62, 15);
+        label4.TabIndex = 3;
+        label4.Text = "MON CHI ";
+        // 
+        // label5
+        // 
+        label5.AutoSize = true;
+        label5.Location = new Point(234, 129);
+        label5.Name = "label5";
+        label5.Size = new Size(62, 15);
+        label5.TabIndex = 4;
+        label5.Text = "MON CHI ";
+        // 
+        // label6
+        // 
+        label6.AutoSize = true;
+        label6.Location = new Point(524, 272);
+        label6.Name = "label6";
+        label6.Size = new Size(62, 15);
+        label6.TabIndex = 5;
+        label6.Text = "MON CHI ";
+        // 
+        // label7
+        // 
+        label7.AutoSize = true;
+        label7.Location = new Point(234, 233);
+        label7.Name = "label7";
+        label7.Size = new Size(62, 15);
+        label7.TabIndex = 6;
+        label7.Text = "MON CHI ";
+        // 
+        // label8
+        // 
+        label8.AutoSize = true;
+        label8.Location = new Point(416, 324);
+        label8.Name = "label8";
+        label8.Size = new Size(62, 15);
+        label8.TabIndex = 7;
+        label8.Text = "MON CHI ";
+        // 
+        // label9
+        // 
+        label9.AutoSize = true;
+        label9.Location = new Point(386, 152);
+        label9.Name = "label9";
+        label9.Size = new Size(62, 15);
+        label9.TabIndex = 8;
+        label9.Text = "MON CHI ";
+        // 
         // AdminDashboardForm
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -252,4 +340,12 @@ partial class AdminDashboardForm
     }
 
     private Label label1;
+    private Label label9;
+    private Label label8;
+    private Label label7;
+    private Label label6;
+    private Label label5;
+    private Label label4;
+    private Label label3;
+    private Label label2;
 }
