@@ -1,0 +1,51 @@
+using System.Data;
+using CasaDako.Database;
+using CasaDako.Helpers;
+using CasaDako.Models;
+using MongoDB.Bson;
+
+namespace CasaDako.Pages;
+
+public partial class InfoPage : UserControl
+{
+    readonly MongoContext db = MongoContext.Instance;
+    ResortInfo info;
+
+    public InfoPage()
+    {
+        InitializeComponent();
+        Theme.StyleGrid(gridAmen);
+        foreach (var b in new[] { btnBrowse, btnSaveInfo, btnAddAmen, btnEditAmen, btnDelAmen, btnToggleAmen }) Theme.Round(b, 10);
+
+        info = db.Info.All().FirstOrDefault() ?? new ResortInfo();
+        txtDesc.Text = info.Description; txtLoc.Text = info.Location; txtAddr.Text = info.Address;
+        txtPhone.Text = info.Phone; txtEmail.Text = info.Email; txtHours.Text = info.Hours; txtImg.Text = info.HeroImagePath;
+
+        btnBrowse.Click += (s, e) => { using var d = new OpenFileDialog { Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp" }; if (d.ShowDialog() == DialogResult.OK) txtImg.Text = d.FileName; };
+        btnSaveInfo.Click += (s, e) => SaveInfo();
+        btnAddAmen.Click += (s, e) => { var v = Theme.Prompt("Add Amenity", ("Name", "", false), ("Icon (emoji)", "✔", false)); if (v != null && v[0] != "") { db.Amenities.Insert(new Amenity { Name = v[0], Icon = v[1] == "" ? "✔" : v[1] }); LoadAmenities(); } };
+        btnEditAmen.Click += (s, e) => { var a = Sel(); if (a == null) return; var v = Theme.Prompt("Edit Amenity", ("Name", a.Name, false), ("Icon (emoji)", a.Icon, false)); if (v != null && v[0] != "") { a.Name = v[0]; a.Icon = v[1]; db.Amenities.Update(a); LoadAmenities(); } };
+        btnDelAmen.Click += (s, e) => { var a = Sel(); if (a != null && Theme.Confirm("Delete this amenity?")) { db.Amenities.Delete(a.Id); LoadAmenities(); } };
+        btnToggleAmen.Click += (s, e) => { var a = Sel(); if (a != null) { a.IsActive = !a.IsActive; db.Amenities.Update(a); LoadAmenities(); } };
+        LoadAmenities();
+    }
+
+    void SaveInfo()
+    {
+        if (txtDesc.Text.Trim() == "" || txtLoc.Text.Trim() == "") { Theme.Error("Description and location are required."); return; }
+        info.Description = txtDesc.Text.Trim(); info.Location = txtLoc.Text.Trim(); info.Address = txtAddr.Text.Trim();
+        info.Phone = txtPhone.Text.Trim(); info.Email = txtEmail.Text.Trim(); info.Hours = txtHours.Text.Trim(); info.HeroImagePath = txtImg.Text.Trim();
+        if (info.Id == ObjectId.Empty) db.Info.Insert(info); else db.Info.Update(info);
+        Theme.Info("Resort information saved.");
+    }
+
+    void LoadAmenities()
+    {
+        var t = new DataTable();
+        foreach (var c in new[] { "Id", "Icon", "Amenity", "Active" }) t.Columns.Add(c);
+        foreach (var a in db.Amenities.All()) t.Rows.Add(a.Id.ToString(), a.Icon, a.Name, a.IsActive ? "Yes" : "No");
+        Theme.Bind(gridAmen, t);
+    }
+
+    Amenity Sel() { var id = Theme.SelectedId(gridAmen); if (id == null) { Theme.Error("Select an amenity first."); return null; } return db.Amenities.Get(ObjectId.Parse(id)); }
+}
