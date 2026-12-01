@@ -51,4 +51,9 @@ public partial class DealsForm : Form
         }
         catch (Exception ex) { Theme.Error("Could not load deals: " + ex.Message); }
     }
+
+    private void btnBack_Click(object sender, EventArgs e)
+    {
+
+    }
 }

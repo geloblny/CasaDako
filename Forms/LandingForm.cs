@@ -12,9 +12,9 @@ public partial class LandingForm : Form
     public LandingForm()
     {
         InitializeComponent();
-        foreach (var b in new[] { btnHome, btnDeals, btnAdmin, btnHeroDeals, btnWriteReview, btnSendConcern }) Theme.Round(b, 10);
+        foreach (var b in new[] { btnDeals, btnAdmin, btnHeroDeals, btnWriteReview, btnSendConcern }) Theme.Round(b, 10);
         Theme.Round(pnlHero, 18); Theme.Round(pnlContact, 14);
-        btnHome.Click += (s, e) => { Reload(); content.AutoScrollPosition = new Point(0, 0); };
+        //btnHome.Click += (s, e) => { Reload(); content.AutoScrollPosition = new Point(0, 0); };
         btnDeals.Click += (s, e) => OpenDeals();
         btnHeroDeals.Click += (s, e) => OpenDeals();
         btnAdmin.Click += (s, e) => OpenAdmin();
@@ -78,4 +78,5 @@ public partial class LandingForm : Form
         try { db.Concerns.Insert(new CustomerConcern { CustomerName = v[0], Email = v[1], Phone = v[2], Subject = v[3], Message = v[4] }); Theme.Info("Your concern was sent. We'll get back to you soon!"); }
         catch (Exception ex) { Theme.Error("Could not send: " + ex.Message); }
     }
+
 }
