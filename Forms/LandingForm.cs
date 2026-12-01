@@ -76,21 +76,62 @@ public partial class LandingForm : Form
 
     void WriteReview()
     {
-        var v = Theme.Prompt("Write a Review", ("Your name", "", false), ("Rating (1-5)", "5", false), ("Your review", "", true));
+        var v = Theme.Prompt("Write a Review",
+            ("Your name", "", false),
+            ("Post anonymously? (yes/no)", "no", false),
+            ("Rating (1-5)", "5", false),
+            ("Your review", "", true));
         if (v == null) return;
-        if (v[0].Length < 2 || v[2].Length < 3) { Theme.Error("Please enter your name and a review."); return; }
-        if (!int.TryParse(v[1], out int rating) || rating < 1 || rating > 5) { Theme.Error("Rating must be a number from 1 to 5."); return; }
-        try { db.Reviews.Insert(new Review { CustomerName = v[0], Rating = rating, Comment = v[2] }); Theme.Info("Thank you for your review!"); Reload(); }
+        string answer = v[1].Trim().ToLower();
+        if (answer != "yes" && answer != "no")
+        {
+            Theme.Error("Please type only \"yes\" or \"no\" in the anonymous question.");
+            return;
+        }
+        if (v[0].Length < 2 || v[3].Length < 3) { Theme.Error("Please valid name and a review."); return; }
+        if (!v[1].Trim().ToLower().StartsWith("y") && v[0].Length < 2) { Theme.Error("Please enter a valid name or choose to post anonymously."); return; }
+
+        if (!int.TryParse(v[2], out int rating) || rating < 1 || rating > 5) { Theme.Error("Rating must be a number from 1 to 5."); return; }
+        bool anonymous = answer == "yes";
+        try
+        {
+            db.Reviews.Insert(new Review { CustomerName = v[0], IsAnonymous = anonymous, Rating = rating, Comment = v[3] });
+            Theme.Info("Thank you for your review!");
+            Reload();
+        }
         catch (Exception ex) { Theme.Error("Could not save review: " + ex.Message); }
     }
 
     void SendConcern()
     {
-        var v = Theme.Prompt("Send a Concern / Inquiry", ("Full name", "", false), ("Email address", "", false), ("Contact number", "", false), ("Subject", "", false), ("Message", "", true));
+        var v = Theme.Prompt("Send a Concern / Inquiry",
+            ("Full name", "", false), ("Email address", "", false), ("Contact number", "", false),
+            ("Subject", "", false), ("Message", "", true));
         if (v == null) return;
+
+        string name = v[0], email = v[1], phone = v[2];
+
+        // nothing may be left blank
         if (v.Any(x => x.Length == 0)) { Theme.Error("Please fill in all fields."); return; }
-        if (!System.Text.RegularExpressions.Regex.IsMatch(v[1], @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) { Theme.Error("Please enter a valid email."); return; }
-        try { db.Concerns.Insert(new CustomerConcern { CustomerName = v[0], Email = v[1], Phone = v[2], Subject = v[3], Message = v[4] }); Theme.Info("Your concern was sent. We'll get back to you soon!"); }
+
+        // full name: letters and spaces only
+        if (!System.Text.RegularExpressions.Regex.IsMatch(name, @"^\p{L}+( \p{L}+)*$"))
+        { Theme.Error("Full name must contain letters and spaces only (no numbers or symbols)."); return; }
+
+        // email: name + @gmail.com only
+        if (!System.Text.RegularExpressions.Regex.IsMatch(email, @"^[A-Za-z0-9._%+-]+@gmail\.com$",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        { Theme.Error("Please enter a valid Gmail address (example: juan@gmail.com)."); return; }
+
+        // contact number: digits only, 7 to 15 characters
+        if (!System.Text.RegularExpressions.Regex.IsMatch(phone, @"^\d{7,15}$"))
+        { Theme.Error("Contact number must be numbers only, 7 to 15 digits."); return; }
+
+        try
+        {
+            db.Concerns.Insert(new CustomerConcern { CustomerName = name, Email = email, Phone = phone, Subject = v[3], Message = v[4] });
+            Theme.Info("Your concern was sent. We'll get back to you soon!");
+        }
         catch (Exception ex) { Theme.Error("Could not send: " + ex.Message); }
     }
 

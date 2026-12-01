@@ -126,6 +126,7 @@ partial class AccommodationCard
         btnBook.BackColor = Color.FromArgb(34, 87, 56);
         btnBook.Cursor = Cursors.Hand;
         btnBook.FlatAppearance.BorderSize = 0;
+        btnBook.FlatAppearance.MouseOverBackColor = Color.DarkGreen;
         btnBook.FlatStyle = FlatStyle.Flat;
         btnBook.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
         btnBook.ForeColor = Color.White;
@@ -140,7 +141,7 @@ partial class AccommodationCard
         // 
         lblLeft.AutoSize = true;
         lblLeft.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        lblLeft.Location = new Point(14, 262);
+        lblLeft.Location = new Point(14, 270);
         lblLeft.Name = "lblLeft";
         lblLeft.Size = new Size(67, 15);
         lblLeft.TabIndex = 9;
@@ -150,6 +151,7 @@ partial class AccommodationCard
         // 
         btnAmenities.BackColor = Color.Beige;
         btnAmenities.FlatAppearance.BorderSize = 0;
+        btnAmenities.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
         btnAmenities.FlatStyle = FlatStyle.Flat;
         btnAmenities.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
         btnAmenities.Location = new Point(14, 340);

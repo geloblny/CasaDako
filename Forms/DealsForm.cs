@@ -30,7 +30,7 @@ public partial class DealsForm : Form
             lblPromos.Text = string.Join("\n", deals.Select(d => $"🎁  {d.Title}: {d.DiscountPercent:0.##}% off {(d.Category == "" ? "all bookings" : d.Category)}. {d.Description}"));
 
             // entrance fee (PerPerson) is NOT shown as a bookable card
-            var all = db.Accommodations.Where(x => x.IsActive && x.PriceMode != "PerPerson").OrderBy(x => x.SortOrder).ToList();
+            var all = db.Accommodations.Where(x => x.IsActive && x.PriceMode != "PerPerson" && !x.IsAddOn).OrderBy(x => x.SortOrder).ToList();
             foreach (var cat in all.Select(x => x.Category).Distinct())
             {
                 body.Controls.Add(new Label { Text = cat, AutoSize = true, Font = Theme.F(17, FontStyle.Bold), ForeColor = Theme.Forest, Margin = new Padding(22, 18, 0, 6) });
