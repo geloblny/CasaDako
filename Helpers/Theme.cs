@@ -98,6 +98,23 @@ public static class Theme
         return null;
     }
 
+    /// <summary>Opens a file picker, copies the photo into Resources\Photos and returns its relative path.</summary>
+    public static string PickImage()
+    {
+        using var d = new OpenFileDialog { Title = "Choose a photo", Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp" };
+        if (d.ShowDialog() != DialogResult.OK) return null;
+        try
+        {
+            string dir = Path.Combine(AppContext.BaseDirectory, "Resources", "Photos");
+            Directory.CreateDirectory(dir);
+            string name = Path.GetFileName(d.FileName), dest = Path.Combine(dir, name);
+            if (!string.Equals(Path.GetFullPath(d.FileName), Path.GetFullPath(dest), StringComparison.OrdinalIgnoreCase))
+                File.Copy(d.FileName, dest, true);
+            return Path.Combine("Resources", "Photos", name);
+        }
+        catch { return d.FileName; }
+    }
+
     public static Image Placeholder(string emoji, int w, int h)
     {
         var bmp = new Bitmap(w, h);
@@ -113,7 +130,7 @@ public static class Theme
     public static void Error(string m, string t = "Casa Dako") => MessageBox.Show(m, t, MessageBoxButtons.OK, MessageBoxIcon.Warning);
     public static bool Confirm(string m) => MessageBox.Show(m, "Casa Dako", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
 
-    /// <summary>Generic input dialog. Returns null if cancelled.</summary>
+    /// <summary>Generic input dialog. Returns null if cancelled. A field labelled "Image path..." gets a Browse button.</summary>
     public static string[] Prompt(string title, params (string label, string value, bool multi)[] fields)
     {
         var f = new Form { Text = title, StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false, BackColor = Beige, Font = F(10) };
@@ -121,8 +138,17 @@ public static class Theme
         foreach (var (label, value, multi) in fields)
         {
             f.Controls.Add(Lbl(label, 9.5f, FontStyle.Bold, Forest, 16, y));
-            var t = Txt(16, y + 22, 440, multi, multi ? 70 : 27); t.Text = value ?? "";
-            f.Controls.Add(t); boxes.Add(t); y += multi ? 105 : 58;
+            bool isImg = label.StartsWith("Image path", StringComparison.OrdinalIgnoreCase);
+            var t = Txt(16, y + 22, isImg ? 340 : 440, multi, multi ? 70 : 27); t.Text = value ?? "";
+            f.Controls.Add(t); boxes.Add(t);
+            if (isImg)
+            {
+                var br = Btn("Browse...", Forest, Color.White, 90, 27);
+                br.Font = F(9, FontStyle.Bold); br.Left = 366; br.Top = y + 22;
+                br.Click += (s, e) => { var p = PickImage(); if (p != null) t.Text = p; };
+                f.Controls.Add(br);
+            }
+            y += multi ? 105 : 58;
         }
         var ok = Btn("Save", Forest, Color.White, 100, 36); ok.Left = 250; ok.Top = y + 5; ok.DialogResult = DialogResult.OK;
         var cancel = Btn("Cancel", Brown, Color.White, 100, 36); cancel.Left = 356; cancel.Top = y + 5; cancel.DialogResult = DialogResult.Cancel;

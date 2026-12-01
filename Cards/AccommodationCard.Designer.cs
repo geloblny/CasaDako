@@ -15,9 +15,6 @@ partial class AccommodationCard
     private System.Windows.Forms.Label lblDesc;
     private System.Windows.Forms.Label lblDetails;
     private System.Windows.Forms.Label lblPrice;
-    private System.Windows.Forms.Label lblQtyText;
-    private System.Windows.Forms.NumericUpDown numQty;
-    private System.Windows.Forms.Label lblEst;
     private System.Windows.Forms.Button btnBook;
 
     private void InitializeComponent()
@@ -27,14 +24,10 @@ partial class AccommodationCard
         lblDesc = new Label();
         lblDetails = new Label();
         lblPrice = new Label();
-        lblQtyText = new Label();
-        numQty = new NumericUpDown();
-        lblEst = new Label();
         btnBook = new Button();
         lblLeft = new Label();
         btnAmenities = new Button();
         ((System.ComponentModel.ISupportInitialize)pbPhoto).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)numQty).BeginInit();
         SuspendLayout();
         // 
         // pbPhoto
@@ -42,7 +35,7 @@ partial class AccommodationCard
         pbPhoto.BackColor = Color.FromArgb(232, 220, 190);
         pbPhoto.Location = new Point(0, 0);
         pbPhoto.Name = "pbPhoto";
-        pbPhoto.Size = new Size(340, 120);
+        pbPhoto.Size = new Size(340, 232);
         pbPhoto.SizeMode = PictureBoxSizeMode.Zoom;
         pbPhoto.TabIndex = 0;
         pbPhoto.TabStop = false;
@@ -53,7 +46,7 @@ partial class AccommodationCard
         lblName.BackColor = Color.Transparent;
         lblName.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
         lblName.ForeColor = Color.FromArgb(34, 87, 56);
-        lblName.Location = new Point(14, 128);
+        lblName.Location = new Point(19, 244);
         lblName.Name = "lblName";
         lblName.Size = new Size(62, 25);
         lblName.TabIndex = 1;
@@ -83,43 +76,11 @@ partial class AccommodationCard
         lblPrice.BackColor = Color.Transparent;
         lblPrice.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
         lblPrice.ForeColor = Color.FromArgb(121, 85, 61);
-        lblPrice.Location = new Point(14, 234);
+        lblPrice.Location = new Point(14, 282);
         lblPrice.Name = "lblPrice";
         lblPrice.Size = new Size(67, 31);
         lblPrice.TabIndex = 4;
         lblPrice.Text = "Price";
-        // 
-        // lblQtyText
-        // 
-        lblQtyText.AutoSize = true;
-        lblQtyText.BackColor = Color.Transparent;
-        lblQtyText.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        lblQtyText.ForeColor = Color.FromArgb(50, 50, 45);
-        lblQtyText.Location = new Point(14, 298);
-        lblQtyText.Name = "lblQtyText";
-        lblQtyText.Size = new Size(33, 19);
-        lblQtyText.TabIndex = 5;
-        lblQtyText.Text = "Qty";
-        // 
-        // numQty
-        // 
-        numQty.Font = new Font("Segoe UI", 10F);
-        numQty.Location = new Point(60, 298);
-        numQty.Name = "numQty";
-        numQty.Size = new Size(70, 25);
-        numQty.TabIndex = 6;
-        // 
-        // lblEst
-        // 
-        lblEst.AutoSize = true;
-        lblEst.BackColor = Color.Transparent;
-        lblEst.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-        lblEst.ForeColor = Color.FromArgb(34, 87, 56);
-        lblEst.Location = new Point(150, 302);
-        lblEst.Name = "lblEst";
-        lblEst.Size = new Size(66, 19);
-        lblEst.TabIndex = 7;
-        lblEst.Text = "Est. total";
         // 
         // btnBook
         // 
@@ -140,7 +101,7 @@ partial class AccommodationCard
         // 
         lblLeft.AutoSize = true;
         lblLeft.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        lblLeft.Location = new Point(14, 262);
+        lblLeft.Location = new Point(14, 313);
         lblLeft.Name = "lblLeft";
         lblLeft.Size = new Size(67, 15);
         lblLeft.TabIndex = 9;
@@ -170,14 +131,10 @@ partial class AccommodationCard
         Controls.Add(lblDesc);
         Controls.Add(lblDetails);
         Controls.Add(lblPrice);
-        Controls.Add(lblQtyText);
-        Controls.Add(numQty);
-        Controls.Add(lblEst);
         Controls.Add(btnBook);
         Name = "AccommodationCard";
         Size = new Size(340, 430);
         ((System.ComponentModel.ISupportInitialize)pbPhoto).EndInit();
-        ((System.ComponentModel.ISupportInitialize)numQty).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
