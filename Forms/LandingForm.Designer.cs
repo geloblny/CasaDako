@@ -15,7 +15,6 @@ partial class LandingForm
     private System.Windows.Forms.Label lblBrand;
     private System.Windows.Forms.FlowLayoutPanel flowNav;
     private System.Windows.Forms.Button btnHome;
-    private System.Windows.Forms.Button btnDeals;
     private System.Windows.Forms.Button btnAdmin;
     private System.Windows.Forms.Panel pnlHero;
     private System.Windows.Forms.Label lblHeroName;
@@ -65,7 +64,6 @@ partial class LandingForm
         lblBrand = new Label();
         flowNav = new FlowLayoutPanel();
         btnHome = new Button();
-        btnDeals = new Button();
         btnAdmin = new Button();
         content.SuspendLayout();
         pnlHero.SuspendLayout();
@@ -148,17 +146,18 @@ partial class LandingForm
         // 
         // btnHeroDeals
         // 
-        btnHeroDeals.BackColor = Color.FromArgb(121, 85, 61);
+        btnHeroDeals.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        btnHeroDeals.BackColor = Color.FromArgb(255, 224, 192);
         btnHeroDeals.Cursor = Cursors.Hand;
         btnHeroDeals.FlatAppearance.BorderSize = 0;
         btnHeroDeals.FlatStyle = FlatStyle.Flat;
         btnHeroDeals.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        btnHeroDeals.ForeColor = Color.White;
-        btnHeroDeals.Location = new Point(40, 212);
+        btnHeroDeals.ForeColor = Color.Black;
+        btnHeroDeals.Location = new Point(841, 200);
         btnHeroDeals.Name = "btnHeroDeals";
         btnHeroDeals.Size = new Size(140, 42);
         btnHeroDeals.TabIndex = 3;
-        btnHeroDeals.Text = "See Deals";
+        btnHeroDeals.Text = "See Deals →";
         btnHeroDeals.UseVisualStyleBackColor = false;
         // 
         // lblAboutTitle
@@ -372,13 +371,12 @@ partial class LandingForm
         // flowNav
         // 
         flowNav.Controls.Add(btnHome);
-        flowNav.Controls.Add(btnDeals);
         flowNav.Controls.Add(btnAdmin);
         flowNav.Dock = DockStyle.Right;
-        flowNav.Location = new Point(630, 0);
+        flowNav.Location = new Point(812, 0);
         flowNav.Name = "flowNav";
         flowNav.Padding = new Padding(0, 13, 10, 0);
-        flowNav.Size = new Size(470, 64);
+        flowNav.Size = new Size(288, 64);
         flowNav.TabIndex = 1;
         // 
         // btnHome
@@ -396,21 +394,6 @@ partial class LandingForm
         btnHome.Text = "Home";
         btnHome.UseVisualStyleBackColor = false;
         // 
-        // btnDeals
-        // 
-        btnDeals.BackColor = Color.FromArgb(245, 238, 220);
-        btnDeals.Cursor = Cursors.Hand;
-        btnDeals.FlatAppearance.BorderSize = 0;
-        btnDeals.FlatStyle = FlatStyle.Flat;
-        btnDeals.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        btnDeals.ForeColor = Color.FromArgb(34, 87, 56);
-        btnDeals.Location = new Point(109, 16);
-        btnDeals.Name = "btnDeals";
-        btnDeals.Size = new Size(130, 38);
-        btnDeals.TabIndex = 1;
-        btnDeals.Text = "See Deals →";
-        btnDeals.UseVisualStyleBackColor = false;
-        // 
         // btnAdmin
         // 
         btnAdmin.BackColor = Color.FromArgb(121, 85, 61);
@@ -419,7 +402,7 @@ partial class LandingForm
         btnAdmin.FlatStyle = FlatStyle.Flat;
         btnAdmin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
         btnAdmin.ForeColor = Color.White;
-        btnAdmin.Location = new Point(245, 16);
+        btnAdmin.Location = new Point(109, 16);
         btnAdmin.Name = "btnAdmin";
         btnAdmin.Size = new Size(130, 38);
         btnAdmin.TabIndex = 2;

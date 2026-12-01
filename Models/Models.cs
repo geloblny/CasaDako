@@ -36,6 +36,7 @@ public class Accommodation : Entity
     public bool IsAddOn { get; set; }
     public int SortOrder { get; set; }
     public string BookingType { get; set; } = "Both";   // Both | Day Tour | Overnight
+    public string Amenities { get; set; } = "";   // comma-separated, e.g. "2 tables, Electric fan, Nature view"
 }
 
 /// <summary>Promotional discount. Empty Category = applies to everything.</summary>

@@ -7,19 +7,29 @@ namespace CasaDako.Forms;
 
 public partial class LandingForm : Form
 {
-    readonly MongoContext db = MongoContext.Instance;
+    readonly MongoContext db = MongoContext.Instance; readonly System.Windows.Forms.Timer refreshTimer = new() { Interval = 300000 };   //300000 ms = 5 minutes
 
     public LandingForm()
     {
         InitializeComponent();
-        foreach (var b in new[] { btnHome, btnDeals, btnAdmin, btnHeroDeals, btnWriteReview, btnSendConcern }) Theme.Round(b, 10);
+        foreach (var b in new[] { btnHome, btnAdmin, btnHeroDeals, btnWriteReview, btnSendConcern }) Theme.Round(b, 10);
         Theme.Round(pnlHero, 18); Theme.Round(pnlContact, 14);
-        btnHome.Click += (s, e) => { Reload(); content.AutoScrollPosition = new Point(0, 0); };
-        btnDeals.Click += (s, e) => OpenDeals();
-        btnHeroDeals.Click += (s, e) => OpenDeals();
+        btnHome.Click += (s, e) => { Reload(); 
         btnAdmin.Click += (s, e) => OpenAdmin();
+        btnHeroDeals.Click += (s, e) => OpenDeals();  content.AutoScrollPosition = new Point(btnHeroDeals.Right, 10); };
         btnWriteReview.Click += (s, e) => WriteReview();
         btnSendConcern.Click += (s, e) => SendConcern();
+        content.SizeChanged += (s, e) => FitWidth();
+        FitWidth();
+
+        refreshTimer.Tick += (s, e) =>
+        {
+            if (!Visible || !ContainsFocus) return;   // skip while hidden (admin open) or while a pop-up/dialog is in front
+            Reload(true);                             // silent refresh
+        };
+        refreshTimer.Start();
+        FormClosed += (s, e) => refreshTimer.Dispose();
+
         Reload();
     }
 
@@ -34,14 +44,15 @@ public partial class LandingForm : Form
         Hide(); dash.Show();
     }
 
-    void Reload()
+    void Reload(bool silent = false)
     {
+        var scroll = content.AutoScrollPosition;
         try
         {
             var info = db.Info.All().FirstOrDefault() ?? new ResortInfo();
             lblHeroName.Text = info.Name; lblHeroLoc.Text = "📍 " + info.Location;
             pnlHero.BackgroundImage = Theme.LoadImage(string.IsNullOrWhiteSpace(info.HeroImagePath) ? @"Resources\hero.png" : info.HeroImagePath);
-            pnlHero.BackgroundImageLayout = ImageLayout.Zoom;
+            pnlHero.BackgroundImageLayout = ImageLayout.Stretch;
             lblAbout.Text = info.Description;
             lblAddress.Text = "📍  " + info.Address; lblPhone.Text = "📞  " + info.Phone; lblEmail.Text = "✉  " + info.Email; lblHours.Text = "🕒  " + info.Hours;
 
@@ -56,7 +67,11 @@ public partial class LandingForm : Form
             foreach (var r in reviews.Take(6))
             { var c = new ReviewCard(); c.Bind(r); c.Margin = new Padding(0, 0, 14, 14); flowReviews.Controls.Add(c); }
         }
-        catch (Exception ex) { Theme.Error("Could not load resort data: " + ex.Message); }
+        catch (Exception ex)
+        {
+            if (!silent) Theme.Error("Could not load resort data: " + ex.Message);   // no pop-up every 10 seconds if offline
+        }
+        content.AutoScrollPosition = new Point(-scroll.X, -scroll.Y);   // restore scroll position
     }
 
     void WriteReview()
@@ -77,5 +92,18 @@ public partial class LandingForm : Form
         if (!System.Text.RegularExpressions.Regex.IsMatch(v[1], @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) { Theme.Error("Please enter a valid email."); return; }
         try { db.Concerns.Insert(new CustomerConcern { CustomerName = v[0], Email = v[1], Phone = v[2], Subject = v[3], Message = v[4] }); Theme.Info("Your concern was sent. We'll get back to you soon!"); }
         catch (Exception ex) { Theme.Error("Could not send: " + ex.Message); }
+    }
+
+    void FitWidth()
+    {
+        int w = Math.Max(600, content.ClientSize.Width - 24 - 30);   // 24 = left margin, 30 = right margin
+        pnlHero.Width = w;
+        pnlContact.Width = w;
+        flowActions.Width = w;
+        lblAbout.MaximumSize = new Size(w - 20, 0);
+        flowAmenities.MaximumSize = new Size(w, 0);
+        flowAmenities.Width = w;
+        flowReviews.MaximumSize = new Size(w, 0);
+        flowReviews.Width = w;
     }
 }
