@@ -115,6 +115,22 @@ public static class Theme
         catch { return d.FileName; }
     }
 
+    /// <summary>Up to 3 room photos: [0] = ImagePath (or name-based file), [1] = Image2, [2] = Image3. Null where missing.</summary>
+    public static Image[] Photos(Accommodation a) => new[] { FindPhoto(a), LoadImage(a.Image2), LoadImage(a.Image3) };
+
+    /// <summary>Scales and center-crops an image so it completely fills w x h (no bars, no stretching).</summary>
+    public static Image Cover(Image src, int w, int h)
+    {
+        if (src == null) return null;
+        var bmp = new Bitmap(w, h);
+        using var g = Graphics.FromImage(bmp);
+        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+        float scale = Math.Max((float)w / src.Width, (float)h / src.Height);
+        float sw = w / scale, sh = h / scale;
+        g.DrawImage(src, new RectangleF(0, 0, w, h), new RectangleF((src.Width - sw) / 2, (src.Height - sh) / 2, sw, sh), GraphicsUnit.Pixel);
+        return bmp;
+    }
+
     public static Image Placeholder(string emoji, int w, int h)
     {
         var bmp = new Bitmap(w, h);

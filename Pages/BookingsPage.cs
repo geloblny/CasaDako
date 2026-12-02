@@ -43,7 +43,7 @@ public partial class BookingsPage : UserControl
             if (cmbStatus.SelectedIndex > 0) q = q.Where(b => b.Status == cmbStatus.Text);
             if (dtFrom.Checked) q = q.Where(b => b.StartDate.Date >= dtFrom.Value.Date);
             if (dtTo.Checked) q = q.Where(b => b.StartDate.Date <= dtTo.Value.Date);
-            Theme.Bind(gridBookings, Tables.Bookings(q.OrderByDescending(b => b.CreatedAt)));
+            Theme.Bind(gridBookings, Tables.BookingsFull(q.OrderByDescending(b => b.CreatedAt)));
         }
         catch (Exception ex) { Theme.Error("Could not load bookings: " + ex.Message); }
     }

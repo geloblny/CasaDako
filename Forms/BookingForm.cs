@@ -16,6 +16,10 @@ public partial class BookingForm : Form
     readonly List<(Accommodation a, int qty)> selected = new();
     readonly Dictionary<ObjectId, NumericUpDown> addonQty = new();
     bool loading = true, busy;
+    //added view rooms
+    PictureBox pbRoom; Label lblRoomName;
+    readonly List<Button> viewBtns = new();
+    Image[] roomPics = new Image[3];
 
     string BType => chkOvernight.Checked ? BookingService.Over : BookingService.Day;
 
@@ -23,14 +27,18 @@ public partial class BookingForm : Form
     {
         InitializeComponent();
         Theme.StyleGrid(gridSel);
+        BuildGallery();
         foreach (var b in new[] { btnAdd, btnRemove, btnSubmit, btnCancel }) Theme.Round(b, 10);
+        gridSel.CellClick += (s, e) => { if (e.RowIndex >= 0 && e.RowIndex < selected.Count) ShowRoom(selected[e.RowIndex].a); };
         dtIn.MinDate = DateTime.Today; dtOut.MinDate = DateTime.Today;
         numGuests.Minimum = 1; numGuests.Maximum = 200; numGuests.Value = 1;
         numAccQty.Minimum = 1; numAccQty.Maximum = 50; numAccQty.Value = 1;
 
+
         allStays = db.Accommodations.Where(a => a.IsActive && !a.IsAddOn && a.PriceMode != "PerPerson").OrderBy(a => a.SortOrder).ToList();
         addons = db.Accommodations.Where(a => a.IsActive && a.IsAddOn).OrderBy(a => a.SortOrder).ToList();
         foreach (var ad in addons)
+
         {
             var row = new Panel { Width = 430, Height = 32 };
             row.Controls.Add(new Label { Text = $"{ad.Name} ({Theme.Money(ad.Price)})", AutoSize = true, Left = 6, Top = 7, Font = Theme.F(10) });
@@ -49,6 +57,7 @@ public partial class BookingForm : Form
         btnRemove.Click += (s, e) => RemoveAccommodation();
         btnSubmit.Click += (s, e) => Submit();
         btnCancel.Click += (s, e) => Close();
+        gridSel.CellClick += (s, e) => { if (e.RowIndex >= 0 && e.RowIndex < selected.Count) ShowRoom(selected[e.RowIndex].a); };
 
         // starting state
         busy = true;
@@ -58,6 +67,7 @@ public partial class BookingForm : Form
         if (preselect != null && BookingService.Allowed(preselect, BType)) selected.Add((preselect, Math.Max(1, initialQty)));
         loading = false;
         RefreshSelection();
+        ShowRoom(preselect);
     }
 
     // ---------- booking type ----------
@@ -106,6 +116,7 @@ public partial class BookingForm : Form
         selected.RemoveAll(x => x.a.Id == a.Id);
         selected.Add((a, existing + q));
         RefreshSelection();
+        ShowRoom(a);
     }
 
     void RemoveAccommodation()
@@ -113,6 +124,7 @@ public partial class BookingForm : Form
         int idx = gridSel.CurrentRow?.Index ?? -1;
         if (idx < 0 || idx >= selected.Count) { Theme.Error("Select an accommodation in the list first."); return; }
         selected.RemoveAt(idx); RefreshSelection();
+
     }
 
     void RefreshSelection()
@@ -128,6 +140,47 @@ public partial class BookingForm : Form
         numGuests.Maximum = max;
         lblMax.Text = selected.Count == 0 ? "Add an accommodation first." : max >= 200 ? "No guest limit set." : $"Max guests: {max} (based on your selection)";
         Recalc();
+
+    }
+
+
+    // ---------- room photo gallery (lower-left) ----------
+    void BuildGallery()
+    {
+        var host = lblNote.Parent; int x = lblNote.Left, y = lblNote.Bottom + 12;
+        lblRoomName = Theme.Lbl("Room view", 10, FontStyle.Bold, Theme.Forest, x, y);
+        //taller box for room photos
+        pbRoom = new PictureBox { Left = x, Top = y + 24, Width = 440, Height = 170, SizeMode = PictureBoxSizeMode.StretchImage, BackColor = Theme.Sand };
+        host.Controls.Add(lblRoomName); host.Controls.Add(pbRoom);
+        for (int i = 0; i < 3; i++)
+        {
+            int k = i;
+            var b = Theme.Btn((i + 1).ToString(), Theme.Forest, Color.White, 44, 30);
+            b.Left = x + i * 52; b.Top = pbRoom.Bottom + 8;
+            b.Click += (s, e) => ShowView(k);
+            host.Controls.Add(b); viewBtns.Add(b);
+        }
+    }
+
+    void ShowRoom(Accommodation a)
+    {
+        pbRoom.Image = null;
+        foreach (var im in roomPics) im?.Dispose();
+        //replace the 3 room photos with the selected accommodation's photos (or null if none)
+        roomPics = a == null ? new Image[3] : Theme.Photos(a).Select(p => { var c = Theme.Cover(p, 440, 170); p?.Dispose(); return c; }).ToArray();
+        lblRoomName.Text = a == null ? "Room view" : a.Name + " - view";
+        for (int i = 0; i < 3; i++) { viewBtns[i].Enabled = roomPics[i] != null; viewBtns[i].BackColor = roomPics[i] != null ? Theme.Forest : Theme.Sand; }
+        int first = Array.FindIndex(roomPics, p => p != null);
+        if (first >= 0) ShowView(first);
+        // placeholder line's size from 440, 150 to 440, 170:
+        else pbRoom.Image = Theme.Placeholder(a == null ? "🏡" : Theme.CategoryIcon(a.Category), 440, 170);
+    }
+
+    void ShowView(int i)
+    {
+        if (roomPics[i] == null) return;
+        pbRoom.Image = roomPics[i];
+        for (int k = 0; k < 3; k++) viewBtns[k].BackColor = k == i ? Theme.ForestDark : (roomPics[k] != null ? Theme.Forest : Theme.Sand);
     }
 
     // ---------- price / receipt ----------

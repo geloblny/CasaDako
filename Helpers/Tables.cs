@@ -17,6 +17,19 @@ public static class Tables
         return t;
     }
 
+    /// <summary>Full booking table for the admin Bookings page (customer info + booking info).</summary>
+    public static DataTable BookingsFull(IEnumerable<Booking> list)
+    {
+        var t = new DataTable();
+        foreach (var c in new[] { "Id", "Booking ID", "Customer", "Email", "Contact", "Accommodation", "Type", "Check-in", "Check-out", "Guests", "Add-ons", "Total", "Status" }) t.Columns.Add(c);
+        foreach (var b in list)
+            t.Rows.Add(b.Id.ToString(), b.BookingCode, b.CustomerName, b.Email, b.Phone, b.AccommodationName, b.BookingType,
+                D(b.StartDate), D(b.EndDate), b.Guests.ToString(),
+                b.AddOns.Count == 0 ? "-" : string.Join(", ", b.AddOns.Select(a => $"{a.Name} x{a.Quantity}")),
+                Theme.Money(b.Total), b.Status);
+        return t;
+    }
+
     /// <summary>Full receipt text (entrance fee only appears here).</summary>
     public static string Receipt(Booking b)
     {

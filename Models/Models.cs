@@ -31,7 +31,10 @@ public class Accommodation : Entity
     public int Capacity { get; set; }          // guests per unit, 0 = no limit
     public string PriceMode { get; set; } = "PerUnit";
     public int MaxUnits { get; set; }          // limited availability, 0 = unlimited
+    //added images
     public string ImagePath { get; set; } = "";
+    public string Image2 { get; set; } = "";
+    public string Image3 { get; set; } = "";
     public bool IsActive { get; set; } = true;
     public bool IsAddOn { get; set; }
     public int SortOrder { get; set; }
