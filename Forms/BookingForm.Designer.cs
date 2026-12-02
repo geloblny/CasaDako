@@ -45,6 +45,7 @@ partial class BookingForm
 
     private void InitializeComponent()
     {
+        components = new System.ComponentModel.Container();
         lblTitle = new Label();
         lblType = new Label();
         chkDayTour = new CheckBox();
@@ -77,9 +78,13 @@ partial class BookingForm
         txtSummary = new TextBox();
         btnSubmit = new Button();
         btnCancel = new Button();
+        errorProvider1 = new ErrorProvider(components);
+        lblPrefix = new Label();
+        lblTime = new Label();
         ((System.ComponentModel.ISupportInitialize)numAccQty).BeginInit();
         ((System.ComponentModel.ISupportInitialize)gridSel).BeginInit();
         ((System.ComponentModel.ISupportInitialize)numGuests).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
         SuspendLayout();
         // 
         // lblTitle
@@ -98,11 +103,11 @@ partial class BookingForm
         // 
         lblType.AutoSize = true;
         lblType.BackColor = Color.Transparent;
-        lblType.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        lblType.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
         lblType.ForeColor = Color.FromArgb(121, 85, 61);
         lblType.Location = new Point(20, 56);
         lblType.Name = "lblType";
-        lblType.Size = new Size(90, 17);
+        lblType.Size = new Size(112, 21);
         lblType.TabIndex = 1;
         lblType.Text = "Booking type";
         // 
@@ -335,9 +340,9 @@ partial class BookingForm
         lblName.ForeColor = Color.FromArgb(121, 85, 61);
         lblName.Location = new Point(500, 216);
         lblName.Name = "lblName";
-        lblName.Size = new Size(71, 17);
+        lblName.Size = new Size(81, 17);
         lblName.TabIndex = 22;
-        lblName.Text = "Full Name";
+        lblName.Text = "Full Name *";
         // 
         // txtName
         // 
@@ -356,9 +361,9 @@ partial class BookingForm
         lblEmail.ForeColor = Color.FromArgb(121, 85, 61);
         lblEmail.Location = new Point(500, 274);
         lblEmail.Name = "lblEmail";
-        lblEmail.Size = new Size(95, 17);
+        lblEmail.Size = new Size(109, 17);
         lblEmail.TabIndex = 24;
-        lblEmail.Text = "Email Address";
+        lblEmail.Text = "Email Address  *";
         // 
         // txtEmail
         // 
@@ -377,17 +382,17 @@ partial class BookingForm
         lblPhone.ForeColor = Color.FromArgb(121, 85, 61);
         lblPhone.Location = new Point(500, 332);
         lblPhone.Name = "lblPhone";
-        lblPhone.Size = new Size(109, 17);
+        lblPhone.Size = new Size(119, 17);
         lblPhone.TabIndex = 26;
-        lblPhone.Text = "Contact Number";
+        lblPhone.Text = "Contact Number *";
         // 
         // txtPhone
         // 
         txtPhone.BorderStyle = BorderStyle.FixedSingle;
         txtPhone.Font = new Font("Segoe UI", 10F);
-        txtPhone.Location = new Point(500, 354);
+        txtPhone.Location = new Point(550, 354);
         txtPhone.Name = "txtPhone";
-        txtPhone.Size = new Size(470, 25);
+        txtPhone.Size = new Size(420, 25);
         txtPhone.TabIndex = 27;
         // 
         // lblSummary
@@ -445,6 +450,34 @@ partial class BookingForm
         btnCancel.Text = "Cancel";
         btnCancel.UseVisualStyleBackColor = false;
         // 
+        // errorProvider1
+        // 
+        errorProvider1.ContainerControl = this;
+        // 
+        // lblPrefix
+        // 
+        lblPrefix.BackColor = Color.FromArgb(232, 220, 190);
+        lblPrefix.BorderStyle = BorderStyle.FixedSingle;
+        lblPrefix.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        lblPrefix.ForeColor = Color.FromArgb(34, 87, 56);
+        lblPrefix.Location = new Point(500, 353);
+        lblPrefix.Name = "lblPrefix";
+        lblPrefix.Size = new Size(50, 27);
+        lblPrefix.TabIndex = 32;
+        lblPrefix.Text = "+63";
+        lblPrefix.TextAlign = ContentAlignment.MiddleCenter;
+        // 
+        // lblTime
+        // 
+        lblTime.AutoSize = true;
+        lblTime.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        lblTime.ForeColor = Color.FromArgb(121, 85, 61);
+        lblTime.Location = new Point(149, 60);
+        lblTime.Name = "lblTime";
+        lblTime.Size = new Size(39, 17);
+        lblTime.TabIndex = 33;
+        lblTime.Text = "Time";
+        // 
         // BookingForm
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -452,6 +485,8 @@ partial class BookingForm
         AutoScroll = true;
         BackColor = Color.FromArgb(245, 238, 220);
         ClientSize = new Size(1000, 790);
+        Controls.Add(lblTime);
+        Controls.Add(lblPrefix);
         Controls.Add(lblTitle);
         Controls.Add(lblType);
         Controls.Add(chkDayTour);
@@ -492,7 +527,12 @@ partial class BookingForm
         ((System.ComponentModel.ISupportInitialize)numAccQty).EndInit();
         ((System.ComponentModel.ISupportInitialize)gridSel).EndInit();
         ((System.ComponentModel.ISupportInitialize)numGuests).EndInit();
+        ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
+
+    private ErrorProvider errorProvider1;
+    private Label lblPrefix;
+    private Label lblTime;
 }

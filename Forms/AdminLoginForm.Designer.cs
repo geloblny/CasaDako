@@ -22,7 +22,10 @@ partial class AdminLoginForm
 
     private void InitializeComponent()
     {
+        components = new System.ComponentModel.Container();
         card = new Panel();
+        lblStarPass = new Label();
+        lblStarUser = new Label();
         btnEye = new Button();
         lblTitle = new Label();
         lblUser = new Label();
@@ -32,12 +35,16 @@ partial class AdminLoginForm
         err = new Label();
         btnLogin = new Button();
         btnCancel = new Button();
+        errorProvider1 = new ErrorProvider(components);
         card.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
         SuspendLayout();
         // 
         // card
         // 
         card.BackColor = Color.White;
+        card.Controls.Add(lblStarPass);
+        card.Controls.Add(lblStarUser);
         card.Controls.Add(btnEye);
         card.Controls.Add(lblTitle);
         card.Controls.Add(lblUser);
@@ -52,6 +59,28 @@ partial class AdminLoginForm
         card.Size = new Size(340, 360);
         card.TabIndex = 0;
         // 
+        // lblStarPass
+        // 
+        lblStarPass.AutoSize = true;
+        lblStarPass.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        lblStarPass.ForeColor = Color.Firebrick;
+        lblStarPass.Location = new Point(91, 148);
+        lblStarPass.Name = "lblStarPass";
+        lblStarPass.Size = new Size(14, 17);
+        lblStarPass.TabIndex = 10;
+        lblStarPass.Text = "*";
+        // 
+        // lblStarUser
+        // 
+        lblStarUser.AutoSize = true;
+        lblStarUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        lblStarUser.ForeColor = Color.Firebrick;
+        lblStarUser.Location = new Point(95, 80);
+        lblStarUser.Name = "lblStarUser";
+        lblStarUser.Size = new Size(14, 17);
+        lblStarUser.TabIndex = 9;
+        lblStarUser.Text = "*";
+        // 
         // btnEye
         // 
         btnEye.BackColor = Color.FromArgb(232, 220, 190);
@@ -59,9 +88,9 @@ partial class AdminLoginForm
         btnEye.FlatAppearance.BorderSize = 0;
         btnEye.FlatStyle = FlatStyle.Flat;
         btnEye.Font = new Font("Segoe UI Emoji", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        btnEye.Location = new Point(280, 171);
+        btnEye.Location = new Point(286, 148);
         btnEye.Name = "btnEye";
-        btnEye.Size = new Size(34, 29);
+        btnEye.Size = new Size(28, 23);
         btnEye.TabIndex = 8;
         btnEye.Text = "👁";
         btnEye.UseVisualStyleBackColor = false;
@@ -118,7 +147,7 @@ partial class AdminLoginForm
         pass.Font = new Font("Segoe UI", 10F);
         pass.Location = new Point(24, 172);
         pass.Name = "pass";
-        pass.Size = new Size(250, 25);
+        pass.Size = new Size(290, 25);
         pass.TabIndex = 4;
         pass.UseSystemPasswordChar = true;
         // 
@@ -163,6 +192,11 @@ partial class AdminLoginForm
         btnCancel.Text = "Cancel";
         btnCancel.UseVisualStyleBackColor = false;
         // 
+        // errorProvider1
+        // 
+        errorProvider1.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+        errorProvider1.ContainerControl = this;
+        // 
         // AdminLoginForm
         // 
         AcceptButton = btnLogin;
@@ -179,8 +213,12 @@ partial class AdminLoginForm
         Text = "Casa Dako - Admin Login";
         card.ResumeLayout(false);
         card.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
         ResumeLayout(false);
     }
 
     private Button btnEye;
+    private Label lblStarUser;
+    private Label lblStarPass;
+    private ErrorProvider errorProvider1;
 }

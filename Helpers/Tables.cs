@@ -23,6 +23,7 @@ public static class Tables
         var sb = new StringBuilder();
         sb.AppendLine($"Booking ID: {b.BookingCode}");
         sb.AppendLine($"Status: {b.Status}    Type: {b.BookingType}");
+        sb.AppendLine(b.BookingType == "Overnight" ? "Time: 2:00 PM check-in, 12:00 PM (noon) check-out" : "Time: 8:00 AM - 5:00 PM");
         sb.AppendLine($"Check-in: {D(b.StartDate)}");
         if (b.BookingType == "Overnight") sb.AppendLine($"Check-out: {D(b.EndDate)}  ({b.Nights} night/s)");
         sb.AppendLine($"Guests: {b.Guests}");
