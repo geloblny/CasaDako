@@ -31,9 +31,9 @@ public partial class PricesPage : UserControl
     void LoadOffers()
     {
         var t = new DataTable();
-        foreach (var c in new[] { "Id", "Name", "Category", "Price", "Mode", "Capacity", "Type", "Max Units", "Details", "Active" }) t.Columns.Add(c);
+        foreach (var c in new[] { "Id", "Name", "Category", "Price", "Mode", "Capacity", "Type", "Max Units", "Details", "Active", "Created", "Updated" }) t.Columns.Add(c);
         foreach (var a in db.Accommodations.All().OrderBy(x => x.SortOrder))
-            t.Rows.Add(a.Id.ToString(), a.Name, a.Category, Theme.Money(a.Price), a.PriceMode, a.Capacity.ToString(), a.BookingType, a.MaxUnits.ToString(), a.Details, a.IsActive ? "Yes" : "No");
+            t.Rows.Add(a.Id.ToString(), a.Name, a.Category, Theme.Money(a.Price), a.PriceMode, a.Capacity.ToString(), a.BookingType, a.MaxUnits.ToString(), a.Details, a.IsActive ? "Yes" : "No", Tables.Stamp(a.CreatedAt), Tables.Stamp(a.UpdatedAt));
         Theme.Bind(gridOffers, t);
     }
 

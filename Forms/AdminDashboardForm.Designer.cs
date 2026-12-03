@@ -25,167 +25,236 @@ partial class AdminDashboardForm
 
     private void InitializeComponent()
     {
-        this.components = new System.ComponentModel.Container();
-        this.host = new System.Windows.Forms.Panel();
-        this.side = new System.Windows.Forms.Panel();
-        this.lblBrand = new System.Windows.Forms.Label();
-        this.lblAdmin = new System.Windows.Forms.Label();
-        this.pnlLogout = new System.Windows.Forms.Panel();
-        this.btnLogout = new System.Windows.Forms.Button();
-        this.btnDash = new System.Windows.Forms.Button();
-        this.btnPrices = new System.Windows.Forms.Button();
-        this.btnBookings = new System.Windows.Forms.Button();
-        this.btnConcerns = new System.Windows.Forms.Button();
-        this.btnReviews = new System.Windows.Forms.Button();
-        this.btnInfo = new System.Windows.Forms.Button();
-        this.SuspendLayout();
+        host = new Panel();
+        side = new Panel();
+        btnArchive = new Button();
+        lblBrand = new Label();
+        lblAdmin = new Label();
+        pnlLogout = new Panel();
+        btnLogout = new Button();
+        btnDash = new Button();
+        btnPrices = new Button();
+        btnBookings = new Button();
+        btnConcerns = new Button();
+        btnReviews = new Button();
+        btnInfo = new Button();
+        side.SuspendLayout();
+        pnlLogout.SuspendLayout();
+        SuspendLayout();
+        // 
         // host
-        this.host.Name = "host";
-        this.host.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.host.BackColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.Controls.Add(this.host);
+        // 
+        host.BackColor = Color.FromArgb(245, 238, 220);
+        host.Dock = DockStyle.Fill;
+        host.Location = new Point(230, 0);
+        host.Name = "host";
+        host.Size = new Size(1090, 780);
+        host.TabIndex = 0;
+        // 
         // side
-        this.side.Name = "side";
-        this.side.Dock = System.Windows.Forms.DockStyle.Left;
-        this.side.Width = 230;
-        this.side.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.Controls.Add(this.side);
+        // 
+        side.BackColor = Color.FromArgb(34, 87, 56);
+        side.Controls.Add(btnArchive);
+        side.Controls.Add(lblBrand);
+        side.Controls.Add(lblAdmin);
+        side.Controls.Add(pnlLogout);
+        side.Controls.Add(btnDash);
+        side.Controls.Add(btnPrices);
+        side.Controls.Add(btnBookings);
+        side.Controls.Add(btnConcerns);
+        side.Controls.Add(btnReviews);
+        side.Controls.Add(btnInfo);
+        side.Dock = DockStyle.Left;
+        side.Location = new Point(0, 0);
+        side.Name = "side";
+        side.Size = new Size(230, 780);
+        side.TabIndex = 1;
+        // 
+        // btnArchive
+        // 
+        btnArchive.BackColor = Color.FromArgb(34, 87, 56);
+        btnArchive.Cursor = Cursors.Hand;
+        btnArchive.FlatAppearance.BorderSize = 0;
+        btnArchive.FlatStyle = FlatStyle.Flat;
+        btnArchive.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        btnArchive.ForeColor = Color.White;
+        btnArchive.Location = new Point(10, 412);
+        btnArchive.Name = "btnArchive";
+        btnArchive.Padding = new Padding(10, 0, 0, 0);
+        btnArchive.Size = new Size(210, 44);
+        btnArchive.TabIndex = 9;
+        btnArchive.Text = "🗂  Records | History";
+        btnArchive.TextAlign = ContentAlignment.MiddleLeft;
+        btnArchive.UseVisualStyleBackColor = false;
+        // 
         // lblBrand
-        this.lblBrand.Name = "lblBrand";
-        this.lblBrand.Text = "🏔 Casa Dako";
-        this.lblBrand.AutoSize = true;
-        this.lblBrand.Location = new System.Drawing.Point(18, 18);
-        this.lblBrand.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
-        this.lblBrand.ForeColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.lblBrand.BackColor = System.Drawing.Color.Transparent;
-        this.side.Controls.Add(this.lblBrand);
+        // 
+        lblBrand.AutoSize = true;
+        lblBrand.BackColor = Color.Transparent;
+        lblBrand.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+        lblBrand.ForeColor = Color.FromArgb(245, 238, 220);
+        lblBrand.Location = new Point(18, 18);
+        lblBrand.Name = "lblBrand";
+        lblBrand.Size = new Size(163, 31);
+        lblBrand.TabIndex = 0;
+        lblBrand.Text = "🏔 Casa Dako";
+        // 
         // lblAdmin
-        this.lblAdmin.Name = "lblAdmin";
-        this.lblAdmin.Text = "Admin";
-        this.lblAdmin.AutoSize = true;
-        this.lblAdmin.Location = new System.Drawing.Point(20, 56);
-        this.lblAdmin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic);
-        this.lblAdmin.ForeColor = System.Drawing.Color.FromArgb(232, 220, 190);
-        this.lblAdmin.BackColor = System.Drawing.Color.Transparent;
-        this.side.Controls.Add(this.lblAdmin);
+        // 
+        lblAdmin.AutoSize = true;
+        lblAdmin.BackColor = Color.Transparent;
+        lblAdmin.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
+        lblAdmin.ForeColor = Color.FromArgb(232, 220, 190);
+        lblAdmin.Location = new Point(20, 56);
+        lblAdmin.Name = "lblAdmin";
+        lblAdmin.Size = new Size(42, 15);
+        lblAdmin.TabIndex = 1;
+        lblAdmin.Text = "Admin";
+        // 
         // pnlLogout
-        this.pnlLogout.Name = "pnlLogout";
-        this.pnlLogout.Dock = System.Windows.Forms.DockStyle.Bottom;
-        this.pnlLogout.Height = 70;
-        this.side.Controls.Add(this.pnlLogout);
+        // 
+        pnlLogout.Controls.Add(btnLogout);
+        pnlLogout.Dock = DockStyle.Bottom;
+        pnlLogout.Location = new Point(0, 710);
+        pnlLogout.Name = "pnlLogout";
+        pnlLogout.Size = new Size(230, 70);
+        pnlLogout.TabIndex = 2;
+        // 
         // btnLogout
-        this.btnLogout.Name = "btnLogout";
-        this.btnLogout.Text = "Logout";
-        this.btnLogout.Size = new System.Drawing.Size(210, 40);
-        this.btnLogout.BackColor = System.Drawing.Color.FromArgb(121, 85, 61);
-        this.btnLogout.ForeColor = System.Drawing.Color.White;
-        this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnLogout.FlatAppearance.BorderSize = 0;
-        this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnLogout.UseVisualStyleBackColor = false;
-        this.btnLogout.Location = new System.Drawing.Point(10, 14);
-        this.pnlLogout.Controls.Add(this.btnLogout);
+        // 
+        btnLogout.BackColor = Color.FromArgb(121, 85, 61);
+        btnLogout.Cursor = Cursors.Hand;
+        btnLogout.FlatAppearance.BorderSize = 0;
+        btnLogout.FlatStyle = FlatStyle.Flat;
+        btnLogout.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnLogout.ForeColor = Color.White;
+        btnLogout.Location = new Point(10, 14);
+        btnLogout.Name = "btnLogout";
+        btnLogout.Size = new Size(210, 40);
+        btnLogout.TabIndex = 0;
+        btnLogout.Text = "Logout";
+        btnLogout.UseVisualStyleBackColor = false;
+        // 
         // btnDash
-        this.btnDash.Name = "btnDash";
-        this.btnDash.Text = "📊  Dashboard";
-        this.btnDash.Size = new System.Drawing.Size(210, 44);
-        this.btnDash.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnDash.ForeColor = System.Drawing.Color.White;
-        this.btnDash.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnDash.FlatAppearance.BorderSize = 0;
-        this.btnDash.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-        this.btnDash.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnDash.UseVisualStyleBackColor = false;
-        this.btnDash.Location = new System.Drawing.Point(10, 100);
-        this.btnDash.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this.btnDash.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-        this.side.Controls.Add(this.btnDash);
+        // 
+        btnDash.BackColor = Color.FromArgb(34, 87, 56);
+        btnDash.Cursor = Cursors.Hand;
+        btnDash.FlatAppearance.BorderSize = 0;
+        btnDash.FlatStyle = FlatStyle.Flat;
+        btnDash.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        btnDash.ForeColor = Color.White;
+        btnDash.Location = new Point(10, 100);
+        btnDash.Name = "btnDash";
+        btnDash.Padding = new Padding(10, 0, 0, 0);
+        btnDash.Size = new Size(210, 44);
+        btnDash.TabIndex = 3;
+        btnDash.Text = "📊  Dashboard";
+        btnDash.TextAlign = ContentAlignment.MiddleLeft;
+        btnDash.UseVisualStyleBackColor = false;
+        // 
         // btnPrices
-        this.btnPrices.Name = "btnPrices";
-        this.btnPrices.Text = "💲  Prices & Deals";
-        this.btnPrices.Size = new System.Drawing.Size(210, 44);
-        this.btnPrices.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnPrices.ForeColor = System.Drawing.Color.White;
-        this.btnPrices.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnPrices.FlatAppearance.BorderSize = 0;
-        this.btnPrices.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-        this.btnPrices.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnPrices.UseVisualStyleBackColor = false;
-        this.btnPrices.Location = new System.Drawing.Point(10, 152);
-        this.btnPrices.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this.btnPrices.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-        this.side.Controls.Add(this.btnPrices);
+        // 
+        btnPrices.BackColor = Color.FromArgb(34, 87, 56);
+        btnPrices.Cursor = Cursors.Hand;
+        btnPrices.FlatAppearance.BorderSize = 0;
+        btnPrices.FlatStyle = FlatStyle.Flat;
+        btnPrices.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        btnPrices.ForeColor = Color.White;
+        btnPrices.Location = new Point(10, 152);
+        btnPrices.Name = "btnPrices";
+        btnPrices.Padding = new Padding(10, 0, 0, 0);
+        btnPrices.Size = new Size(210, 44);
+        btnPrices.TabIndex = 4;
+        btnPrices.Text = "💲  Prices | Deals";
+        btnPrices.TextAlign = ContentAlignment.MiddleLeft;
+        btnPrices.UseVisualStyleBackColor = false;
+        // 
         // btnBookings
-        this.btnBookings.Name = "btnBookings";
-        this.btnBookings.Text = "📅  Bookings";
-        this.btnBookings.Size = new System.Drawing.Size(210, 44);
-        this.btnBookings.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnBookings.ForeColor = System.Drawing.Color.White;
-        this.btnBookings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnBookings.FlatAppearance.BorderSize = 0;
-        this.btnBookings.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-        this.btnBookings.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnBookings.UseVisualStyleBackColor = false;
-        this.btnBookings.Location = new System.Drawing.Point(10, 204);
-        this.btnBookings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this.btnBookings.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-        this.side.Controls.Add(this.btnBookings);
+        // 
+        btnBookings.BackColor = Color.FromArgb(34, 87, 56);
+        btnBookings.Cursor = Cursors.Hand;
+        btnBookings.FlatAppearance.BorderSize = 0;
+        btnBookings.FlatStyle = FlatStyle.Flat;
+        btnBookings.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        btnBookings.ForeColor = Color.White;
+        btnBookings.Location = new Point(10, 204);
+        btnBookings.Name = "btnBookings";
+        btnBookings.Padding = new Padding(10, 0, 0, 0);
+        btnBookings.Size = new Size(210, 44);
+        btnBookings.TabIndex = 5;
+        btnBookings.Text = "📅  Bookings";
+        btnBookings.TextAlign = ContentAlignment.MiddleLeft;
+        btnBookings.UseVisualStyleBackColor = false;
+        // 
         // btnConcerns
-        this.btnConcerns.Name = "btnConcerns";
-        this.btnConcerns.Text = "💬  Customer Concerns";
-        this.btnConcerns.Size = new System.Drawing.Size(210, 44);
-        this.btnConcerns.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnConcerns.ForeColor = System.Drawing.Color.White;
-        this.btnConcerns.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnConcerns.FlatAppearance.BorderSize = 0;
-        this.btnConcerns.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-        this.btnConcerns.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnConcerns.UseVisualStyleBackColor = false;
-        this.btnConcerns.Location = new System.Drawing.Point(10, 256);
-        this.btnConcerns.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this.btnConcerns.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-        this.side.Controls.Add(this.btnConcerns);
+        // 
+        btnConcerns.BackColor = Color.FromArgb(34, 87, 56);
+        btnConcerns.Cursor = Cursors.Hand;
+        btnConcerns.FlatAppearance.BorderSize = 0;
+        btnConcerns.FlatStyle = FlatStyle.Flat;
+        btnConcerns.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        btnConcerns.ForeColor = Color.White;
+        btnConcerns.Location = new Point(10, 256);
+        btnConcerns.Name = "btnConcerns";
+        btnConcerns.Padding = new Padding(10, 0, 0, 0);
+        btnConcerns.Size = new Size(210, 44);
+        btnConcerns.TabIndex = 6;
+        btnConcerns.Text = "💬  Customer Concerns";
+        btnConcerns.TextAlign = ContentAlignment.MiddleLeft;
+        btnConcerns.UseVisualStyleBackColor = false;
+        // 
         // btnReviews
-        this.btnReviews.Name = "btnReviews";
-        this.btnReviews.Text = "⭐  Reviews & Ratings";
-        this.btnReviews.Size = new System.Drawing.Size(210, 44);
-        this.btnReviews.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnReviews.ForeColor = System.Drawing.Color.White;
-        this.btnReviews.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnReviews.FlatAppearance.BorderSize = 0;
-        this.btnReviews.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-        this.btnReviews.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnReviews.UseVisualStyleBackColor = false;
-        this.btnReviews.Location = new System.Drawing.Point(10, 308);
-        this.btnReviews.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this.btnReviews.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-        this.side.Controls.Add(this.btnReviews);
+        // 
+        btnReviews.BackColor = Color.FromArgb(34, 87, 56);
+        btnReviews.Cursor = Cursors.Hand;
+        btnReviews.FlatAppearance.BorderSize = 0;
+        btnReviews.FlatStyle = FlatStyle.Flat;
+        btnReviews.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        btnReviews.ForeColor = Color.White;
+        btnReviews.Location = new Point(10, 308);
+        btnReviews.Name = "btnReviews";
+        btnReviews.Padding = new Padding(10, 0, 0, 0);
+        btnReviews.Size = new Size(210, 44);
+        btnReviews.TabIndex = 7;
+        btnReviews.Text = "⭐  Reviews | Ratings";
+        btnReviews.TextAlign = ContentAlignment.MiddleLeft;
+        btnReviews.UseVisualStyleBackColor = false;
+        // 
         // btnInfo
-        this.btnInfo.Name = "btnInfo";
-        this.btnInfo.Text = "🏡  Resort Information";
-        this.btnInfo.Size = new System.Drawing.Size(210, 44);
-        this.btnInfo.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnInfo.ForeColor = System.Drawing.Color.White;
-        this.btnInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnInfo.FlatAppearance.BorderSize = 0;
-        this.btnInfo.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-        this.btnInfo.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnInfo.UseVisualStyleBackColor = false;
-        this.btnInfo.Location = new System.Drawing.Point(10, 360);
-        this.btnInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this.btnInfo.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-        this.side.Controls.Add(this.btnInfo);
-        // self
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.ClientSize = new System.Drawing.Size(1320, 780);
-        this.Name = "AdminDashboardForm";
-        this.Text = "Casa Dako - Admin Dashboard";
-        this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.BackColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.MinimumSize = new System.Drawing.Size(1200, 650);
-        this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-        this.ResumeLayout(false);
-        this.PerformLayout();
+        // 
+        btnInfo.BackColor = Color.FromArgb(34, 87, 56);
+        btnInfo.Cursor = Cursors.Hand;
+        btnInfo.FlatAppearance.BorderSize = 0;
+        btnInfo.FlatStyle = FlatStyle.Flat;
+        btnInfo.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        btnInfo.ForeColor = Color.White;
+        btnInfo.Location = new Point(10, 360);
+        btnInfo.Name = "btnInfo";
+        btnInfo.Padding = new Padding(10, 0, 0, 0);
+        btnInfo.Size = new Size(210, 44);
+        btnInfo.TabIndex = 8;
+        btnInfo.Text = "🏡  Resort Information";
+        btnInfo.TextAlign = ContentAlignment.MiddleLeft;
+        btnInfo.UseVisualStyleBackColor = false;
+        // 
+        // AdminDashboardForm
+        // 
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(245, 238, 220);
+        ClientSize = new Size(1320, 780);
+        Controls.Add(host);
+        Controls.Add(side);
+        MinimumSize = new Size(1200, 650);
+        Name = "AdminDashboardForm";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "Casa Dako - Admin Dashboard";
+        WindowState = FormWindowState.Maximized;
+        side.ResumeLayout(false);
+        side.PerformLayout();
+        pnlLogout.ResumeLayout(false);
+        ResumeLayout(false);
     }
+
+    private Button btnArchive;
 }
