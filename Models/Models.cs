@@ -70,7 +70,13 @@ public class BookingItem
 }
 
 public class Booking : Entity
+
 {
+    public string PaymentMethod { get; set; } = "";         // Cash | Online
+    public string PaymentStatus { get; set; } = "Unpaid";   // Unpaid | Awaiting Verification | Paid | Rejected
+    public string ReceiptPath { get; set; } = "";
+    public string ReferenceNo { get; set; } = "";
+    public DateTime? ReceiptUploadedAt { get; set; }
     public string BookingCode { get; set; } = "";
     public ObjectId CustomerId { get; set; }
     public string CustomerName { get; set; } = "";
@@ -133,4 +139,6 @@ public class ResortInfo : Entity
     public string Address { get; set; } = "";
     public string Hours { get; set; } = "";
     public string HeroImagePath { get; set; } = "";
+    public string GcashNumber { get; set; } = "";
+    public string GcashName { get; set; } = "";
 }

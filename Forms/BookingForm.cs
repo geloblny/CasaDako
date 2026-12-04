@@ -29,7 +29,7 @@ public partial class BookingForm : Form
         Theme.StyleGrid(gridSel);
         BuildGallery();
         foreach (var b in new[] { btnAdd, btnRemove, btnSubmit, btnCancel }) Theme.Round(b, 10);
-        gridSel.CellClick += (s, e) => { if (e.RowIndex >= 0 && e.RowIndex < selected.Count) ShowRoom(selected[e.RowIndex].a); };
+        //gridSel.CellClick += (s, e) => { if (e.RowIndex >= 0 && e.RowIndex < selected.Count) ShowRoom(selected[e.RowIndex].a); };
         dtIn.MinDate = DateTime.Today; dtOut.MinDate = DateTime.Today;
         numGuests.Minimum = 1; numGuests.Maximum = 200; numGuests.Value = 1;
         numAccQty.Minimum = 1; numAccQty.Maximum = 50; numAccQty.Value = 1;
@@ -211,8 +211,12 @@ public partial class BookingForm : Form
         {
             var (b, err) = BookingService.Submit(selected.ToList(), (int)numGuests.Value, BType, dtIn.Value, dtOut.Value, txtName.Text, txtEmail.Text, txtPhone.Text, SelectedAddons());
             if (err != null) { Theme.Error(err, "Cannot submit booking"); return; }
-            MessageBox.Show($"Thank you, {b.CustomerName}! Your booking request was received.\n\nPlease keep your Booking ID when following up with the resort.\n\n" + Tables.Receipt(b),
-                "Booking Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            using (var pay = new PaymentForm(b))
+            {
+                if (pay.ShowDialog(this) != DialogResult.OK)
+                    MessageBox.Show($"Thank you, {b.CustomerName}! Your booking request was received (Booking ID: {b.BookingCode}).\n\nYou have not chosen a payment method yet. Please pay at the resort or contact us.\n\n" + Tables.Receipt(b),
+                        "Booking Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
             Close();
         }
         catch (Exception ex) { Theme.Error("Could not submit booking: " + ex.Message); }
