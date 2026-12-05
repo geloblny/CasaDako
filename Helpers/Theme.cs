@@ -98,39 +98,6 @@ public static class Theme
         return null;
     }
 
-    /// <summary>Opens a file picker, copies the photo into Resources\Photos and returns its relative path.</summary>
-    public static string PickImage()
-    {
-        using var d = new OpenFileDialog { Title = "Choose a photo", Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp" };
-        if (d.ShowDialog() != DialogResult.OK) return null;
-        try
-        {
-            string dir = Path.Combine(AppContext.BaseDirectory, "Resources", "Photos");
-            Directory.CreateDirectory(dir);
-            string name = Path.GetFileName(d.FileName), dest = Path.Combine(dir, name);
-            if (!string.Equals(Path.GetFullPath(d.FileName), Path.GetFullPath(dest), StringComparison.OrdinalIgnoreCase))
-                File.Copy(d.FileName, dest, true);
-            return Path.Combine("Resources", "Photos", name);
-        }
-        catch { return d.FileName; }
-    }
-
-    /// <summary>Up to 3 room photos: [0] = ImagePath (or name-based file), [1] = Image2, [2] = Image3. Null where missing.</summary>
-    public static Image[] Photos(Accommodation a) => new[] { FindPhoto(a), LoadImage(a.Image2), LoadImage(a.Image3) };
-
-    /// <summary>Scales and center-crops an image so it completely fills w x h (no bars, no stretching).</summary>
-    public static Image Cover(Image src, int w, int h)
-    {
-        if (src == null) return null;
-        var bmp = new Bitmap(w, h);
-        using var g = Graphics.FromImage(bmp);
-        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-        float scale = Math.Max((float)w / src.Width, (float)h / src.Height);
-        float sw = w / scale, sh = h / scale;
-        g.DrawImage(src, new RectangleF(0, 0, w, h), new RectangleF((src.Width - sw) / 2, (src.Height - sh) / 2, sw, sh), GraphicsUnit.Pixel);
-        return bmp;
-    }
-
     public static Image Placeholder(string emoji, int w, int h)
     {
         var bmp = new Bitmap(w, h);
@@ -146,7 +113,7 @@ public static class Theme
     public static void Error(string m, string t = "Casa Dako") => MessageBox.Show(m, t, MessageBoxButtons.OK, MessageBoxIcon.Warning);
     public static bool Confirm(string m) => MessageBox.Show(m, "Casa Dako", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
 
-    /// <summary>Generic input dialog. Returns null if cancelled. A field labelled "Image path..." gets a Browse button.</summary>
+    /// <summary>Generic input dialog. Returns null if cancelled.</summary>
     public static string[] Prompt(string title, params (string label, string value, bool multi)[] fields)
     => PromptValidated(title, null, fields);
 
