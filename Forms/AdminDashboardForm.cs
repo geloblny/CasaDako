@@ -15,7 +15,7 @@ public partial class AdminDashboardForm : Form
         admin = a;
         InitializeComponent();
         lblAdmin.Text = "Admin: " + admin.FullName;
-        nav.AddRange(new[] { btnDash, btnPrices, btnBookings, btnConcerns, btnReviews, btnInfo });
+        nav.AddRange(new[] { btnDash, btnPrices, btnBookings, btnConcerns, btnReviews, btnInfo, btnArchive });
         for (int i = 0; i < nav.Count; i++) { int k = i; Theme.Round(nav[i], 10); nav[i].Click += (s, e) => Go(k); }
         Theme.Round(btnLogout, 10);
         btnLogout.Click += (s, e) => { if (Theme.Confirm("Log out of the admin dashboard?")) Close(); };
@@ -35,7 +35,8 @@ public partial class AdminDashboardForm : Form
                 2 => new BookingsPage(),
                 3 => new ConcernsPage(),
                 4 => new ReviewsPage(),
-                _ => new InfoPage()
+                5 => new InfoPage(),
+                _ => new ArchivePage()
             };
             page.Dock = DockStyle.Fill;
             host.Controls.Add(page);

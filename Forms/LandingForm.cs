@@ -7,19 +7,28 @@ namespace CasaDako.Forms;
 
 public partial class LandingForm : Form
 {
-    readonly MongoContext db = MongoContext.Instance;
+    readonly MongoContext db = MongoContext.Instance; readonly System.Windows.Forms.Timer refreshTimer = new() { Interval = 300000 };   //300000 ms = 5 minutes
 
     public LandingForm()
     {
         InitializeComponent();
-        foreach (var b in new[] { btnHome, btnDeals, btnAdmin, btnHeroDeals, btnWriteReview, btnSendConcern }) Theme.Round(b, 10);
+        foreach (var b in new[] {btnAdmin, btnHeroDeals, btnWriteReview, btnSendConcern }) Theme.Round(b, 10);
         Theme.Round(pnlHero, 18); Theme.Round(pnlContact, 14);
-        btnHome.Click += (s, e) => { Reload(); content.AutoScrollPosition = new Point(0, 0); };
-        btnDeals.Click += (s, e) => OpenDeals();
-        btnHeroDeals.Click += (s, e) => OpenDeals();
-        btnAdmin.Click += (s, e) => OpenAdmin();
+        btnAdmin.Click += (s, e) =>  OpenAdmin();
+        btnHeroDeals.Click += (s, e) => OpenDeals(); { content.AutoScrollPosition = new Point(btnHeroDeals.Right, 10); };
         btnWriteReview.Click += (s, e) => WriteReview();
         btnSendConcern.Click += (s, e) => SendConcern();
+        content.SizeChanged += (s, e) => FitWidth();
+        FitWidth();
+
+        refreshTimer.Tick += (s, e) =>
+        {
+            if (!Visible || !ContainsFocus) return;   // skip while hidden (admin open) or while a pop-up/dialog is in front
+            Reload(true);                             // silent refresh
+        };
+        refreshTimer.Start();
+        FormClosed += (s, e) => refreshTimer.Dispose();
+
         Reload();
     }
 
@@ -34,14 +43,15 @@ public partial class LandingForm : Form
         Hide(); dash.Show();
     }
 
-    void Reload()
+    void Reload(bool silent = false)
     {
+        var scroll = content.AutoScrollPosition;
         try
         {
             var info = db.Info.All().FirstOrDefault() ?? new ResortInfo();
             lblHeroName.Text = info.Name; lblHeroLoc.Text = "📍 " + info.Location;
             pnlHero.BackgroundImage = Theme.LoadImage(string.IsNullOrWhiteSpace(info.HeroImagePath) ? @"Resources\hero.png" : info.HeroImagePath);
-            pnlHero.BackgroundImageLayout = ImageLayout.Zoom;
+            pnlHero.BackgroundImageLayout = ImageLayout.Stretch;
             lblAbout.Text = info.Description;
             lblAddress.Text = "📍  " + info.Address; lblPhone.Text = "📞  " + info.Phone; lblEmail.Text = "✉  " + info.Email; lblHours.Text = "🕒  " + info.Hours;
 
@@ -56,26 +66,63 @@ public partial class LandingForm : Form
             foreach (var r in reviews.Take(6))
             { var c = new ReviewCard(); c.Bind(r); c.Margin = new Padding(0, 0, 14, 14); flowReviews.Controls.Add(c); }
         }
-        catch (Exception ex) { Theme.Error("Could not load resort data: " + ex.Message); }
+        catch (Exception ex)
+        {
+            if (!silent) Theme.Error("Could not load resort data: " + ex.Message);   // no pop-up every 10 seconds if offline
+        }
+        content.AutoScrollPosition = new Point(-scroll.X, -scroll.Y);   // restore scroll position
     }
 
     void WriteReview()
     {
-        var v = Theme.Prompt("Write a Review", ("Your name", "", false), ("Rating (1-5)", "5", false), ("Your review", "", true));
+        var v = Theme.PromptValidated("Write a Review", vals =>
+        {
+            if (vals[0].Length < 2) return "Please enter your name.";
+            string a = vals[1].ToLower();
+            if (a != "yes" && a != "no") return "Type only \"yes\" or \"no\" for the anonymous question.";
+            if (!int.TryParse(vals[2], out int r) || r < 1 || r > 5) return "Rating must be a number from 1 to 5.";
+            return null;
+        },
+            ("Your name *", "", false), ("Post anonymously? (yes/no) *", "no", false), ("Rating (1-5) *", "5", false), ("Your review *", "", true));
         if (v == null) return;
-        if (v[0].Length < 2 || v[2].Length < 3) { Theme.Error("Please enter your name and a review."); return; }
-        if (!int.TryParse(v[1], out int rating) || rating < 1 || rating > 5) { Theme.Error("Rating must be a number from 1 to 5."); return; }
-        try { db.Reviews.Insert(new Review { CustomerName = v[0], Rating = rating, Comment = v[2] }); Theme.Info("Thank you for your review!"); Reload(); }
+        try
+        {
+            db.Reviews.Insert(new Review { CustomerName = v[0], IsAnonymous = v[1].ToLower() == "yes", Rating = int.Parse(v[2]), Comment = v[3] });
+            Theme.Info("Thank you for your review!");
+            Reload();
+        }
         catch (Exception ex) { Theme.Error("Could not save review: " + ex.Message); }
     }
 
     void SendConcern()
     {
-        var v = Theme.Prompt("Send a Concern / Inquiry", ("Full name", "", false), ("Email address", "", false), ("Contact number", "", false), ("Subject", "", false), ("Message", "", true));
+        var v = Theme.PromptValidated("Send a Concern / Inquiry", vals =>
+        {
+            if (!System.Text.RegularExpressions.Regex.IsMatch(vals[0], @"^\p{L}+( \p{L}+)*$")) return "Full name must contain letters and spaces only.";
+            if (!System.Text.RegularExpressions.Regex.IsMatch(vals[1], @"^[A-Za-z0-9._%+-]+@gmail\.com$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return "Please enter a valid Gmail address (example: juan@gmail.com).";
+            if (!System.Text.RegularExpressions.Regex.IsMatch(vals[2], @"^\+639\d{9}$")) return "Enter a valid Philippine mobile number: 10 digits starting with 9 (example: 9171234567).";
+            return null;
+        },
+            ("Full name *", "", false), ("Email address (Gmail) *", "", false), ("Contact number [ph] *", "", false), ("Subject *", "", false), ("Message *", "", true));
         if (v == null) return;
-        if (v.Any(x => x.Length == 0)) { Theme.Error("Please fill in all fields."); return; }
-        if (!System.Text.RegularExpressions.Regex.IsMatch(v[1], @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) { Theme.Error("Please enter a valid email."); return; }
-        try { db.Concerns.Insert(new CustomerConcern { CustomerName = v[0], Email = v[1], Phone = v[2], Subject = v[3], Message = v[4] }); Theme.Info("Your concern was sent. We'll get back to you soon!"); }
+        try
+        {
+            db.Concerns.Insert(new CustomerConcern { CustomerName = v[0], Email = v[1], Phone = v[2], Subject = v[3], Message = v[4] });
+            Theme.Info("Your concern was sent. We'll get back to you soon!");
+        }
         catch (Exception ex) { Theme.Error("Could not send: " + ex.Message); }
+    }
+
+    void FitWidth()
+    {
+        int w = Math.Max(600, content.ClientSize.Width - 24 - 30);   // 24 = left margin, 30 = right margin
+        pnlHero.Width = w;
+        pnlContact.Width = w;
+        flowActions.Width = w;
+        lblAbout.MaximumSize = new Size(w - 20, 0);
+        flowAmenities.MaximumSize = new Size(w, 0);
+        flowAmenities.Width = w;
+        flowReviews.MaximumSize = new Size(w, 0);
+        flowReviews.Width = w;
     }
 }

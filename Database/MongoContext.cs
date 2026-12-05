@@ -52,10 +52,10 @@ public sealed class MongoContext
 
     void Seed()
     {
-        if (Admins.Count(_ => true) == 0)
+        if (Admins.CountAll() == 0)
             Admins.Insert(new Admin { Username = "admin", FullName = "Resort Administrator", PasswordHash = BCrypt.Net.BCrypt.HashPassword("admin123") });
 
-        if (Info.Count(_ => true) == 0)
+        if (Info.CountAll() == 0)
             Info.Insert(new ResortInfo
             {
                 Description = "Casa Dako is a mountain getaway nestled on the slopes of Mount Balagbag. Wake up to cool mountain air and sweeping nature views, take a dip in our swimming pools, grill with family and friends at the BBQ area, camp under the stars, or challenge someone to a game of life-sized chess. Whether it's a day tour, a tent stay or an overnight cottage, Casa Dako is your home among the clouds.",
@@ -63,13 +63,13 @@ public sealed class MongoContext
                 Address = "Mount Balagbag, Rodriguez, Rizal, Philippines", Hours = "Open daily, 7:00 AM - 10:00 PM"
             });
 
-        if (Amenities.Count(_ => true) == 0)
+        if (Amenities.CountAll() == 0)
         {
             var list = new (string, string)[] { ("Free Parking","🅿"),("BBQ Area","🍖"),("Free Breakfast","🍳"),("Family Activities","👨‍👩‍👧"),("Swimming Pools","🏊"),("Nature View","🌄"),("Life-Sized Chess","♟"),("Free WiFi","📶"),("Coffee Maker","☕") };
             foreach (var (n, i) in list) Amenities.Insert(new Amenity { Name = n, Icon = i });
         }
 
-        if (Accommodations.Count(_ => true) == 0)
+        if (Accommodations.CountAll() == 0)
         {
             const string E = "Entrance Fees & Day Tours", T = "Tent Accommodations", A = "Tent Add-ons", R = "Room Accommodations", C = "Cottage & House";
             int s = 0;
@@ -107,5 +107,11 @@ public sealed class MongoContext
         SetType("Open Cottage – Day Tour", "Day Tour");
         Accommodations.Col.UpdateOne(x => x.Name == "Open Cottage – Day Tour" && x.Capacity == 0, ub.Set(x => x.Capacity, 15));
         Accommodations.Col.UpdateOne(x => x.Name == "Tent Pitching" && x.Capacity == 0, ub.Set(x => x.Capacity, 4));
+
+        // give old records (made before this feature) a Created date
+        void Backfill<T>(Repo<T> r) where T : Entity =>
+            r.Col.UpdateMany(Builders<T>.Filter.Exists("CreatedAt", false), Builders<T>.Update.Set(x => x.CreatedAt, DateTime.UtcNow));
+        Backfill(Admins); Backfill(Customers); Backfill(Accommodations); Backfill(Deals); Backfill(Bookings);
+        Backfill(Amenities); Backfill(Reviews); Backfill(Concerns); Backfill(Info);
     }
 }

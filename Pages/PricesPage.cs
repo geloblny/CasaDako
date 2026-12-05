@@ -31,9 +31,9 @@ public partial class PricesPage : UserControl
     void LoadOffers()
     {
         var t = new DataTable();
-        foreach (var c in new[] { "Id", "Name", "Category", "Price", "Mode", "Capacity", "Type", "Max Units", "Details", "Active" }) t.Columns.Add(c);
+        foreach (var c in new[] { "Id", "Name", "Category", "Price", "Mode", "Capacity", "Type", "Max Units", "Details", "Active", "Created", "Updated" }) t.Columns.Add(c);
         foreach (var a in db.Accommodations.All().OrderBy(x => x.SortOrder))
-            t.Rows.Add(a.Id.ToString(), a.Name, a.Category, Theme.Money(a.Price), a.PriceMode, a.Capacity.ToString(), a.BookingType, a.MaxUnits.ToString(), a.Details, a.IsActive ? "Yes" : "No");
+            t.Rows.Add(a.Id.ToString(), a.Name, a.Category, Theme.Money(a.Price), a.PriceMode, a.Capacity.ToString(), a.BookingType, a.MaxUnits.ToString(), a.Details, a.IsActive ? "Yes" : "No", Tables.Stamp(a.CreatedAt), Tables.Stamp(a.UpdatedAt));
         Theme.Bind(gridOffers, t);
     }
 
@@ -55,7 +55,8 @@ public partial class PricesPage : UserControl
             ("Price (PHP)", a.Price.ToString("0.##"), false), ("Max guests per unit (0 = no limit)", a.Capacity.ToString(), false),
             ("Price mode: PerPerson (entrance fee) / PerUnit / PerNight", a.PriceMode, false), ("Max units available (0 = unlimited)", a.MaxUnits.ToString(), false),
             ("Image path (optional)", a.ImagePath, false), ("Is an add-on? (yes/no)", a.IsAddOn ? "yes" : "no", false),
-            ("Booking type: Both / Day Tour / Overnight", a.BookingType, false));
+            ("Booking type: Both / Day Tour / Overnight", a.BookingType, false),
+            ("Amenities in this room (separate with commas)", a.Amenities, true));
         if (v == null) return false;
         if (v[0] == "" || v[1] == "") { Theme.Error("Name and category are required."); return false; }
         if (!decimal.TryParse(v[4], out decimal price) || price < 0) { Theme.Error("Price must be a valid number."); return false; }
@@ -66,6 +67,7 @@ public partial class PricesPage : UserControl
         if (type == null) { Theme.Error("Booking type must be Both, Day Tour or Overnight."); return false; }
         a.Name = v[0]; a.Category = v[1]; a.Description = v[2]; a.Details = v[3]; a.Price = price; a.Capacity = cap; a.PriceMode = mode;
         a.MaxUnits = max; a.ImagePath = v[8]; a.IsAddOn = v[9].ToLower().StartsWith("y"); a.BookingType = type;
+        a.Amenities = v[11];
         return true;
     }
 

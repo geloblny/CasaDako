@@ -87,10 +87,10 @@ public static class BookingService
     public static string Validate(List<(Accommodation a, int qty)> items, int guests, string type, DateTime ci, DateTime co, string name, string email, string phone)
     {
         if (items.Count == 0) return "Please add at least one accommodation to your booking.";
-        if (string.IsNullOrWhiteSpace(name) || name.Trim().Length < 2) return "Please enter your full name.";
+        if (string.IsNullOrWhiteSpace(name) || !Regex.IsMatch(name.Trim(), @"^\p{L}+( \p{L}+)*$") || name.Trim().Length < 2)
+            return "Full name must contain letters and spaces only.";
         if (!Regex.IsMatch(email ?? "", @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) return "Please enter a valid email address.";
-        string digits = Regex.Replace(phone ?? "", @"[\s\-\+\(\)]", "");
-        if (!Regex.IsMatch(digits, @"^\d{7,15}$")) return "Please enter a valid contact number (7-15 digits).";
+        if (!Regex.IsMatch(phone ?? "", @"^\+639\d{9}$")) return "Please enter a valid Philippine mobile number (+63 9XX XXX XXXX).";
         if (ci.Date < DateTime.Today) return "Check-in date cannot be in the past.";
         if (type == Over && co.Date <= ci.Date) return "For an overnight stay, check-out must be after check-in.";
         if (guests < 1) return "Number of guests must be at least 1.";

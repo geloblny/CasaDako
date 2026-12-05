@@ -3,7 +3,13 @@ using MongoDB.Bson.Serialization.Attributes;
 
 namespace CasaDako.Models;
 
-public abstract class Entity { [BsonId] public ObjectId Id { get; set; } }
+public abstract class Entity
+{
+    [BsonId] public ObjectId Id { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? UpdatedAt { get; set; }
+    public DateTime? DeletedAt { get; set; }
+}
 
 public class Admin : Entity
 {
@@ -17,7 +23,6 @@ public class Customer : Entity
     public string FullName { get; set; } = "";
     public string Email { get; set; } = "";
     public string Phone { get; set; } = "";
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 
 /// <summary>Any priced offer. PriceMode: PerPerson | PerUnit | PerNight</summary>
@@ -36,6 +41,7 @@ public class Accommodation : Entity
     public bool IsAddOn { get; set; }
     public int SortOrder { get; set; }
     public string BookingType { get; set; } = "Both";   // Both | Day Tour | Overnight
+    public string Amenities { get; set; } = "";   // comma-separated, e.g. "2 tables, Electric fan, Nature view"
 }
 
 /// <summary>Promotional discount. Empty Category = applies to everything.</summary>
@@ -88,7 +94,6 @@ public class Booking : Entity
     [BsonRepresentation(BsonType.Decimal128)] public decimal Total { get; set; }
     public string DealName { get; set; } = "";
     public string Status { get; set; } = "Pending";   // Pending, Confirmed, Cancelled, Completed
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 
 public class Amenity : Entity
@@ -103,8 +108,8 @@ public class Review : Entity
     public string CustomerName { get; set; } = "";
     public int Rating { get; set; }
     public string Comment { get; set; } = "";
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public bool IsVisible { get; set; } = true;
+    public bool IsAnonymous { get; set; }
 }
 
 public class CustomerConcern : Entity
@@ -114,7 +119,6 @@ public class CustomerConcern : Entity
     public string Phone { get; set; } = "";
     public string Subject { get; set; } = "";
     public string Message { get; set; } = "";
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public string Status { get; set; } = "Pending";   // Pending, In Progress, Resolved
     public string AdminResponse { get; set; } = "";
 }

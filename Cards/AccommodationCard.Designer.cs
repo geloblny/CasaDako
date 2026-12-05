@@ -22,100 +22,168 @@ partial class AccommodationCard
 
     private void InitializeComponent()
     {
-        this.components = new System.ComponentModel.Container();
-        this.pbPhoto = new System.Windows.Forms.PictureBox();
-        this.lblName = new System.Windows.Forms.Label();
-        this.lblDesc = new System.Windows.Forms.Label();
-        this.lblDetails = new System.Windows.Forms.Label();
-        this.lblPrice = new System.Windows.Forms.Label();
-        this.lblQtyText = new System.Windows.Forms.Label();
-        this.numQty = new System.Windows.Forms.NumericUpDown();
-        this.lblEst = new System.Windows.Forms.Label();
-        this.btnBook = new System.Windows.Forms.Button();
-        this.SuspendLayout();
+        pbPhoto = new PictureBox();
+        lblName = new Label();
+        lblDesc = new Label();
+        lblDetails = new Label();
+        lblPrice = new Label();
+        lblQtyText = new Label();
+        numQty = new NumericUpDown();
+        lblEst = new Label();
+        btnBook = new Button();
+        lblLeft = new Label();
+        btnAmenities = new Button();
+        ((System.ComponentModel.ISupportInitialize)pbPhoto).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)numQty).BeginInit();
+        SuspendLayout();
+        // 
         // pbPhoto
-        this.pbPhoto.Name = "pbPhoto";
-        this.pbPhoto.Location = new System.Drawing.Point(0, 0);
-        this.pbPhoto.Size = new System.Drawing.Size(340, 120);
-        this.pbPhoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-        this.pbPhoto.BackColor = System.Drawing.Color.FromArgb(232, 220, 190);
-        this.Controls.Add(this.pbPhoto);
+        // 
+        pbPhoto.BackColor = Color.FromArgb(232, 220, 190);
+        pbPhoto.Location = new Point(0, 0);
+        pbPhoto.Name = "pbPhoto";
+        pbPhoto.Size = new Size(340, 120);
+        pbPhoto.SizeMode = PictureBoxSizeMode.Zoom;
+        pbPhoto.TabIndex = 0;
+        pbPhoto.TabStop = false;
+        // 
         // lblName
-        this.lblName.Name = "lblName";
-        this.lblName.Text = "Name";
-        this.lblName.AutoSize = true;
-        this.lblName.Location = new System.Drawing.Point(14, 128);
-        this.lblName.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-        this.lblName.ForeColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.lblName.BackColor = System.Drawing.Color.Transparent;
-        this.Controls.Add(this.lblName);
+        // 
+        lblName.AutoSize = true;
+        lblName.BackColor = Color.Transparent;
+        lblName.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+        lblName.ForeColor = Color.FromArgb(34, 87, 56);
+        lblName.Location = new Point(14, 128);
+        lblName.Name = "lblName";
+        lblName.Size = new Size(62, 25);
+        lblName.TabIndex = 1;
+        lblName.Text = "Name";
+        // 
         // lblDesc
-        this.lblDesc.Name = "lblDesc";
-        this.lblDesc.Location = new System.Drawing.Point(14, 156);
-        this.lblDesc.Size = new System.Drawing.Size(312, 36);
-        this.lblDesc.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-        this.lblDesc.ForeColor = System.Drawing.Color.FromArgb(50, 50, 45);
-        this.Controls.Add(this.lblDesc);
+        // 
+        lblDesc.Font = new Font("Segoe UI", 9.5F);
+        lblDesc.ForeColor = Color.FromArgb(50, 50, 45);
+        lblDesc.Location = new Point(14, 156);
+        lblDesc.Name = "lblDesc";
+        lblDesc.Size = new Size(312, 36);
+        lblDesc.TabIndex = 2;
+        // 
         // lblDetails
-        this.lblDetails.Name = "lblDetails";
-        this.lblDetails.Location = new System.Drawing.Point(14, 196);
-        this.lblDetails.Size = new System.Drawing.Size(312, 36);
-        this.lblDetails.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Italic);
-        this.lblDetails.ForeColor = System.Drawing.Color.FromArgb(121, 85, 61);
-        this.Controls.Add(this.lblDetails);
+        // 
+        lblDetails.Font = new Font("Segoe UI", 9.5F, FontStyle.Italic);
+        lblDetails.ForeColor = Color.FromArgb(121, 85, 61);
+        lblDetails.Location = new Point(14, 196);
+        lblDetails.Name = "lblDetails";
+        lblDetails.Size = new Size(312, 36);
+        lblDetails.TabIndex = 3;
+        // 
         // lblPrice
-        this.lblPrice.Name = "lblPrice";
-        this.lblPrice.Text = "Price";
-        this.lblPrice.AutoSize = true;
-        this.lblPrice.Location = new System.Drawing.Point(14, 234);
-        this.lblPrice.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
-        this.lblPrice.ForeColor = System.Drawing.Color.FromArgb(121, 85, 61);
-        this.lblPrice.BackColor = System.Drawing.Color.Transparent;
-        this.Controls.Add(this.lblPrice);
+        // 
+        lblPrice.AutoSize = true;
+        lblPrice.BackColor = Color.Transparent;
+        lblPrice.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+        lblPrice.ForeColor = Color.FromArgb(121, 85, 61);
+        lblPrice.Location = new Point(14, 234);
+        lblPrice.Name = "lblPrice";
+        lblPrice.Size = new Size(67, 31);
+        lblPrice.TabIndex = 4;
+        lblPrice.Text = "Price";
+        // 
         // lblQtyText
-        this.lblQtyText.Name = "lblQtyText";
-        this.lblQtyText.Text = "Qty";
-        this.lblQtyText.AutoSize = true;
-        this.lblQtyText.Location = new System.Drawing.Point(14, 278);
-        this.lblQtyText.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.lblQtyText.ForeColor = System.Drawing.Color.FromArgb(50, 50, 45);
-        this.lblQtyText.BackColor = System.Drawing.Color.Transparent;
-        this.Controls.Add(this.lblQtyText);
+        // 
+        lblQtyText.AutoSize = true;
+        lblQtyText.BackColor = Color.Transparent;
+        lblQtyText.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        lblQtyText.ForeColor = Color.FromArgb(50, 50, 45);
+        lblQtyText.Location = new Point(14, 298);
+        lblQtyText.Name = "lblQtyText";
+        lblQtyText.Size = new Size(33, 19);
+        lblQtyText.TabIndex = 5;
+        lblQtyText.Text = "Qty";
+        // 
         // numQty
-        this.numQty.Name = "numQty";
-        this.numQty.Location = new System.Drawing.Point(60, 274);
-        this.numQty.Size = new System.Drawing.Size(70, 27);
-        this.numQty.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-        this.Controls.Add(this.numQty);
+        // 
+        numQty.Font = new Font("Segoe UI", 10F);
+        numQty.Location = new Point(60, 298);
+        numQty.Name = "numQty";
+        numQty.Size = new Size(70, 25);
+        numQty.TabIndex = 6;
+        // 
         // lblEst
-        this.lblEst.Name = "lblEst";
-        this.lblEst.Text = "Est. total";
-        this.lblEst.AutoSize = true;
-        this.lblEst.Location = new System.Drawing.Point(150, 278);
-        this.lblEst.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-        this.lblEst.ForeColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.lblEst.BackColor = System.Drawing.Color.Transparent;
-        this.Controls.Add(this.lblEst);
+        // 
+        lblEst.AutoSize = true;
+        lblEst.BackColor = Color.Transparent;
+        lblEst.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        lblEst.ForeColor = Color.FromArgb(34, 87, 56);
+        lblEst.Location = new Point(150, 302);
+        lblEst.Name = "lblEst";
+        lblEst.Size = new Size(66, 19);
+        lblEst.TabIndex = 7;
+        lblEst.Text = "Est. total";
+        // 
         // btnBook
-        this.btnBook.Name = "btnBook";
-        this.btnBook.Text = "Book Now";
-        this.btnBook.Size = new System.Drawing.Size(312, 38);
-        this.btnBook.BackColor = System.Drawing.Color.FromArgb(34, 87, 56);
-        this.btnBook.ForeColor = System.Drawing.Color.White;
-        this.btnBook.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnBook.FlatAppearance.BorderSize = 0;
-        this.btnBook.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.btnBook.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnBook.UseVisualStyleBackColor = false;
-        this.btnBook.Location = new System.Drawing.Point(14, 316);
-        this.Controls.Add(this.btnBook);
-        // self
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
-        this.Size = new System.Drawing.Size(340, 366);
-        this.Name = "AccommodationCard";
-        this.BackColor = System.Drawing.Color.FromArgb(245, 238, 220);
-        this.BackColor = System.Drawing.Color.White;
-        this.ResumeLayout(false);
-        this.PerformLayout();
+        // 
+        btnBook.BackColor = Color.FromArgb(34, 87, 56);
+        btnBook.Cursor = Cursors.Hand;
+        btnBook.FlatAppearance.BorderSize = 0;
+        btnBook.FlatAppearance.MouseOverBackColor = Color.DarkGreen;
+        btnBook.FlatStyle = FlatStyle.Flat;
+        btnBook.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnBook.ForeColor = Color.White;
+        btnBook.Location = new Point(14, 380);
+        btnBook.Name = "btnBook";
+        btnBook.Size = new Size(312, 38);
+        btnBook.TabIndex = 8;
+        btnBook.Text = "Book Now";
+        btnBook.UseVisualStyleBackColor = false;
+        // 
+        // lblLeft
+        // 
+        lblLeft.AutoSize = true;
+        lblLeft.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        lblLeft.Location = new Point(14, 270);
+        lblLeft.Name = "lblLeft";
+        lblLeft.Size = new Size(67, 15);
+        lblLeft.TabIndex = 9;
+        lblLeft.Text = "Availability";
+        // 
+        // btnAmenities
+        // 
+        btnAmenities.BackColor = Color.Beige;
+        btnAmenities.FlatAppearance.BorderSize = 0;
+        btnAmenities.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+        btnAmenities.FlatStyle = FlatStyle.Flat;
+        btnAmenities.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        btnAmenities.Location = new Point(14, 340);
+        btnAmenities.Name = "btnAmenities";
+        btnAmenities.Size = new Size(312, 32);
+        btnAmenities.TabIndex = 10;
+        btnAmenities.Text = "🛏 View Amenities";
+        btnAmenities.UseVisualStyleBackColor = false;
+        // 
+        // AccommodationCard
+        // 
+        AutoScaleMode = AutoScaleMode.Inherit;
+        BackColor = Color.White;
+        Controls.Add(btnAmenities);
+        Controls.Add(lblLeft);
+        Controls.Add(pbPhoto);
+        Controls.Add(lblName);
+        Controls.Add(lblDesc);
+        Controls.Add(lblDetails);
+        Controls.Add(lblPrice);
+        Controls.Add(lblQtyText);
+        Controls.Add(numQty);
+        Controls.Add(lblEst);
+        Controls.Add(btnBook);
+        Name = "AccommodationCard";
+        Size = new Size(340, 430);
+        ((System.ComponentModel.ISupportInitialize)pbPhoto).EndInit();
+        ((System.ComponentModel.ISupportInitialize)numQty).EndInit();
+        ResumeLayout(false);
+        PerformLayout();
     }
+
+    private Label lblLeft;
+    private Button btnAmenities;
 }
