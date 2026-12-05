@@ -10,7 +10,6 @@ public partial class InfoPage : UserControl
 {
     readonly MongoContext db = MongoContext.Instance;
     ResortInfo info;
-    TextBox txtGcash, txtGcashName;
 
     public InfoPage()
     {
@@ -21,7 +20,6 @@ public partial class InfoPage : UserControl
         info = db.Info.All().FirstOrDefault() ?? new ResortInfo();
         txtDesc.Text = info.Description; txtLoc.Text = info.Location; txtAddr.Text = info.Address;
         txtPhone.Text = info.Phone; txtEmail.Text = info.Email; txtHours.Text = info.Hours; txtImg.Text = info.HeroImagePath;
-        BuildGcash();
 
         btnBrowse.Click += (s, e) => { using var d = new OpenFileDialog { Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp" }; if (d.ShowDialog() == DialogResult.OK) txtImg.Text = d.FileName; };
         btnSaveInfo.Click += (s, e) => SaveInfo();
@@ -32,23 +30,11 @@ public partial class InfoPage : UserControl
         LoadAmenities();
     }
 
-    // ---------- GCash details (right column) ----------
-    void BuildGcash()
-    {
-        Controls.Add(Theme.Lbl("GCash number (online payment)", 10, FontStyle.Bold, Theme.Forest, 740, 20));
-        txtGcash = Theme.Txt(740, 46, 260);
-        Controls.Add(Theme.Lbl("GCash account name", 10, FontStyle.Bold, Theme.Forest, 740, 86));
-        txtGcashName = Theme.Txt(740, 112, 260);
-        txtGcash.Text = info.GcashNumber; txtGcashName.Text = info.GcashName;
-        Controls.Add(txtGcash); Controls.Add(txtGcashName);
-    }
-
     void SaveInfo()
     {
         if (txtDesc.Text.Trim() == "" || txtLoc.Text.Trim() == "") { Theme.Error("Description and location are required."); return; }
         info.Description = txtDesc.Text.Trim(); info.Location = txtLoc.Text.Trim(); info.Address = txtAddr.Text.Trim();
         info.Phone = txtPhone.Text.Trim(); info.Email = txtEmail.Text.Trim(); info.Hours = txtHours.Text.Trim(); info.HeroImagePath = txtImg.Text.Trim();
-        info.GcashNumber = txtGcash.Text.Trim(); info.GcashName = txtGcashName.Text.Trim();
         if (info.Id == ObjectId.Empty) db.Info.Insert(info); else db.Info.Update(info);
         Theme.Info("Resort information saved.");
     }
