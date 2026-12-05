@@ -19,15 +19,14 @@ partial class DealsForm
 
     private void InitializeComponent()
     {
-        body = new FlowLayoutPanel();
-        lblEntrance = new Label();
-        lblPromos = new Label();
-        pnlTop = new Panel();
-        btnBack = new Button();
-        lblTitle = new Label();
-        body.SuspendLayout();
-        pnlTop.SuspendLayout();
-        SuspendLayout();
+        this.components = new System.ComponentModel.Container();
+        this.body = new System.Windows.Forms.FlowLayoutPanel();
+        this.lblEntrance = new System.Windows.Forms.Label();
+        this.lblPromos = new System.Windows.Forms.Label();
+        this.pnlTop = new System.Windows.Forms.Panel();
+        this.btnBack = new System.Windows.Forms.Button();
+        this.lblTitle = new System.Windows.Forms.Label();
+        this.SuspendLayout();
         // 
         // body
         // 

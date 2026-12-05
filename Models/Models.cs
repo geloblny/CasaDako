@@ -36,7 +36,10 @@ public class Accommodation : Entity
     public int Capacity { get; set; }          // guests per unit, 0 = no limit
     public string PriceMode { get; set; } = "PerUnit";
     public int MaxUnits { get; set; }          // limited availability, 0 = unlimited
+    //added images
     public string ImagePath { get; set; } = "";
+    public string Image2 { get; set; } = "";
+    public string Image3 { get; set; } = "";
     public bool IsActive { get; set; } = true;
     public bool IsAddOn { get; set; }
     public int SortOrder { get; set; }
@@ -72,7 +75,14 @@ public class BookingItem
 }
 
 public class Booking : Entity
+
 {
+    public string PaymentMethod { get; set; } = "";         // Cash | Online
+    public string PaymentStatus { get; set; } = "Unpaid";   // Unpaid | Awaiting Verification | Paid | Rejected
+    public string ReceiptPath { get; set; } = "";
+    public string ReferenceNo { get; set; } = "";
+    public string PayerName { get; set; } = "";
+    public DateTime? ReceiptUploadedAt { get; set; }
     public string BookingCode { get; set; } = "";
     public ObjectId CustomerId { get; set; }
     public string CustomerName { get; set; } = "";
@@ -133,4 +143,6 @@ public class ResortInfo : Entity
     public string Address { get; set; } = "";
     public string Hours { get; set; } = "";
     public string HeroImagePath { get; set; } = "";
+    public string GcashNumber { get; set; } = "";
+    public string GcashName { get; set; } = "";
 }
