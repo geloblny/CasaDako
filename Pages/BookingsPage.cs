@@ -30,7 +30,7 @@ public partial class BookingsPage : UserControl
         btnComplete.Click += (s, e) => SetStatus("Completed");
         btnPending.Click += (s, e) => SetStatus("Pending");
         btnDetails.Click += (s, e) => ShowDetails();
-        btnDelete.Click += (s, e) => { var b = Sel(); if (b != null && Theme.Confirm("Permanently delete this booking?")) { db.Bookings.Delete(b.Id); LoadBookings(); } };
+        btnDelete.Click += (s, e) => { var b = Sel(); if (b != null && Theme.Confirm("Delete this booking? You can restore it later from Records & History.")) { db.Bookings.Delete(b.Id); LoadBookings(); } };
     }
 
     void LoadBookings()

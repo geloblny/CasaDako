@@ -148,28 +148,70 @@ public static class Theme
 
     /// <summary>Generic input dialog. Returns null if cancelled. A field labelled "Image path..." gets a Browse button.</summary>
     public static string[] Prompt(string title, params (string label, string value, bool multi)[] fields)
+    => PromptValidated(title, null, fields);
+
+    /// <summary>Input dialog that stays open until required (*) fields are filled and the validate function returns null.</summary>
+    public static string[] PromptValidated(string title, Func<string[], string> validate, params (string label, string value, bool multi)[] fields)
     {
         var f = new Form { Text = title, StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false, BackColor = Beige, Font = F(10) };
-        var boxes = new List<TextBox>(); int y = 14;
+        var ep = new ErrorProvider { BlinkStyle = ErrorBlinkStyle.NeverBlink };
+        var boxes = new List<TextBox>(); var required = new List<bool>(); var prefixes = new List<string>(); int y = 14;
+        string[] Values() => boxes.Select((b, i) => prefixes[i] + b.Text.Trim()).ToArray();
+
         foreach (var (label, value, multi) in fields)
         {
-            f.Controls.Add(Lbl(label, 9.5f, FontStyle.Bold, Forest, 16, y));
-            bool isImg = label.StartsWith("Image path", StringComparison.OrdinalIgnoreCase);
-            var t = Txt(16, y + 22, isImg ? 340 : 440, multi, multi ? 70 : 27); t.Text = value ?? "";
-            f.Controls.Add(t); boxes.Add(t);
-            if (isImg)
+            bool ph = label.Contains("[ph]");                       // Philippine number: +63 + 10 digits
+            bool digitsOnly = ph || label.Contains("[digits]");
+            string shown = label.Replace("[ph]", "").Replace("[digits]", "").Replace("  ", " ").Trim();
+            f.Controls.Add(Lbl(shown, 9.5f, FontStyle.Bold, Forest, 16, y));
+
+            var t = Txt(ph ? 66 : 16, y + 22, ph ? 370 : 420, multi, multi ? 70 : 27); t.Text = value ?? "";
+            t.TextChanged += (s, e) => ep.SetError(t, "");
+            if (ph)
+                f.Controls.Add(new Label
+                {
+                    Text = "+63",
+                    Left = 16,
+                    Top = y + 22,
+                    Width = 50,
+                    Height = 27,
+                    TextAlign = ContentAlignment.MiddleCenter,
+                    BorderStyle = BorderStyle.FixedSingle,
+                    BackColor = Sand,
+                    ForeColor = Forest,
+                    Font = F(10, FontStyle.Bold)
+                });
+            if (digitsOnly)
             {
-                var br = Btn("Browse...", Forest, Color.White, 90, 27);
-                br.Font = F(9, FontStyle.Bold); br.Left = 366; br.Top = y + 22;
-                br.Click += (s, e) => { var p = PickImage(); if (p != null) t.Text = p; };
-                f.Controls.Add(br);
+                t.MaxLength = ph ? 10 : 15;
+                t.KeyPress += (s, e) => { if (!char.IsControl(e.KeyChar) && (e.KeyChar < '0' || e.KeyChar > '9')) e.Handled = true; };
+                t.TextChanged += (s, e) =>
+                {
+                    string clean = new string(t.Text.Where(c => c >= '0' && c <= '9').ToArray());
+                    if (clean != t.Text) { int pos = t.SelectionStart; t.Text = clean; t.SelectionStart = Math.Min(pos, clean.Length); }
+                };
             }
+            f.Controls.Add(t); boxes.Add(t); prefixes.Add(ph ? "+63" : ""); required.Add(shown.EndsWith("*"));
             y += multi ? 105 : 58;
         }
-        var ok = Btn("Save", Forest, Color.White, 100, 36); ok.Left = 250; ok.Top = y + 5; ok.DialogResult = DialogResult.OK;
-        var cancel = Btn("Cancel", Brown, Color.White, 100, 36); cancel.Left = 356; cancel.Top = y + 5; cancel.DialogResult = DialogResult.Cancel;
+
+        var err = Lbl("", 9.5f, FontStyle.Bold, Color.Firebrick, 16, y); err.MaximumSize = new Size(440, 0); f.Controls.Add(err);
+        var ok = Btn("Save", Forest, Color.White, 100, 36); ok.Left = 250; ok.Top = y + 42;
+        var cancel = Btn("Cancel", Brown, Color.White, 100, 36); cancel.Left = 356; cancel.Top = y + 42; cancel.DialogResult = DialogResult.Cancel;
+        ok.Click += (s, e) =>
+        {
+            bool missing = false;
+            for (int i = 0; i < boxes.Count; i++)
+                if (required[i] && boxes[i].Text.Trim() == "") { ep.SetError(boxes[i], "This field can't be left empty"); missing = true; }
+            if (missing) { err.Text = "Please fill in all required fields (*)."; return; }
+            string msg = validate?.Invoke(Values());
+            if (msg != null) { err.Text = msg; return; }
+            f.DialogResult = DialogResult.OK;
+        };
         f.Controls.Add(ok); f.Controls.Add(cancel); f.AcceptButton = ok; f.CancelButton = cancel;
-        f.AutoScroll = true; f.ClientSize = new Size(480, Math.Min(y + 58, 600));
-        return f.ShowDialog() == DialogResult.OK ? boxes.Select(b => b.Text.Trim()).ToArray() : null;
+        f.AutoScroll = true; f.ClientSize = new Size(480, Math.Min(y + 42 + 36 + 16, 620));
+        var result = f.ShowDialog() == DialogResult.OK ? Values() : null;
+        f.Dispose(); ep.Dispose();
+        return result;
     }
 }

@@ -1,10 +1,11 @@
-using System.Data;
-using System.Text;
 using CasaDako.Database;
 using CasaDako.Helpers;
 using CasaDako.Models;
 using CasaDako.Services;
 using MongoDB.Bson;
+using System.Data;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace CasaDako.Forms;
 
@@ -84,6 +85,7 @@ public partial class BookingForm : Form
     {
         bool over = chkOvernight.Checked;
         dtOut.Enabled = over;                                   // Day Tour: only check-in is usable
+        lblTime.Text = "🕒 " + TimeText(BType);
         if (over) { if (dtOut.Value.Date <= dtIn.Value.Date) dtOut.Value = dtIn.Value.Date.AddDays(1); }
         else dtOut.Value = dtIn.Value.Date;
 
@@ -193,6 +195,7 @@ public partial class BookingForm : Form
         var p = BookingService.Calc(selected, (int)numGuests.Value, BType, dtIn.Value, dtOut.Value, ad);
         var sb = new StringBuilder();
         sb.AppendLine($"Type: {BType}");
+        sb.AppendLine($"Time: {TimeText(BType)}");
         sb.AppendLine($"Check-in: {dtIn.Value:MMM dd, yyyy}");
         if (chkOvernight.Checked) sb.AppendLine($"Check-out: {dtOut.Value:MMM dd, yyyy} ({p.Nights} night/s)");
         sb.AppendLine($"Guests: {numGuests.Value}");
@@ -207,9 +210,44 @@ public partial class BookingForm : Form
 
     void Submit()
     {
+        // required fields
+        errorProvider1.Clear();
+        bool missing = false;
+        foreach (var (box, label) in new[] { (txtName, "Full name"), (txtEmail, "Email"), (txtPhone, "Contact number") })
+            if (string.IsNullOrWhiteSpace(box.Text)) { errorProvider1.SetError(box, label + " can't be left empty"); missing = true; }
+        if (missing) { Theme.Error("Please fill in all required fields (*)."); return; }
+
+        // full name must contain letters and spaces only
+        if (!System.Text.RegularExpressions.Regex.IsMatch(txtName.Text.Trim(), @"^\p{L}+( \p{L}+)*$"))
+        {
+            errorProvider1.SetError(txtName, "Letters only");
+            Theme.Error("Full name must contain letters and spaces only (no numbers or symbols).");
+            txtName.Focus();
+            return;
+        }
+
+        // Gmail only (checked BEFORE saving anything)
+        if (!System.Text.RegularExpressions.Regex.IsMatch(txtEmail.Text.Trim(), @"^[A-Za-z0-9._%+-]+@gmail\.com$",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            errorProvider1.SetError(txtEmail, "Gmail addresses only");
+            Theme.Error("Please enter a valid Gmail address (example: juan@gmail.com).");
+            txtEmail.Focus();
+            return;
+        }
+
+        if (!System.Text.RegularExpressions.Regex.IsMatch(txtPhone.Text.Trim(), @"^9\d{9}$"))
+        {
+            errorProvider1.SetError(txtPhone, "10 digits starting with 9");
+            Theme.Error("Enter a valid Philippine mobile number: 10 digits starting with 9 (example: 9171234567).");
+            txtPhone.Focus();
+            return;
+        }
+
+        // save the booking
         try
         {
-            var (b, err) = BookingService.Submit(selected.ToList(), (int)numGuests.Value, BType, dtIn.Value, dtOut.Value, txtName.Text, txtEmail.Text, txtPhone.Text, SelectedAddons());
+            var (b, err) = BookingService.Submit(selected.ToList(), (int)numGuests.Value, BType, dtIn.Value, dtOut.Value, txtName.Text, txtEmail.Text, "+63" + txtPhone.Text.Trim(), SelectedAddons());
             if (err != null) { Theme.Error(err, "Cannot submit booking"); return; }
             using (var pay = new PaymentForm(b))
             {
@@ -221,4 +259,10 @@ public partial class BookingForm : Form
         }
         catch (Exception ex) { Theme.Error("Could not submit booking: " + ex.Message); }
     }
+
+    static string TimeText(string type) => type == BookingService.Over
+    ? "2:00 PM check-in, 12:00 PM (noon) check-out"
+    : "8:00 AM - 5:00 PM";
+
+
 }

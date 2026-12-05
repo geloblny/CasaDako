@@ -13,9 +13,6 @@ partial class LandingForm
     private System.Windows.Forms.FlowLayoutPanel content;
     private System.Windows.Forms.Panel pnlNav;
     private System.Windows.Forms.Label lblBrand;
-    private System.Windows.Forms.FlowLayoutPanel flowNav;
-    private System.Windows.Forms.Button btnHome;
-    private System.Windows.Forms.Button btnAdmin;
     private System.Windows.Forms.Panel pnlHero;
     private System.Windows.Forms.Label lblHeroName;
     private System.Windows.Forms.Label lblHeroLoc;
@@ -61,16 +58,13 @@ partial class LandingForm
         lblEmail = new Label();
         lblHours = new Label();
         pnlNav = new Panel();
-        lblBrand = new Label();
-        flowNav = new FlowLayoutPanel();
-        btnHome = new Button();
         btnAdmin = new Button();
+        lblBrand = new Label();
         content.SuspendLayout();
         pnlHero.SuspendLayout();
         flowActions.SuspendLayout();
         pnlContact.SuspendLayout();
         pnlNav.SuspendLayout();
-        flowNav.SuspendLayout();
         SuspendLayout();
         // 
         // content
@@ -348,13 +342,29 @@ partial class LandingForm
         // pnlNav
         // 
         pnlNav.BackColor = Color.FromArgb(34, 87, 56);
+        pnlNav.Controls.Add(btnAdmin);
         pnlNav.Controls.Add(lblBrand);
-        pnlNav.Controls.Add(flowNav);
         pnlNav.Dock = DockStyle.Top;
         pnlNav.Location = new Point(0, 0);
         pnlNav.Name = "pnlNav";
         pnlNav.Size = new Size(1100, 64);
         pnlNav.TabIndex = 1;
+        // 
+        // btnAdmin
+        // 
+        btnAdmin.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnAdmin.BackColor = Color.FromArgb(121, 85, 61);
+        btnAdmin.Cursor = Cursors.Hand;
+        btnAdmin.FlatAppearance.BorderSize = 0;
+        btnAdmin.FlatStyle = FlatStyle.Flat;
+        btnAdmin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnAdmin.ForeColor = Color.White;
+        btnAdmin.Location = new Point(937, 15);
+        btnAdmin.Name = "btnAdmin";
+        btnAdmin.Size = new Size(151, 38);
+        btnAdmin.TabIndex = 4;
+        btnAdmin.Text = "Admin Login";
+        btnAdmin.UseVisualStyleBackColor = false;
         // 
         // lblBrand
         // 
@@ -367,47 +377,6 @@ partial class LandingForm
         lblBrand.Size = new Size(180, 32);
         lblBrand.TabIndex = 0;
         lblBrand.Text = "🏔  Casa Dako";
-        // 
-        // flowNav
-        // 
-        flowNav.Controls.Add(btnHome);
-        flowNav.Controls.Add(btnAdmin);
-        flowNav.Dock = DockStyle.Right;
-        flowNav.Location = new Point(812, 0);
-        flowNav.Name = "flowNav";
-        flowNav.Padding = new Padding(0, 13, 10, 0);
-        flowNav.Size = new Size(288, 64);
-        flowNav.TabIndex = 1;
-        // 
-        // btnHome
-        // 
-        btnHome.BackColor = Color.FromArgb(34, 87, 56);
-        btnHome.Cursor = Cursors.Hand;
-        btnHome.FlatAppearance.BorderSize = 0;
-        btnHome.FlatStyle = FlatStyle.Flat;
-        btnHome.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        btnHome.ForeColor = Color.White;
-        btnHome.Location = new Point(3, 16);
-        btnHome.Name = "btnHome";
-        btnHome.Size = new Size(100, 38);
-        btnHome.TabIndex = 0;
-        btnHome.Text = "Home";
-        btnHome.UseVisualStyleBackColor = false;
-        // 
-        // btnAdmin
-        // 
-        btnAdmin.BackColor = Color.FromArgb(121, 85, 61);
-        btnAdmin.Cursor = Cursors.Hand;
-        btnAdmin.FlatAppearance.BorderSize = 0;
-        btnAdmin.FlatStyle = FlatStyle.Flat;
-        btnAdmin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        btnAdmin.ForeColor = Color.White;
-        btnAdmin.Location = new Point(109, 16);
-        btnAdmin.Name = "btnAdmin";
-        btnAdmin.Size = new Size(130, 38);
-        btnAdmin.TabIndex = 2;
-        btnAdmin.Text = "Admin Login";
-        btnAdmin.UseVisualStyleBackColor = false;
         // 
         // LandingForm
         // 
@@ -431,7 +400,8 @@ partial class LandingForm
         pnlContact.PerformLayout();
         pnlNav.ResumeLayout(false);
         pnlNav.PerformLayout();
-        flowNav.ResumeLayout(false);
         ResumeLayout(false);
     }
+
+    private Button btnAdmin;
 }
