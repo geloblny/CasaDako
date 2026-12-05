@@ -50,6 +50,7 @@ public static class Tables
         sb.AppendLine(); sb.AppendLine($"TOTAL: {Theme.Money(b.Total)}");
         if (!string.IsNullOrEmpty(b.PaymentMethod)) sb.AppendLine($"Payment: {b.PaymentMethod} ({b.PaymentStatus})");
         if (!string.IsNullOrEmpty(b.ReferenceNo)) sb.AppendLine($"Reference no.: {b.ReferenceNo}");
+        if (!string.IsNullOrEmpty(b.PayerName)) sb.AppendLine($"GCash account name: {b.PayerName}");
         return sb.ToString();
     }
 }

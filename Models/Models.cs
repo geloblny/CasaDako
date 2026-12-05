@@ -76,6 +76,7 @@ public class Booking : Entity
     public string PaymentStatus { get; set; } = "Unpaid";   // Unpaid | Awaiting Verification | Paid | Rejected
     public string ReceiptPath { get; set; } = "";
     public string ReferenceNo { get; set; } = "";
+    public string PayerName { get; set; } = "";
     public DateTime? ReceiptUploadedAt { get; set; }
     public string BookingCode { get; set; } = "";
     public ObjectId CustomerId { get; set; }
