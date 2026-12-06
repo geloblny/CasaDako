@@ -91,6 +91,11 @@ public partial class BookingsPage : UserControl
 
         void SetPay(string status)
         {
+            string msg = status == "Paid"
+                ? (online ? "Verify this payment and mark the booking as PAID?" : "Mark this booking as PAID?")
+                : "Reject this payment?";
+            if (!Theme.Confirm(msg)) return;   // accidental click: do nothing
+
             b.PaymentStatus = status;
             if (status == "Paid" && b.Status == "Pending") b.Status = "Confirmed";
             db.Bookings.Update(b); f.DialogResult = DialogResult.OK;
