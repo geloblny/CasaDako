@@ -27,6 +27,10 @@ public partial class BookingForm : Form
     public BookingForm(Accommodation preselect = null, int initialQty = 1)
     {
         InitializeComponent();
+        Theme.LettersOnly(txtName, 60);
+        Theme.DigitsOnly(txtPhone, 10);          //  10 digits only for the number field, no spaces or symbols
+        txtEmail.MaxLength = 60;
+        txtEmail.KeyPress += (s, e) => { if (e.KeyChar == ' ') e.Handled = true; };   // no spaces in emails
         Theme.StyleGrid(gridSel);
         BuildGallery();
         foreach (var b in new[] { btnAdd, btnRemove, btnSubmit, btnCancel }) Theme.Round(b, 10);
@@ -34,7 +38,13 @@ public partial class BookingForm : Form
         dtIn.MinDate = DateTime.Today; dtOut.MinDate = DateTime.Today;
         numGuests.Minimum = 1; numGuests.Maximum = 200; numGuests.Value = 1;
         numAccQty.Minimum = 1; numAccQty.Maximum = 50; numAccQty.Value = 1;
+        foreach (var tb in new[] { txtName, txtEmail, txtPhone }) // clear error when user types
+            tb.TextChanged += (s, e) => errorProvider1.SetError(tb, "");
 
+        txtPhone.KeyPress += (s, e) => // only allow 9 as the first digit, then any digits after that
+        {
+            if (!char.IsControl(e.KeyChar) && txtPhone.SelectionStart == 0 && e.KeyChar != '9') e.Handled = true;
+        };
 
         allStays = db.Accommodations.Where(a => a.IsActive && !a.IsAddOn && a.PriceMode != "PerPerson").OrderBy(a => a.SortOrder).ToList();
         addons = db.Accommodations.Where(a => a.IsActive && a.IsAddOn).OrderBy(a => a.SortOrder).ToList();

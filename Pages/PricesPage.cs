@@ -77,7 +77,7 @@ public partial class PricesPage : UserControl
 
     bool EditDeal(Deal d, bool isNew)
     {
-        var v = Theme.Prompt(isNew ? "Add Deal" : "Edit Deal", ("Title", d.Title, false), ("Description", d.Description, true), ("Discount percent (0-100)", d.DiscountPercent.ToString(), false), ("Applies to category (blank = all)", d.Category, false));
+        var v = Theme.Prompt(isNew ? "Add Deal" : "Edit Deal", ("Title", d.Title, false), ("Description", d.Description, true), ("Discount percent (0-100) [digits]", d.DiscountPercent.ToString(), false), ("Applies to category (blank = all)", d.Category, false));
         if (v == null) return false;
         if (v[0] == "") { Theme.Error("Title is required."); return false; }
         if (!double.TryParse(v[2], out double pct) || pct < 0 || pct > 100) { Theme.Error("Discount must be between 0 and 100."); return false; }

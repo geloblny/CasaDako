@@ -66,9 +66,11 @@ public class PaymentForm : Form
         pnlOnline.Controls.Add(steps);
 
         pnlOnline.Controls.Add(Theme.Lbl("Reference number *", 9.5f, FontStyle.Bold, Theme.Forest, 30, 318));
-        txtRef = Theme.Txt(30, 340, 460); pnlOnline.Controls.Add(txtRef);
+        txtRef = Theme.Txt(30, 340, 460); pnlOnline.Controls.Add(txtRef); 
+        Theme.DigitsOnly(txtRef, 13);
         pnlOnline.Controls.Add(Theme.Lbl("Name of the GCash account you paid from *", 9.5f, FontStyle.Bold, Theme.Forest, 30, 378));
-        txtPayer = Theme.Txt(30, 400, 460); pnlOnline.Controls.Add(txtPayer);
+        txtPayer = Theme.Txt(30, 400, 460); pnlOnline.Controls.Add(txtPayer); 
+        Theme.LettersOnly(txtPayer, 60);
 
         var attach = Theme.Btn("Attach screenshot (optional)", Theme.Sand, Theme.TextDark, 230, 34, (s, e) => PickScreenshot());
         attach.Left = 30; attach.Top = 442;

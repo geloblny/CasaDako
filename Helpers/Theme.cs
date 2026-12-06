@@ -165,8 +165,9 @@ public static class Theme
         foreach (var (label, value, multi) in fields)
         {
             bool ph = label.Contains("[ph]");                       // Philippine number: +63 + 10 digits
+            bool letters = label.Contains("[letters]");             // letters only (name field)
             bool digitsOnly = ph || label.Contains("[digits]");
-            string shown = label.Replace("[ph]", "").Replace("[digits]", "").Replace("  ", " ").Trim();
+            string shown = label.Replace("[ph]", "").Replace("[digits]", "").Replace("[letters]", "").Replace("  ", " ").Trim();
             f.Controls.Add(Lbl(shown, 9.5f, FontStyle.Bold, Forest, 16, y));
 
             bool isImg = shown.StartsWith("Image path", StringComparison.OrdinalIgnoreCase);   // gets a Browse button
@@ -193,7 +194,7 @@ public static class Theme
                     ForeColor = Forest,
                     Font = F(10, FontStyle.Bold)
                 });
-            if (digitsOnly)
+            if (digitsOnly) 
             {
                 t.MaxLength = ph ? 10 : 15;
                 t.KeyPress += (s, e) => { if (!char.IsControl(e.KeyChar) && (e.KeyChar < '0' || e.KeyChar > '9')) e.Handled = true; };
@@ -203,6 +204,7 @@ public static class Theme
                     if (clean != t.Text) { int pos = t.SelectionStart; t.Text = clean; t.SelectionStart = Math.Min(pos, clean.Length); }
                 };
             }
+            if (letters) LettersOnly(t, 60); // letters, spaces, apostrophe, hyphen, period
             f.Controls.Add(t); boxes.Add(t); prefixes.Add(ph ? "+63" : ""); required.Add(shown.EndsWith("*"));
             y += multi ? 105 : 58;
         }
@@ -225,5 +227,39 @@ public static class Theme
         var result = f.ShowDialog() == DialogResult.OK ? Values() : null;
         f.Dispose(); ep.Dispose();
         return result;
+    }
+
+    // Letters, spaces, apostrophe, hyphen, period (e.g. "Ma. Dela Cruz", "O'Brien", "Jean-Luc")
+    public static void LettersOnly(TextBox t, int maxLen = 60)
+    {
+        t.MaxLength = maxLen;
+        t.KeyPress += (s, e) =>
+        {
+            if (char.IsControl(e.KeyChar)) return;                 // allow Backspace, Ctrl+C/V, etc.
+            if (!(char.IsLetter(e.KeyChar) || " '-.".Contains(e.KeyChar))) e.Handled = true;
+            // block leading space / double space
+            else if (e.KeyChar == ' ' && (t.SelectionStart == 0 || (t.SelectionStart > 0 && t.Text[t.SelectionStart - 1] == ' '))) e.Handled = true;
+        };
+        CleanOnChange(t, c => char.IsLetter(c) || " '-.".Contains(c));   // handles paste
+    }
+
+    public static void DigitsOnly(TextBox t, int maxLen)
+    {
+        t.MaxLength = maxLen;
+        t.KeyPress += (s, e) => { if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar)) e.Handled = true; };
+        CleanOnChange(t, char.IsDigit);
+    }
+
+    // Strips disallowed characters if the user PASTES something (KeyPress doesn't catch paste)
+    static void CleanOnChange(TextBox t, Func<char, bool> allowed)
+    {
+        t.TextChanged += (s, e) =>
+        {
+            string clean = new string(t.Text.Where(allowed).ToArray());
+            if (clean == t.Text) return;
+            int pos = t.SelectionStart;
+            t.Text = clean;
+            t.SelectionStart = Math.Min(pos, clean.Length);
+        };
     }
 }

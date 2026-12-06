@@ -15,6 +15,9 @@ public partial class InfoPage : UserControl
     public InfoPage()
     {
         InitializeComponent();
+        Theme.DigitsOnly(txtPhone, 11);
+        txtEmail.KeyPress += (s, e) => { if (e.KeyChar == ' ') e.Handled = true; };   // no spaces in emails
+        txtEmail.MaxLength = 60;
         Theme.StyleGrid(gridAmen);
         foreach (var b in new[] { btnBrowse, btnSaveInfo, btnAddAmen, btnEditAmen, btnDelAmen, btnToggleAmen }) Theme.Round(b, 10);
 
@@ -36,9 +39,11 @@ public partial class InfoPage : UserControl
     void BuildGcash()
     {
         Controls.Add(Theme.Lbl("GCash number (online payment)", 10, FontStyle.Bold, Theme.Forest, 740, 20));
-        txtGcash = Theme.Txt(740, 46, 260);
+        txtGcash = Theme.Txt(740, 46, 260); 
+        Theme.DigitsOnly(txtGcash, 11);
         Controls.Add(Theme.Lbl("GCash account name", 10, FontStyle.Bold, Theme.Forest, 740, 86));
-        txtGcashName = Theme.Txt(740, 112, 260);
+        txtGcashName = Theme.Txt(740, 112, 260); 
+        Theme.LettersOnly(txtGcashName, 60);
         txtGcash.Text = info.GcashNumber; txtGcashName.Text = info.GcashName;
         Controls.Add(txtGcash); Controls.Add(txtGcashName);
     }

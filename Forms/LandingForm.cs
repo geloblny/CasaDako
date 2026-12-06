@@ -83,7 +83,7 @@ public partial class LandingForm : Form
             if (!int.TryParse(vals[2], out int r) || r < 1 || r > 5) return "Rating must be a number from 1 to 5.";
             return null;
         },
-            ("Your name *", "", false), ("Post anonymously? (yes/no) *", "no", false), ("Rating (1-5) *", "5", false), ("Your review *", "", true));
+            ("Your name [letters] *", "", false), ("Post anonymously? (yes/no) *", "no", false), ("Rating (1-5) *", "5", false), ("Your review *", "", true));
         if (v == null) return;
         try
         {
@@ -103,7 +103,7 @@ public partial class LandingForm : Form
             if (!System.Text.RegularExpressions.Regex.IsMatch(vals[2], @"^\+639\d{9}$")) return "Enter a valid Philippine mobile number: 10 digits starting with 9 (example: 9171234567).";
             return null;
         },
-            ("Full name *", "", false), ("Email address (Gmail) *", "", false), ("Contact number [ph] *", "", false), ("Subject *", "", false), ("Message *", "", true));
+            ("Full name [letters] *", "", false), ("Email address (Gmail) *", "", false), ("Contact number [ph] *", "", false), ("Subject *", "", false), ("Message *", "", true));
         if (v == null) return;
         try
         {
