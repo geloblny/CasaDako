@@ -129,7 +129,14 @@ public class PaymentForm : Form
         }
         catch (Exception ex) { Theme.Error("Could not submit payment details: " + ex.Message); }
     }
-
+    // clicking the X (or Alt+F4) without finishing = the customer is leaving without paying
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        if (DialogResult != DialogResult.OK && e.CloseReason == CloseReason.UserClosing
+            && !Theme.Confirm("Leave without paying? Your booking will be cancelled."))
+            e.Cancel = true;
+        base.OnFormClosing(e);
+    }
     void Finish(string msg)
     {
         MessageBox.Show($"Thank you, {b.CustomerName}! Your booking request was received.\n\n{msg}\n\nPlease keep your Booking ID when following up with the resort.\n\n" + Tables.Receipt(b),

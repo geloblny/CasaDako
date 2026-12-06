@@ -262,8 +262,12 @@ public partial class BookingForm : Form
             using (var pay = new PaymentForm(b))
             {
                 if (pay.ShowDialog(this) != DialogResult.OK)
-                    MessageBox.Show($"Thank you, {b.CustomerName}! Your booking request was received (Booking ID: {b.BookingCode}).\n\nYou have not chosen a payment method yet. Please pay at the resort or contact us.\n\n" + Tables.Receipt(b),
-                        "Booking Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                {
+                    // the customer left the payment window without choosing Cash or sending payment details
+                    b.Status = "Cancelled"; b.PaymentStatus = "Unpaid";
+                    db.Bookings.Update(b);
+                    Theme.Info($"Your booking {b.BookingCode} was cancelled because the payment was not completed.", "Booking Cancelled");
+                }
             }
             Close();
         }
