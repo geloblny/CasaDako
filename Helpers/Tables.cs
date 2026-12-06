@@ -7,6 +7,8 @@ namespace CasaDako.Helpers;
 public static class Tables
 {
     public static string D(DateTime d) => d.ToString("MMM dd, yyyy");
+    /// <summary>Created / Updated / Deleted time shown in the admin grids. Null (never updated / not deleted) shows "-".</summary>
+    public static string Stamp(DateTime? d) => d == null ? "-" : d.Value.ToLocalTime().ToString("MMM dd, yyyy h:mm tt");
 
     public static DataTable Bookings(IEnumerable<Booking> list)
     {

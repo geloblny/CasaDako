@@ -27,7 +27,9 @@ public partial class AccommodationCard : UserControl
         lblName.Text = a.Name; lblDesc.Text = a.Description; lblDetails.Text = a.Details;
         lblPrice.Text = Theme.Money(a.Price) + (a.PriceMode == "PerNight" ? " / night" : "");
         //numQty.Minimum = 1; numQty.Maximum = 50; numQty.Value = 1;
-        pbPhoto.Image = Theme.FindPhoto(a) ?? Theme.Placeholder(Theme.CategoryIcon(a.Category), 340, 120);
+        var photo = Theme.FindPhoto(a);
+        pbPhoto.Image = photo != null ? Theme.Cover(photo, 340, 232) : Theme.Placeholder(Theme.CategoryIcon(a.Category), 340, 232);
+        photo?.Dispose();
         //availability label
         if (a.MaxUnits <= 0)
         {

@@ -86,7 +86,7 @@ public partial class BookingsPage : UserControl
         {
             f.Controls.Add(Theme.Lbl("Payment receipt", 10, FontStyle.Bold, Theme.Forest, 470, 14));
             f.Controls.Add(new PictureBox { Left = 470, Top = 40, Width = 396, Height = 514, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle, Image = receipt });
-            if (receipt == null) f.Controls.Add(Theme.Lbl("No receipt uploaded yet.", 10, FontStyle.Italic, Theme.Brown, 480, 50));
+            if (receipt == null) f.Controls.Add(Theme.Lbl("No screenshot attached (optional for the customer).", 10, FontStyle.Italic, Theme.Brown, 480, 50));
         }
 
         void SetPay(string status)

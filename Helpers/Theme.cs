@@ -109,7 +109,11 @@ public static class Theme
             Directory.CreateDirectory(dir);
             string name = Path.GetFileName(d.FileName), dest = Path.Combine(dir, name);
             if (!string.Equals(Path.GetFullPath(d.FileName), Path.GetFullPath(dest), StringComparison.OrdinalIgnoreCase))
+            {
+                // a different photo with the same file name already exists: keep both, don't overwrite
+                if (File.Exists(dest)) { name = Path.GetFileNameWithoutExtension(name) + "_" + DateTime.Now.ToString("yyMMddHHmmss") + Path.GetExtension(name); dest = Path.Combine(dir, name); }
                 File.Copy(d.FileName, dest, true);
+            }
             return Path.Combine("Resources", "Photos", name);
         }
         catch { return d.FileName; }
@@ -165,8 +169,16 @@ public static class Theme
             string shown = label.Replace("[ph]", "").Replace("[digits]", "").Replace("  ", " ").Trim();
             f.Controls.Add(Lbl(shown, 9.5f, FontStyle.Bold, Forest, 16, y));
 
-            var t = Txt(ph ? 66 : 16, y + 22, ph ? 370 : 420, multi, multi ? 70 : 27); t.Text = value ?? "";
+            bool isImg = shown.StartsWith("Image path", StringComparison.OrdinalIgnoreCase);   // gets a Browse button
+            var t = Txt(ph ? 66 : 16, y + 22, ph ? 370 : isImg ? 320 : 420, multi, multi ? 70 : 27); t.Text = value ?? "";
             t.TextChanged += (s, e) => ep.SetError(t, "");
+            if (isImg)
+            {
+                var br = Btn("Browse...", Forest, Color.White, 92, 27);
+                br.Font = F(9, FontStyle.Bold); br.Left = 344; br.Top = y + 22;
+                br.Click += (s, e) => { var p = PickImage(); if (p != null) t.Text = p; };
+                f.Controls.Add(br);
+            }
             if (ph)
                 f.Controls.Add(new Label
                 {
