@@ -48,22 +48,22 @@ partial class LandingForm
         flowAmenities = new FlowLayoutPanel();
         lblReviewTitle = new Label();
         flowReviews = new FlowLayoutPanel();
-        flowActions = new FlowLayoutPanel();
-        btnWriteReview = new Button();
-        btnSendConcern = new Button();
         lblContactTitle = new Label();
         pnlContact = new Panel();
         lblAddress = new Label();
         lblPhone = new Label();
         lblEmail = new Label();
         lblHours = new Label();
+        flowActions = new FlowLayoutPanel();
+        btnWriteReview = new Button();
+        btnSendConcern = new Button();
         pnlNav = new Panel();
         btnAdmin = new Button();
         lblBrand = new Label();
         content.SuspendLayout();
         pnlHero.SuspendLayout();
-        flowActions.SuspendLayout();
         pnlContact.SuspendLayout();
+        flowActions.SuspendLayout();
         pnlNav.SuspendLayout();
         SuspendLayout();
         // 
@@ -78,7 +78,6 @@ partial class LandingForm
         content.Controls.Add(flowAmenities);
         content.Controls.Add(lblReviewTitle);
         content.Controls.Add(flowReviews);
-        content.Controls.Add(flowActions);
         content.Controls.Add(lblContactTitle);
         content.Controls.Add(pnlContact);
         content.Dock = DockStyle.Fill;
@@ -226,57 +225,17 @@ partial class LandingForm
         flowReviews.Size = new Size(0, 0);
         flowReviews.TabIndex = 6;
         // 
-        // flowActions
-        // 
-        flowActions.Controls.Add(btnWriteReview);
-        flowActions.Controls.Add(btnSendConcern);
-        flowActions.Location = new Point(24, 474);
-        flowActions.Margin = new Padding(24, 0, 0, 0);
-        flowActions.Name = "flowActions";
-        flowActions.Size = new Size(1040, 54);
-        flowActions.TabIndex = 7;
-        // 
-        // btnWriteReview
-        // 
-        btnWriteReview.BackColor = Color.FromArgb(34, 87, 56);
-        btnWriteReview.Cursor = Cursors.Hand;
-        btnWriteReview.FlatAppearance.BorderSize = 0;
-        btnWriteReview.FlatStyle = FlatStyle.Flat;
-        btnWriteReview.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        btnWriteReview.ForeColor = Color.White;
-        btnWriteReview.Location = new Point(3, 3);
-        btnWriteReview.Name = "btnWriteReview";
-        btnWriteReview.Size = new Size(170, 40);
-        btnWriteReview.TabIndex = 0;
-        btnWriteReview.Text = "✍ Write a Review";
-        btnWriteReview.UseVisualStyleBackColor = false;
-        // 
-        // btnSendConcern
-        // 
-        btnSendConcern.BackColor = Color.FromArgb(121, 85, 61);
-        btnSendConcern.Cursor = Cursors.Hand;
-        btnSendConcern.FlatAppearance.BorderSize = 0;
-        btnSendConcern.FlatStyle = FlatStyle.Flat;
-        btnSendConcern.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        btnSendConcern.ForeColor = Color.White;
-        btnSendConcern.Location = new Point(179, 3);
-        btnSendConcern.Name = "btnSendConcern";
-        btnSendConcern.Size = new Size(170, 40);
-        btnSendConcern.TabIndex = 1;
-        btnSendConcern.Text = "✉ Send a Concern";
-        btnSendConcern.UseVisualStyleBackColor = false;
-        // 
         // lblContactTitle
         // 
         lblContactTitle.AutoSize = true;
         lblContactTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
         lblContactTitle.ForeColor = Color.FromArgb(34, 87, 56);
-        lblContactTitle.Location = new Point(24, 546);
+        lblContactTitle.Location = new Point(24, 492);
         lblContactTitle.Margin = new Padding(24, 18, 0, 6);
         lblContactTitle.Name = "lblContactTitle";
-        lblContactTitle.Size = new Size(275, 32);
+        lblContactTitle.Size = new Size(137, 32);
         lblContactTitle.TabIndex = 8;
-        lblContactTitle.Text = "Contact & Resort Details";
+        lblContactTitle.Text = "Contact Us";
         // 
         // pnlContact
         // 
@@ -285,7 +244,7 @@ partial class LandingForm
         pnlContact.Controls.Add(lblPhone);
         pnlContact.Controls.Add(lblEmail);
         pnlContact.Controls.Add(lblHours);
-        pnlContact.Location = new Point(24, 584);
+        pnlContact.Location = new Point(24, 530);
         pnlContact.Margin = new Padding(24, 0, 0, 30);
         pnlContact.Name = "pnlContact";
         pnlContact.Size = new Size(1040, 150);
@@ -338,6 +297,46 @@ partial class LandingForm
         lblHours.Size = new Size(48, 20);
         lblHours.TabIndex = 3;
         lblHours.Text = "Hours";
+        // 
+        // flowActions
+        // 
+        flowActions.Controls.Add(btnWriteReview);
+        flowActions.Controls.Add(btnSendConcern);
+        flowActions.Location = new Point(24, 474);
+        flowActions.Margin = new Padding(24, 0, 0, 0);
+        flowActions.Name = "flowActions";
+        flowActions.Size = new Size(1040, 54);
+        flowActions.TabIndex = 7;
+        // 
+        // btnWriteReview
+        // 
+        btnWriteReview.BackColor = Color.FromArgb(34, 87, 56);
+        btnWriteReview.Cursor = Cursors.Hand;
+        btnWriteReview.FlatAppearance.BorderSize = 0;
+        btnWriteReview.FlatStyle = FlatStyle.Flat;
+        btnWriteReview.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnWriteReview.ForeColor = Color.White;
+        btnWriteReview.Location = new Point(3, 3);
+        btnWriteReview.Name = "btnWriteReview";
+        btnWriteReview.Size = new Size(170, 40);
+        btnWriteReview.TabIndex = 0;
+        btnWriteReview.Text = "✍ Write a Review";
+        btnWriteReview.UseVisualStyleBackColor = false;
+        // 
+        // btnSendConcern
+        // 
+        btnSendConcern.BackColor = Color.FromArgb(121, 85, 61);
+        btnSendConcern.Cursor = Cursors.Hand;
+        btnSendConcern.FlatAppearance.BorderSize = 0;
+        btnSendConcern.FlatStyle = FlatStyle.Flat;
+        btnSendConcern.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnSendConcern.ForeColor = Color.White;
+        btnSendConcern.Location = new Point(179, 3);
+        btnSendConcern.Name = "btnSendConcern";
+        btnSendConcern.Size = new Size(170, 40);
+        btnSendConcern.TabIndex = 1;
+        btnSendConcern.Text = "✉ Send a Concern";
+        btnSendConcern.UseVisualStyleBackColor = false;
         // 
         // pnlNav
         // 
@@ -395,9 +394,9 @@ partial class LandingForm
         content.PerformLayout();
         pnlHero.ResumeLayout(false);
         pnlHero.PerformLayout();
-        flowActions.ResumeLayout(false);
         pnlContact.ResumeLayout(false);
         pnlContact.PerformLayout();
+        flowActions.ResumeLayout(false);
         pnlNav.ResumeLayout(false);
         pnlNav.PerformLayout();
         ResumeLayout(false);
