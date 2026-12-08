@@ -80,12 +80,8 @@ public partial class LandingForm : Form
 
     void OpenDeals()
     {
-        if (CustomerAuthService.Current == null)
-        {
-            Theme.Info("Please log in or create a customer account to see our deals.", "Login required");
-            if (!EnsureCustomer()) return;
-        }
         using var f = new DealsForm(); f.ShowDialog(this);
+        UpdateCustomerButton();   // the customer may have logged in while booking
     }
 
     void OpenAdmin()

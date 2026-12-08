@@ -18,6 +18,17 @@ public partial class PaymentForm : Form
         lblBookingId.Text = $"Booking ID: {b.BookingCode}";
         lblAmount.Text = $"Amount to pay: {Theme.Money(b.Total)}";
         lblOnlineBookingAmount.Text = $"Amount: {Theme.Money(b.Total)}";
+
+        // scroll bar on the right so every field (and the buttons) can be reached
+        pnlChoose.AutoScroll = true;
+        pnlOnline.AutoScroll = true;
+        pnlOnline.AutoScrollMinSize = new Size(0, 610);
+
+        // button to switch the mode of payment (GCash <-> Cash)
+        var btnChange = Theme.Btn("? Change payment method", Theme.Brown, Color.White, 200, 34, (s, e) => ShowChoosePanel());
+        btnChange.Location = new Point(280, 20);
+        pnlOnline.Controls.Add(btnChange);
+
         ConfigureInputValidation();
         LoadGcashDetails();
         WireEvents();
