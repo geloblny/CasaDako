@@ -104,7 +104,7 @@ public partial class LandingForm : Form
         {
             var info = db.Info.All().FirstOrDefault() ?? new ResortInfo();
             lblHeroName.Text = info.Name; lblHeroLoc.Text = "📍 " + info.Location;
-            pnlHero.BackgroundImage = Theme.LoadImage(string.IsNullOrWhiteSpace(info.HeroImagePath) ? @"Resources\hero.png" : info.HeroImagePath);
+            pnlHero.BackgroundImage = ImageStorage.Load(info.HeroImageId) ?? Theme.LoadImage(string.IsNullOrWhiteSpace(info.HeroImagePath) ? @"Resources\hero.png" : info.HeroImagePath);
             pnlHero.BackgroundImageLayout = ImageLayout.Stretch;
             lblAbout.Text = info.Description;
             lblAddress.Text = "📍  " + info.Address; lblPhone.Text = "📞  " + info.Phone; lblEmail.Text = "✉  " + info.Email; lblHours.Text = "🕒  " + info.Hours;

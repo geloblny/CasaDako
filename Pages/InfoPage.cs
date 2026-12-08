@@ -54,10 +54,34 @@ public partial class InfoPage : UserControl
     {
         if (txtDesc.Text.Trim() == "" || txtLoc.Text.Trim() == "") { Theme.Error("Description and location are required."); return; }
         info.Description = txtDesc.Text.Trim(); info.Location = txtLoc.Text.Trim(); info.Address = txtAddr.Text.Trim();
-        info.Phone = txtPhone.Text.Trim(); info.Email = txtEmail.Text.Trim(); info.Hours = txtHours.Text.Trim(); info.HeroImagePath = txtImg.Text.Trim();
+        info.Phone = txtPhone.Text.Trim(); info.Email = txtEmail.Text.Trim(); info.Hours = txtHours.Text.Trim();
+        try
+        {
+            string heroPath = ResolveImagePath(txtImg.Text.Trim());
+            if (!string.IsNullOrWhiteSpace(heroPath) && File.Exists(heroPath))
+            {
+                info.HeroImageId = ImageStorage.Store(heroPath);
+                info.HeroImagePath = "";
+            }
+            else if (string.IsNullOrWhiteSpace(txtImg.Text)) info.HeroImagePath = "";
+            else if (info.HeroImageId == ObjectId.Empty) info.HeroImagePath = txtImg.Text.Trim();
+        }
+        catch (Exception ex) { Theme.Error("Could not store the hero image: " + ex.Message); return; }
         info.GcashNumber = txtGcash.Text.Trim(); info.GcashName = txtGcashName.Text.Trim();
         if (info.Id == ObjectId.Empty) db.Info.Insert(info); else db.Info.Update(info);
         Theme.Info("Resort information saved.");
+    }
+
+    static string ResolveImagePath(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return null;
+        if (File.Exists(path)) return path;
+        if (!Path.IsPathRooted(path))
+        {
+            var candidate = Path.Combine(AppContext.BaseDirectory, path);
+            if (File.Exists(candidate)) return candidate;
+        }
+        return null;
     }
 
     void LoadAmenities()

@@ -149,6 +149,7 @@ public class ResortInfo : Entity
     public string Address { get; set; } = "";
     public string Hours { get; set; } = "";
     public string HeroImagePath { get; set; } = "";
+    public ObjectId HeroImageId { get; set; }
     public string GcashNumber { get; set; } = "";
     public string GcashName { get; set; } = "";
 }
