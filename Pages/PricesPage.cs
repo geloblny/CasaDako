@@ -54,12 +54,12 @@ public partial class PricesPage : UserControl
             ("Name", a.Name, false), ("Category", a.Category, false), ("Description", a.Description, true), ("Details (capacity / duration)", a.Details, false),
             ("Price (PHP)", a.Price.ToString("0.##"), false), ("Max guests per unit (0 = no limit)", a.Capacity.ToString(), false),
             ("Price mode: PerPerson (entrance fee) / PerUnit / PerNight", a.PriceMode, false), ("Max units available (0 = unlimited)", a.MaxUnits.ToString(), false),
-            ("Image path (optional)", a.ImagePath, false), ("Is an add-on? (yes/no)", a.IsAddOn ? "yes" : "no", false),
+            ("Image file path (optional; stored in database)", a.ImagePath, false), ("Is an add-on? (yes/no)", a.IsAddOn ? "yes" : "no", false),
             ("Booking type: Both / Day Tour / Overnight", a.BookingType, false),
             //updated view room upload
             ("Amenities in this room (separate with commas)", a.Amenities, true),
-            ("Image path 2 (optional)", a.Image2, false),
-            ("Image path 3 (optional)", a.Image3, false));
+            ("Image file path 2 (optional; stored in database)", a.Image2, false),
+            ("Image file path 3 (optional; stored in database)", a.Image3, false));
         if (v == null) return false;
         if (v[0] == "" || v[1] == "") { Theme.Error("Name and category are required."); return false; }
         if (!decimal.TryParse(v[4], out decimal price) || price < 0) { Theme.Error("Price must be a valid number."); return false; }
@@ -69,10 +69,45 @@ public partial class PricesPage : UserControl
         var type = new[] { "Both", "Day Tour", "Overnight" }.FirstOrDefault(m => m.Equals(v[10], StringComparison.OrdinalIgnoreCase));
         if (type == null) { Theme.Error("Booking type must be Both, Day Tour or Overnight."); return false; }
         a.Name = v[0]; a.Category = v[1]; a.Description = v[2]; a.Details = v[3]; a.Price = price; a.Capacity = cap; a.PriceMode = mode;
-        a.MaxUnits = max; a.ImagePath = v[8]; a.IsAddOn = v[9].ToLower().StartsWith("y"); a.BookingType = type;
+        a.MaxUnits = max; a.IsAddOn = v[9].ToLower().StartsWith("y"); a.BookingType = type;
         a.Amenities = v[11];
-        a.Image2 = v[12]; a.Image3 = v[13]; //updated view room upload
+        try
+        {
+            StoreImageIfProvided(v[8], a.ImageId1, out var imageId1, out var imagePath1);
+            StoreImageIfProvided(v[12], a.ImageId2, out var imageId2, out var imagePath2);
+            StoreImageIfProvided(v[13], a.ImageId3, out var imageId3, out var imagePath3);
+            a.ImageId1 = imageId1; a.ImagePath = imagePath1;
+            a.ImageId2 = imageId2; a.Image2 = imagePath2;
+            a.ImageId3 = imageId3; a.Image3 = imagePath3;
+        }
+        catch (Exception ex) { Theme.Error("Could not store the image: " + ex.Message); return false; }
         return true;
+    }
+
+    static void StoreImageIfProvided(string path, ObjectId existingId, out ObjectId id, out string legacyPath)
+    {
+        id = existingId; legacyPath = "";
+        if (string.IsNullOrWhiteSpace(path)) return;
+        string filePath = ResolveImagePath(path);
+        if (filePath == null) throw new FileNotFoundException("Image file was not found", path);
+        id = ImageStorage.Store(filePath);
+    }
+
+    static string ResolveImagePath(string path)
+    {
+        var candidates = new List<string> { path };
+        if (!Path.IsPathRooted(path))
+        {
+            candidates.Add(Path.Combine(Environment.CurrentDirectory, path));
+            candidates.Add(Path.Combine(AppContext.BaseDirectory, path));
+            var dir = new DirectoryInfo(AppContext.BaseDirectory);
+            for (int i = 0; i < 4 && dir.Parent != null; i++)
+            {
+                dir = dir.Parent;
+                candidates.Add(Path.Combine(dir.FullName, path));
+            }
+        }
+        return candidates.FirstOrDefault(File.Exists);
     }
 
     bool EditDeal(Deal d, bool isNew)

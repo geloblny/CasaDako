@@ -41,6 +41,9 @@ public class Accommodation : Entity
     public string ImagePath { get; set; } = "";
     public string Image2 { get; set; } = "";
     public string Image3 { get; set; } = "";
+    public ObjectId ImageId1 { get; set; }
+    public ObjectId ImageId2 { get; set; }
+    public ObjectId ImageId3 { get; set; }
     public bool IsActive { get; set; } = true;
     public bool IsAddOn { get; set; }
     public int SortOrder { get; set; }

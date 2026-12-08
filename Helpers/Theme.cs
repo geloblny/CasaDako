@@ -1,6 +1,7 @@
 using System.Data;
 using System.Drawing.Drawing2D;
 using CasaDako.Models;
+using CasaDako.Database;
 
 namespace CasaDako.Helpers;
 
@@ -91,6 +92,7 @@ public static class Theme
     /// <summary>Photo from ImagePath, or Resources\Photos\&lt;Name without spaces/symbols&gt;.jpg/.png. Null if none.</summary>
     public static Image FindPhoto(Accommodation a)
     {
+        var stored = ImageStorage.Load(a.ImageId1); if (stored != null) return stored;
         var img = LoadImage(a.ImagePath); if (img != null) return img;
         string key = new string(a.Name.Where(char.IsLetterOrDigit).ToArray());
         foreach (var ext in new[] { ".jpg", ".jpeg", ".png" })
@@ -120,7 +122,12 @@ public static class Theme
     }
 
     /// <summary>Up to 3 room photos: [0] = ImagePath (or name-based file), [1] = Image2, [2] = Image3. Null where missing.</summary>
-    public static Image[] Photos(Accommodation a) => new[] { FindPhoto(a), LoadImage(a.Image2), LoadImage(a.Image3) };
+    public static Image[] Photos(Accommodation a) => new[]
+    {
+        ImageStorage.Load(a.ImageId1) ?? FindPhoto(a),
+        ImageStorage.Load(a.ImageId2) ?? LoadImage(a.Image2),
+        ImageStorage.Load(a.ImageId3) ?? LoadImage(a.Image3)
+    };
 
     /// <summary>Scales and center-crops an image so it completely fills w x h (no bars, no stretching).</summary>
     public static Image Cover(Image src, int w, int h)
