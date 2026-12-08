@@ -61,6 +61,11 @@ public partial class PricesPage : UserControl
             ("Image file path 2 (optional; stored in database)", a.Image2, false),
             ("Image file path 3 (optional; stored in database)", a.Image3, false));
         if (v == null) return false;
+        if (Theme.Confirm("Choose accommodation photos from your computer now?"))
+        {
+            var selectedImages = Theme.PickImages();
+            if (selectedImages.Length > 0) { v[8] = selectedImages[0]; if (selectedImages.Length > 1) v[12] = selectedImages[1]; if (selectedImages.Length > 2) v[13] = selectedImages[2]; }
+        }
         if (v[0] == "" || v[1] == "") { Theme.Error("Name and category are required."); return false; }
         if (!decimal.TryParse(v[4], out decimal price) || price < 0) { Theme.Error("Price must be a valid number."); return false; }
         if (!int.TryParse(v[5], out int cap) || cap < 0 || !int.TryParse(v[7], out int max) || max < 0) { Theme.Error("Guests and max units must be whole numbers (0 or more)."); return false; }

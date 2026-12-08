@@ -121,6 +121,12 @@ public static class Theme
         catch { return d.FileName; }
     }
 
+    public static string[] PickImages()
+    {
+        using var d = new OpenFileDialog { Title = "Choose accommodation photos (up to 3)", Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp", Multiselect = true };
+        return d.ShowDialog() == DialogResult.OK ? d.FileNames.Take(3).ToArray() : Array.Empty<string>();
+    }
+
     /// <summary>Up to 3 room photos: [0] = ImagePath (or name-based file), [1] = Image2, [2] = Image3. Null where missing.</summary>
     public static Image[] Photos(Accommodation a) => new[]
     {

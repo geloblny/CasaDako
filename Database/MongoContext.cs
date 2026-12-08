@@ -113,5 +113,30 @@ public sealed class MongoContext
             r.Col.UpdateMany(Builders<T>.Filter.Exists("CreatedAt", false), Builders<T>.Update.Set(x => x.CreatedAt, DateTime.UtcNow));
         Backfill(Admins); Backfill(Customers); Backfill(Accommodations); Backfill(Deals); Backfill(Bookings);
         Backfill(Amenities); Backfill(Reviews); Backfill(Concerns); Backfill(Info);
+        MigrateAccommodationImages();
+    }
+
+    static void MigrateAccommodationImages()
+    {
+        foreach (var a in Instance.Accommodations.All())
+        {
+            bool changed = false;
+            if (a.ImageId1 == ObjectId.Empty && TryStore(a.ImagePath, out var id1)) { a.ImageId1 = id1; a.ImagePath = ""; changed = true; }
+            if (a.ImageId2 == ObjectId.Empty && TryStore(a.Image2, out var id2)) { a.ImageId2 = id2; a.Image2 = ""; changed = true; }
+            if (a.ImageId3 == ObjectId.Empty && TryStore(a.Image3, out var id3)) { a.ImageId3 = id3; a.Image3 = ""; changed = true; }
+            if (changed) Instance.Accommodations.Update(a);
+        }
+    }
+
+    static bool TryStore(string path, out ObjectId id)
+    {
+        id = ObjectId.Empty;
+        if (string.IsNullOrWhiteSpace(path)) return false;
+        var candidates = new List<string> { path, Path.Combine(AppContext.BaseDirectory, path) };
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        for (int i = 0; i < 4 && dir.Parent != null; i++) { dir = dir.Parent; candidates.Add(Path.Combine(dir.FullName, path)); }
+        var file = candidates.FirstOrDefault(File.Exists);
+        if (file == null) return false;
+        try { id = ImageStorage.Store(file); return true; } catch { return false; }
     }
 }
