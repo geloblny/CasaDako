@@ -42,7 +42,7 @@ partial class ConcernsPage
         this.Controls.Add(this.lblPageTitle);
         // gridConcerns
         this.gridConcerns.Name = "gridConcerns";
-        this.gridConcerns.Location = new System.Drawing.Point(20, 64);
+        this.gridConcerns.Location = new System.Drawing.Point(20, 94);
         this.gridConcerns.Size = new System.Drawing.Size(1030, 440);
         this.gridConcerns.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
         this.Controls.Add(this.gridConcerns);
@@ -57,7 +57,7 @@ partial class ConcernsPage
         this.btnPendingC.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
         this.btnPendingC.Cursor = System.Windows.Forms.Cursors.Hand;
         this.btnPendingC.UseVisualStyleBackColor = false;
-        this.btnPendingC.Location = new System.Drawing.Point(20, 516);
+        this.btnPendingC.Location = new System.Drawing.Point(20, 546);
         this.Controls.Add(this.btnPendingC);
         // btnProgress
         this.btnProgress.Name = "btnProgress";
@@ -70,7 +70,7 @@ partial class ConcernsPage
         this.btnProgress.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
         this.btnProgress.Cursor = System.Windows.Forms.Cursors.Hand;
         this.btnProgress.UseVisualStyleBackColor = false;
-        this.btnProgress.Location = new System.Drawing.Point(140, 516);
+        this.btnProgress.Location = new System.Drawing.Point(140, 546);
         this.Controls.Add(this.btnProgress);
         // btnResolved
         this.btnResolved.Name = "btnResolved";
@@ -83,7 +83,7 @@ partial class ConcernsPage
         this.btnResolved.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
         this.btnResolved.Cursor = System.Windows.Forms.Cursors.Hand;
         this.btnResolved.UseVisualStyleBackColor = false;
-        this.btnResolved.Location = new System.Drawing.Point(270, 516);
+        this.btnResolved.Location = new System.Drawing.Point(270, 546);
         this.Controls.Add(this.btnResolved);
         // btnView
         this.btnView.Name = "btnView";
@@ -96,7 +96,7 @@ partial class ConcernsPage
         this.btnView.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
         this.btnView.Cursor = System.Windows.Forms.Cursors.Hand;
         this.btnView.UseVisualStyleBackColor = false;
-        this.btnView.Location = new System.Drawing.Point(390, 516);
+        this.btnView.Location = new System.Drawing.Point(390, 546);
         this.Controls.Add(this.btnView);
         // btnRespond
         this.btnRespond.Name = "btnRespond";
@@ -109,7 +109,7 @@ partial class ConcernsPage
         this.btnRespond.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
         this.btnRespond.Cursor = System.Windows.Forms.Cursors.Hand;
         this.btnRespond.UseVisualStyleBackColor = false;
-        this.btnRespond.Location = new System.Drawing.Point(540, 516);
+        this.btnRespond.Location = new System.Drawing.Point(540, 546);
         this.Controls.Add(this.btnRespond);
         // btnDelC
         this.btnDelC.Name = "btnDelC";
@@ -122,7 +122,7 @@ partial class ConcernsPage
         this.btnDelC.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
         this.btnDelC.Cursor = System.Windows.Forms.Cursors.Hand;
         this.btnDelC.UseVisualStyleBackColor = false;
-        this.btnDelC.Location = new System.Drawing.Point(660, 516);
+        this.btnDelC.Location = new System.Drawing.Point(660, 546);
         this.Controls.Add(this.btnDelC);
         // self
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;

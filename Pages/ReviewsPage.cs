@@ -10,6 +10,9 @@ public partial class ReviewsPage : UserControl
 {
     readonly MongoContext db = MongoContext.Instance;
     readonly Button btnAddReview;
+    readonly ComboBox cmbVisibility = new() { DropDownStyle = ComboBoxStyle.DropDownList };
+    readonly ComboBox cmbRating = new() { DropDownStyle = ComboBoxStyle.DropDownList };
+    readonly TextBox txtSearch = Theme.Txt(600, 58, 260);
 
     public ReviewsPage()
     {
@@ -17,6 +20,10 @@ public partial class ReviewsPage : UserControl
         btnAddReview = Theme.Btn("Add Review", Theme.Forest, Color.White, 150, 36);
         btnAddReview.SetBounds(360, 526, 150, 36);
         Controls.Add(btnAddReview);
+        cmbVisibility.Items.AddRange(new object[] { "All reviews", "Visible", "Hidden" }); cmbVisibility.SelectedIndex = 0; cmbVisibility.SetBounds(875, 58, 140, 27);
+        cmbRating.Items.AddRange(new object[] { "All ratings", "5 stars", "4 stars", "3 stars", "2 stars", "1 star" }); cmbRating.SelectedIndex = 0; cmbRating.SetBounds(440, 58, 120, 27);
+        txtSearch.PlaceholderText = "Search reviewer or comment..."; Controls.Add(txtSearch); Controls.Add(cmbVisibility); Controls.Add(cmbRating);
+        cmbVisibility.SelectedIndexChanged += (s, e) => LoadReviews(); cmbRating.SelectedIndexChanged += (s, e) => LoadReviews(); txtSearch.TextChanged += (s, e) => LoadReviews();
         Theme.StyleGrid(gridReviews); Theme.Round(btnHide, 10); Theme.Round(btnDelR, 10);
         btnAddReview.Click += (s, e) => AddReview();
         btnHide.Click += (s, e) => { var r = Sel(); if (r != null) { r.IsVisible = !r.IsVisible; db.Reviews.Update(r); LoadReviews(); } };
@@ -58,6 +65,11 @@ public partial class ReviewsPage : UserControl
         lblOverall.Text = $"Overall rating: ⭐ {(visible.Count == 0 ? 0 : visible.Average(r => r.Rating)):0.0} / 5   ({visible.Count} visible of {all.Count} reviews)";
         var t = new DataTable();
         foreach (var c in new[] { "Id", "Customer", "Rating", "Comment", "Date", "Visible" }) t.Columns.Add(c);
+        string q = txtSearch.Text.Trim().ToLowerInvariant();
+        if (cmbVisibility.Text == "Visible") all = all.Where(r => r.IsVisible).ToList();
+        if (cmbVisibility.Text == "Hidden") all = all.Where(r => !r.IsVisible).ToList();
+        if (cmbRating.SelectedIndex > 0) all = all.Where(r => r.Rating == 6 - cmbRating.SelectedIndex).ToList();
+        if (q != "") all = all.Where(r => $"{r.CustomerName} {r.Comment}".ToLowerInvariant().Contains(q)).ToList();
         foreach (var r in all) t.Rows.Add(r.Id.ToString(), r.IsAnonymous ? r.CustomerName + " (anonymous)" : r.CustomerName, new string('★', Math.Clamp(r.Rating, 0, 5)), r.Comment, r.CreatedAt.ToLocalTime().ToString("d"), r.IsVisible ? "Yes" : "Hidden");
         Theme.Bind(gridReviews, t);
     }

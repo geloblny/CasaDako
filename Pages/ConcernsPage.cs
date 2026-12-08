@@ -9,11 +9,16 @@ namespace CasaDako.Pages;
 public partial class ConcernsPage : UserControl
 {
     readonly MongoContext db = MongoContext.Instance;
+    readonly ComboBox cmbStatus = new() { DropDownStyle = ComboBoxStyle.DropDownList };
+    readonly TextBox txtSearch = Theme.Txt(440, 28, 300);
 
     public ConcernsPage()
     {
         InitializeComponent();
         Theme.StyleGrid(gridConcerns);
+        cmbStatus.Items.AddRange(new object[] { "All statuses", "Pending", "In Progress", "Resolved" }); cmbStatus.SelectedIndex = 0; cmbStatus.SetBounds(20, 56, 180, 27);
+        txtSearch.PlaceholderText = "Search customer, email, subject..."; txtSearch.SetBounds(215, 56, 300, 27);
+        Controls.Add(cmbStatus); Controls.Add(txtSearch); cmbStatus.SelectedIndexChanged += (s, e) => LoadConcerns(); txtSearch.TextChanged += (s, e) => LoadConcerns();
         foreach (var b in new[] { btnPendingC, btnProgress, btnResolved, btnView, btnRespond, btnDelC }) Theme.Round(b, 10);
         btnPendingC.Click += (s, e) => SetStatus("Pending");
         btnProgress.Click += (s, e) => SetStatus("In Progress");
@@ -34,8 +39,11 @@ public partial class ConcernsPage : UserControl
     {
         var t = new DataTable();
         foreach (var c in new[] { "Id", "Customer", "Email", "Contact", "Subject", "Message", "Date", "Status", "Response" }) t.Columns.Add(c);
+        string q = txtSearch.Text.Trim().ToLowerInvariant(), status = cmbStatus.Text;
         foreach (var x in db.Concerns.All().OrderByDescending(q => q.CreatedAt))
         {
+            if (status != "All statuses" && x.Status != status) continue;
+            if (q != "" && !$"{x.CustomerName} {x.Email} {x.Subject} {x.Message}".ToLowerInvariant().Contains(q)) continue;
             string msg = x.Message ?? ""; if (msg.Length > 60) msg = msg.Substring(0, 60) + "…";
             t.Rows.Add(x.Id.ToString(), x.CustomerName, x.Email, x.Phone, x.Subject, msg, x.CreatedAt.ToLocalTime().ToString("g"), x.Status, x.AdminResponse);
         }

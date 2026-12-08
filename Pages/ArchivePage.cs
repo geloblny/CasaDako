@@ -12,11 +12,16 @@ public partial class ArchivePage : UserControl
     readonly TextBox txtSearch = Theme.Txt(400, 60, 300);
     readonly Label lblCount = Theme.Lbl("", 9.5f, FontStyle.Italic, Theme.Brown, 790, 64);
     readonly System.Windows.Forms.Timer debounce = new() { Interval = 300 };
+    readonly Button btnDeleteCustomer = Theme.Btn("Delete customer", Color.Firebrick, Color.White, 140, 36);
+    readonly Button btnResetCustomer = Theme.Btn("Reset password", Theme.Brown, Color.White, 150, 36);
 
     public ArchivePage()
     {
         InitializeComponent();
         Theme.StyleGrid(gridArchive); Theme.Round(btnRestore, 10);
+        Theme.Round(btnDeleteCustomer, 10); Theme.Round(btnResetCustomer, 10);
+        btnDeleteCustomer.SetBounds(215, 612, 140, 36); btnResetCustomer.SetBounds(370, 612, 150, 36);
+        Controls.Add(btnDeleteCustomer); Controls.Add(btnResetCustomer);
         cmbTable.Items.AddRange(new object[] { "All", "Accommodations", "Deals", "Amenities", "Customers", "Bookings", "Reviews", "Concerns" });
         cmbTable.SelectedIndex = 0;
 
@@ -29,10 +34,32 @@ public partial class ArchivePage : UserControl
         cmbTable.SelectedIndexChanged += (s, e) => LoadTable();
         chkDeletedOnly.CheckedChanged += (s, e) => LoadTable();
         btnRestore.Click += (s, e) => Restore();
+        btnDeleteCustomer.Click += (s, e) => DeleteCustomer();
+        btnResetCustomer.Click += (s, e) => ResetCustomer();
         debounce.Tick += (s, e) => { debounce.Stop(); LoadTable(); };           // wait until the user stops typing
         txtSearch.TextChanged += (s, e) => { debounce.Stop(); debounce.Start(); };
         Disposed += (s, e) => debounce.Dispose();
         LoadTable();
+    }
+
+    Customer SelectedCustomer()
+    {
+        if (gridArchive.CurrentRow == null || gridArchive.CurrentRow.Cells["Type"].Value?.ToString() != "Customers") { Theme.Error("Select a customer record first."); return null; }
+        return db.Customers.Get(ObjectId.Parse(Theme.SelectedId(gridArchive)));
+    }
+
+    void DeleteCustomer()
+    {
+        var c = SelectedCustomer();
+        if (c != null && Theme.Confirm($"Delete customer '{c.FullName}'? Their record can be restored from history.")) { db.Customers.Delete(c.Id); LoadTable(); }
+    }
+
+    void ResetCustomer()
+    {
+        var c = SelectedCustomer();
+        if (c == null) return;
+        if (!Theme.Confirm($"Reset {c.FullName}'s password to customer123?")) return;
+        c.PasswordHash = BCrypt.Net.BCrypt.HashPassword("customer123"); db.Customers.Update(c); Theme.Info("Customer password reset to customer123.");
     }
 
     void LoadTable()
