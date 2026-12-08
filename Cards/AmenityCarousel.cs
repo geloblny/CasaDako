@@ -1,6 +1,7 @@
 ﻿using System.Drawing.Drawing2D;
 using CasaDako.Helpers;
 using CasaDako.Models;
+using CasaDako.Database;
 
 namespace CasaDako.Cards;
 
@@ -27,14 +28,14 @@ public class AmenityCarousel : Control
     public void SetItems(IEnumerable<Amenity> items)
     {
         var list = items.ToList();
-        string sig = string.Join("|", list.Select(a => a.Id + a.Name + a.Icon + a.ImagePath));
+        string sig = string.Join("|", list.Select(a => a.Id + a.Name + a.Icon + a.ImagePath + a.ImageId));
         if (sig == signature) return;
         signature = sig;
         foreach (var t in tiles) t.img?.Dispose();
         tiles.Clear();
         foreach (var a in list)
         {
-            var src = Theme.LoadImage(a.ImagePath);
+            var src = ImageStorage.Load(a.ImageId) ?? Theme.LoadImage(a.ImagePath);
             Image tile = src != null ? Theme.Cover(src, TileW, TileH) : Theme.Placeholder(string.IsNullOrWhiteSpace(a.Icon) ? "✔" : a.Icon, TileW, TileH);
             src?.Dispose();
             tiles.Add((tile, a.Name));
