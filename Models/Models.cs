@@ -20,6 +20,7 @@ public class Admin : Entity
 
 public class Customer : Entity
 {
+    public string PasswordHash { get; set; } = "";
     public string FullName { get; set; } = "";
     public string Email { get; set; } = "";
     public string Phone { get; set; } = "";
@@ -108,6 +109,7 @@ public class Booking : Entity
 
 public class Amenity : Entity
 {
+    public string ImagePath { get; set; } = "";
     public string Name { get; set; } = "";
     public string Icon { get; set; } = "✔";
     public bool IsActive { get; set; } = true;

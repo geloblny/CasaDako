@@ -28,8 +28,10 @@ public partial class InfoPage : UserControl
 
         btnBrowse.Click += (s, e) => { using var d = new OpenFileDialog { Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp" }; if (d.ShowDialog() == DialogResult.OK) txtImg.Text = d.FileName; };
         btnSaveInfo.Click += (s, e) => SaveInfo();
-        btnAddAmen.Click += (s, e) => { var v = Theme.Prompt("Add Amenity", ("Name", "", false), ("Icon (emoji)", "✔", false)); if (v != null && v[0] != "") { db.Amenities.Insert(new Amenity { Name = v[0], Icon = v[1] == "" ? "✔" : v[1] }); LoadAmenities(); } };
-        btnEditAmen.Click += (s, e) => { var a = Sel(); if (a == null) return; var v = Theme.Prompt("Edit Amenity", ("Name", a.Name, false), ("Icon (emoji)", a.Icon, false)); if (v != null && v[0] != "") { a.Name = v[0]; a.Icon = v[1]; db.Amenities.Update(a); LoadAmenities(); } };
+        //btnAddAmen.Click += (s, e) => { var v = Theme.Prompt("Add Amenity", ("Name", "", false), ("Icon (emoji)", "✔", false)); if (v != null && v[0] != "") { db.Amenities.Insert(new Amenity { Name = v[0], Icon = v[1] == "" ? "✔" : v[1] }); LoadAmenities(); } };
+        //btnEditAmen.Click += (s, e) => { var a = Sel(); if (a == null) return; var v = Theme.Prompt("Edit Amenity", ("Name", a.Name, false), ("Icon (emoji)", a.Icon, false)); if (v != null && v[0] != "") { a.Name = v[0]; a.Icon = v[1]; db.Amenities.Update(a); LoadAmenities(); } };
+        btnAddAmen.Click += (s, e) => { var v = Theme.Prompt("Add Amenity", ("Name", "", false), ("Icon (emoji)", "✔", false), ("Image path (optional)", "", false)); if (v != null && v[0] != "") { db.Amenities.Insert(new Amenity { Name = v[0], Icon = v[1] == "" ? "✔" : v[1], ImagePath = v[2] }); LoadAmenities(); } };
+        btnEditAmen.Click += (s, e) => { var a = Sel(); if (a == null) return; var v = Theme.Prompt("Edit Amenity", ("Name", a.Name, false), ("Icon (emoji)", a.Icon, false), ("Image path (optional)", a.ImagePath, false)); if (v != null && v[0] != "") { a.Name = v[0]; a.Icon = v[1]; a.ImagePath = v[2]; db.Amenities.Update(a); LoadAmenities(); } };
         btnDelAmen.Click += (s, e) => { var a = Sel(); if (a != null && Theme.Confirm("Delete this amenity?")) { db.Amenities.Delete(a.Id); LoadAmenities(); } };
         btnToggleAmen.Click += (s, e) => { var a = Sel(); if (a != null) { a.IsActive = !a.IsActive; db.Amenities.Update(a); LoadAmenities(); } };
         LoadAmenities();
@@ -61,8 +63,10 @@ public partial class InfoPage : UserControl
     void LoadAmenities()
     {
         var t = new DataTable();
-        foreach (var c in new[] { "Id", "Icon", "Amenity", "Active" }) t.Columns.Add(c);
-        foreach (var a in db.Amenities.All()) t.Rows.Add(a.Id.ToString(), a.Icon, a.Name, a.IsActive ? "Yes" : "No");
+        //foreach (var c in new[] { "Id", "Icon", "Amenity", "Active" }) t.Columns.Add(c);
+        //foreach (var a in db.Amenities.All()) t.Rows.Add(a.Id.ToString(), a.Icon, a.Name, a.IsActive ? "Yes" : "No");
+        foreach (var c in new[] { "Id", "Icon", "Amenity", "Photo", "Active" }) t.Columns.Add(c);
+        foreach (var a in db.Amenities.All()) t.Rows.Add(a.Id.ToString(), a.Icon, a.Name, string.IsNullOrEmpty(a.ImagePath) ? "No" : "Yes", a.IsActive ? "Yes" : "No");
         Theme.Bind(gridAmen, t);
     }
 

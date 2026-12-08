@@ -12,6 +12,7 @@ namespace CasaDako.Forms;
 public partial class BookingForm : Form
 {
     readonly MongoContext db = MongoContext.Instance;
+
     readonly List<Accommodation> allStays, addons;
     List<Accommodation> visibleStays = new();
     readonly List<(Accommodation a, int qty)> selected = new();
@@ -34,7 +35,6 @@ public partial class BookingForm : Form
         Theme.StyleGrid(gridSel);
         BuildGallery();
         foreach (var b in new[] { btnAdd, btnRemove, btnSubmit, btnCancel }) Theme.Round(b, 10);
-        //gridSel.CellClick += (s, e) => { if (e.RowIndex >= 0 && e.RowIndex < selected.Count) ShowRoom(selected[e.RowIndex].a); };
         dtIn.MinDate = DateTime.Today; dtOut.MinDate = DateTime.Today;
         numGuests.Minimum = 1; numGuests.Maximum = 200; numGuests.Value = 1;
         numAccQty.Minimum = 1; numAccQty.Maximum = 50; numAccQty.Value = 1;
@@ -46,10 +46,17 @@ public partial class BookingForm : Form
             if (!char.IsControl(e.KeyChar) && txtPhone.SelectionStart == 0 && e.KeyChar != '9') e.Handled = true;
         };
 
+        // logged-in customer: fill in their details (email is locked so the booking shows under "My bookings")
+        var cu = CasaDako.Services.CustomerAuthService.Current;
+        if (cu != null)
+        {
+            txtName.Text = cu.FullName; txtEmail.Text = cu.Email; txtEmail.ReadOnly = true;
+            txtPhone.Text = cu.Phone.StartsWith("+63") ? cu.Phone.Substring(3) : cu.Phone;
+        }
+
         allStays = db.Accommodations.Where(a => a.IsActive && !a.IsAddOn && a.PriceMode != "PerPerson").OrderBy(a => a.SortOrder).ToList();
         addons = db.Accommodations.Where(a => a.IsActive && a.IsAddOn).OrderBy(a => a.SortOrder).ToList();
         foreach (var ad in addons)
-
         {
             var row = new Panel { Width = 430, Height = 32 };
             row.Controls.Add(new Label { Text = $"{ad.Name} ({Theme.Money(ad.Price)})", AutoSize = true, Left = 6, Top = 7, Font = Theme.F(10) });
@@ -136,7 +143,6 @@ public partial class BookingForm : Form
         int idx = gridSel.CurrentRow?.Index ?? -1;
         if (idx < 0 || idx >= selected.Count) { Theme.Error("Select an accommodation in the list first."); return; }
         selected.RemoveAt(idx); RefreshSelection();
-
     }
 
     void RefreshSelection()
@@ -152,9 +158,7 @@ public partial class BookingForm : Form
         numGuests.Maximum = max;
         lblMax.Text = selected.Count == 0 ? "Add an accommodation first." : max >= 200 ? "No guest limit set." : $"Max guests: {max} (based on your selection)";
         Recalc();
-
     }
-
 
     // ---------- room photo gallery (lower-left) ----------
     void BuildGallery()
@@ -184,7 +188,6 @@ public partial class BookingForm : Form
         for (int i = 0; i < 3; i++) { viewBtns[i].Enabled = roomPics[i] != null; viewBtns[i].BackColor = roomPics[i] != null ? Theme.Forest : Theme.Sand; }
         int first = Array.FindIndex(roomPics, p => p != null);
         if (first >= 0) ShowView(first);
-        // placeholder line's size from 440, 150 to 440, 170:
         else pbRoom.Image = Theme.Placeholder(a == null ? "🏡" : Theme.CategoryIcon(a.Category), 440, 170);
     }
 
@@ -277,6 +280,4 @@ public partial class BookingForm : Form
     static string TimeText(string type) => type == BookingService.Over
     ? "2:00 PM check-in, 12:00 PM (noon) check-out"
     : "8:00 AM - 5:00 PM";
-
-
 }

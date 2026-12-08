@@ -2,20 +2,39 @@ using CasaDako.Cards;
 using CasaDako.Database;
 using CasaDako.Helpers;
 using CasaDako.Models;
+using CasaDako.Services;
 
 namespace CasaDako.Forms;
 
 public partial class LandingForm : Form
 {
     readonly MongoContext db = MongoContext.Instance; readonly System.Windows.Forms.Timer refreshTimer = new() { Interval = 300000 };   //300000 ms = 5 minutes
+    readonly AmenityCarousel carousel = new();
+    readonly Button btnCustomer = new();
 
     public LandingForm()
     {
         InitializeComponent();
-        foreach (var b in new[] {btnAdmin, btnHeroDeals, btnWriteReview, btnSendConcern }) Theme.Round(b, 10);
+        foreach (var b in new[] { btnAdmin, btnHeroDeals, btnWriteReview, btnSendConcern }) Theme.Round(b, 10);
         Theme.Round(pnlHero, 18); Theme.Round(pnlContact, 14);
-        btnAdmin.Click += (s, e) =>  OpenAdmin();
-        btnHeroDeals.Click += (s, e) => OpenDeals(); { content.AutoScrollPosition = new Point(btnHeroDeals.Right, 10); };
+
+        // customer login button (beside the admin button)
+        btnCustomer.SetBounds(btnAdmin.Left - btnAdmin.Width - 10, btnAdmin.Top, btnAdmin.Width, btnAdmin.Height);
+        btnCustomer.Anchor = btnAdmin.Anchor; btnCustomer.Font = btnAdmin.Font; btnCustomer.Cursor = Cursors.Hand;
+        btnCustomer.FlatStyle = FlatStyle.Flat; btnCustomer.FlatAppearance.BorderSize = 0;
+        btnCustomer.BackColor = Theme.Sand; btnCustomer.ForeColor = Theme.ForestDark; btnCustomer.UseVisualStyleBackColor = false;
+        pnlNav.Controls.Add(btnCustomer); Theme.Round(btnCustomer, 10);
+        btnCustomer.Click += (s, e) => OpenCustomer();
+        UpdateCustomerButton();
+
+        // amenities carousel replaces the old amenity cards
+        carousel.Width = 1000;
+        flowAmenities.Controls.Add(carousel);
+
+        btnAdmin.Click += (s, e) => OpenAdmin();
+        btnHeroDeals.Click += (s, e) => OpenDeals();
+        { content.AutoScrollPosition = new Point(btnHeroDeals.Right, 10); }
+        ;
         btnWriteReview.Click += (s, e) => WriteReview();
         btnSendConcern.Click += (s, e) => SendConcern();
         content.SizeChanged += (s, e) => FitWidth();
@@ -32,7 +51,42 @@ public partial class LandingForm : Form
         Reload();
     }
 
-    void OpenDeals() { using var f = new DealsForm(); f.ShowDialog(this); }
+    // ---------- customer account ----------
+    void UpdateCustomerButton()
+    {
+        var c = CustomerAuthService.Current;
+        string first = c == null ? "" : c.FullName.Split(' ')[0];
+        if (first.Length > 10) first = first.Substring(0, 10);
+        btnCustomer.Text = c == null ? "👤 Customer" : "👤 " + first;
+    }
+
+    /// <summary>Opens the register / log in window if nobody is logged in. Returns true when a customer is logged in.</summary>
+    bool EnsureCustomer()
+    {
+        if (CustomerAuthService.Current != null) return true;
+        using var auth = new CustomerAuthForm();
+        bool ok = auth.ShowDialog(this) == DialogResult.OK;
+        UpdateCustomerButton();
+        return ok && CustomerAuthService.Current != null;
+    }
+
+    void OpenCustomer()
+    {
+        if (!EnsureCustomer()) return;
+        using var portal = new CustomerPortalForm(CustomerAuthService.Current);
+        portal.ShowDialog(this);
+        UpdateCustomerButton();   // the customer may have logged out
+    }
+
+    void OpenDeals()
+    {
+        if (CustomerAuthService.Current == null)
+        {
+            Theme.Info("Please log in or create a customer account to see our deals.", "Login required");
+            if (!EnsureCustomer()) return;
+        }
+        using var f = new DealsForm(); f.ShowDialog(this);
+    }
 
     void OpenAdmin()
     {
@@ -55,9 +109,7 @@ public partial class LandingForm : Form
             lblAbout.Text = info.Description;
             lblAddress.Text = "📍  " + info.Address; lblPhone.Text = "📞  " + info.Phone; lblEmail.Text = "✉  " + info.Email; lblHours.Text = "🕒  " + info.Hours;
 
-            flowAmenities.Controls.Clear();
-            foreach (var a in db.Amenities.Where(x => x.IsActive))
-            { var c = new AmenityCard(); c.Bind(a); c.Margin = new Padding(0, 0, 14, 14); flowAmenities.Controls.Add(c); }
+            carousel.SetItems(db.Amenities.Where(x => x.IsActive));
 
             var reviews = db.Reviews.Where(r => r.IsVisible).OrderByDescending(r => r.CreatedAt).ToList();
             double avg = reviews.Count == 0 ? 0 : reviews.Average(r => r.Rating);
@@ -122,6 +174,7 @@ public partial class LandingForm : Form
         lblAbout.MaximumSize = new Size(w - 20, 0);
         flowAmenities.MaximumSize = new Size(w, 0);
         flowAmenities.Width = w;
+        carousel.Width = w;
         flowReviews.MaximumSize = new Size(w, 0);
         flowReviews.Width = w;
     }
