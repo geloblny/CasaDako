@@ -142,6 +142,11 @@ public partial class PaymentForm : Form
         base.OnFormClosing(e);
     }
 
+    private void InitializeComponent()
+    {
+
+    }
+
     void Finish(string message)
     {
         MessageBox.Show($"Thank you, {b.CustomerName}! Your booking request was received.\n\n{message}\n\nPlease keep your Booking ID when following up with the resort.",
