@@ -142,18 +142,6 @@ public partial class PaymentForm : Form
         base.OnFormClosing(e);
     }
 
-    private void InitializeComponent()
-    {
-        SuspendLayout();
-        // 
-        // PaymentForm
-        // 
-        ClientSize = new Size(284, 261);
-        Name = "PaymentForm";
-        ResumeLayout(false);
-
-    }
-
     void Finish(string message)
     {
         MessageBox.Show($"Thank you, {b.CustomerName}! Your booking request was received.\n\n{message}\n\nPlease keep your Booking ID when following up with the resort.",
