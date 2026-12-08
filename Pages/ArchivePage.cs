@@ -59,7 +59,7 @@ public partial class ArchivePage : UserControl
         var c = SelectedCustomer();
         if (c == null) return;
         if (!Theme.Confirm($"Reset {c.FullName}'s password to customer123?")) return;
-        c.PasswordHash = BCrypt.Net.BCrypt.HashPassword("customer123"); db.Customers.Update(c); Theme.Info("Customer password reset to customer123.");
+        c.PasswordHash = BCrypt.Net.BCrypt.HashPassword("customer123"); c.MustChangePassword = true; db.Customers.Update(c); Theme.Info("Customer password reset to customer123.");
     }
 
     void LoadTable()

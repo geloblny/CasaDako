@@ -28,18 +28,35 @@ public static class CustomerAuthService
             string hash = BCrypt.Net.BCrypt.HashPassword(password);
             if (c == null)
             {
-                c = new Customer { FullName = name, Email = email, Phone = phone, PasswordHash = hash };
+                c = new Customer { FullName = name, Email = email, Phone = phone, PasswordHash = hash, MustChangePassword = false };
                 db.Customers.Insert(c);
             }
             else   // this guest booked before without an account: attach the password to the same record so old bookings show up
             {
                 c.FullName = name; c.Phone = phone; c.PasswordHash = hash;
+                c.MustChangePassword = false;
                 db.Customers.Update(c);
             }
             Current = c;
             return null;
         }
         catch (Exception ex) { return "Could not create the account: " + ex.Message; }
+    }
+
+    public static string ChangePassword(Customer customer, string password, string confirm)
+    {
+        if (customer == null) return "No customer account is loaded.";
+        if (string.IsNullOrEmpty(password) || password.Length < 6 || password.Length > 72) return "Password must be between 6 and 72 characters.";
+        if (password != confirm) return "The two passwords do not match.";
+        try
+        {
+            customer.PasswordHash = BCrypt.Net.BCrypt.HashPassword(password);
+            customer.MustChangePassword = false;
+            MongoContext.Instance.Customers.Update(customer);
+            Current = customer;
+            return null;
+        }
+        catch (Exception ex) { return "Could not change your password: " + ex.Message; }
     }
 
     /// <summary>Returns an error message, or null when the login worked.</summary>

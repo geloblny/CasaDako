@@ -65,7 +65,27 @@ public partial class CustomerAuthForm : Form
         string error = CustomerAuthService.Login(email, lPass.Text);
         if (error != null) { lErr.Text = error; return; }
         LoggedIn = CustomerAuthService.Current;
+        if (LoggedIn.MustChangePassword && !ShowRequiredPasswordChange()) { CustomerAuthService.Logout(); LoggedIn = null; return; }
         DialogResult = DialogResult.OK;
+    }
+
+    bool ShowRequiredPasswordChange()
+    {
+        using var form = new Form { Text = "Change Password", StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog, ClientSize = new Size(440, 300), MaximizeBox = false, MinimizeBox = false, BackColor = Theme.Beige, Font = Theme.F(10) };
+        form.Controls.Add(Theme.Lbl("Change your password", 18, FontStyle.Bold, Theme.Forest, 30, 22));
+        form.Controls.Add(Theme.Lbl("For security, choose a new password before continuing.", 9.5f, FontStyle.Italic, Theme.Brown, 30, 62));
+        var pass = Theme.Txt(30, 112, 340); pass.UseSystemPasswordChar = true; pass.MaxLength = 72;
+        var confirm = Theme.Txt(30, 172, 340); confirm.UseSystemPasswordChar = true; confirm.MaxLength = 72;
+        form.Controls.Add(Theme.Lbl("New password *", 9.5f, FontStyle.Bold, Theme.Forest, 30, 90)); form.Controls.Add(pass);
+        form.Controls.Add(Theme.Lbl("Confirm password *", 9.5f, FontStyle.Bold, Theme.Forest, 30, 150)); form.Controls.Add(confirm);
+        var eye1 = Theme.Btn("👁", Theme.Sand, Theme.TextDark, 35, 27); eye1.SetBounds(375, 112, 35, 27);
+        var eye2 = Theme.Btn("👁", Theme.Sand, Theme.TextDark, 35, 27); eye2.SetBounds(375, 172, 35, 27);
+        WirePasswordEye(eye1, pass); WirePasswordEye(eye2, confirm); form.Controls.Add(eye1); form.Controls.Add(eye2);
+        var error = Theme.Lbl("", 9, FontStyle.Bold, Color.Firebrick, 30, 205); error.MaximumSize = new Size(380, 0); form.Controls.Add(error);
+        var save = Theme.Btn("Save new password", Theme.Forest, Color.White, 180, 40); save.SetBounds(230, 245, 180, 40); form.Controls.Add(save);
+        form.AcceptButton = save;
+        save.Click += (s, e) => { var message = CustomerAuthService.ChangePassword(LoggedIn, pass.Text, confirm.Text); if (message != null) error.Text = message; else { form.DialogResult = DialogResult.OK; form.Close(); } };
+        return form.ShowDialog(this) == DialogResult.OK;
     }
 
     void DoRegister()
