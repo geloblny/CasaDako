@@ -44,7 +44,15 @@ public partial class DealsForm : Form
                     else
                     {
                         var card = new AccommodationCard(); card.Bind(item); card.Margin = new Padding(8);
-                        card.BookClicked += (acc, qty) => { using var f = new BookingForm(acc, qty); f.ShowDialog(this); };
+                        card.BookClicked += (acc, qty) =>
+                        {
+                            if (CustomerAuthService.Current == null)
+                            {
+                                using var auth = new CustomerAuthForm();
+                                if (auth.ShowDialog(this) != DialogResult.OK) return;
+                            }
+                            using var f = new BookingForm(acc, qty); f.ShowDialog(this);
+                        };
                         row.Controls.Add(card);
                     }
                 }

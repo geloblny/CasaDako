@@ -54,18 +54,13 @@ public partial class PricesPage : UserControl
             ("Name", a.Name, false), ("Category", a.Category, false), ("Description", a.Description, true), ("Details (capacity / duration)", a.Details, false),
             ("Price (PHP)", a.Price.ToString("0.##"), false), ("Max guests per unit (0 = no limit)", a.Capacity.ToString(), false),
             ("Price mode: PerPerson (entrance fee) / PerUnit / PerNight", a.PriceMode, false), ("Max units available (0 = unlimited)", a.MaxUnits.ToString(), false),
-            ("Image file path (optional; stored in database)", a.ImagePath, false), ("Is an add-on? (yes/no)", a.IsAddOn ? "yes" : "no", false),
+            ("Image path (optional; stored in database)", a.ImagePath, false), ("Is an add-on? (yes/no)", a.IsAddOn ? "yes" : "no", false),
             ("Booking type: Both / Day Tour / Overnight", a.BookingType, false),
             //updated view room upload
             ("Amenities in this room (separate with commas)", a.Amenities, true),
-            ("Image file path 2 (optional; stored in database)", a.Image2, false),
-            ("Image file path 3 (optional; stored in database)", a.Image3, false));
+            ("Image path 2 (optional; stored in database)", a.Image2, false),
+            ("Image path 3 (optional; stored in database)", a.Image3, false));
         if (v == null) return false;
-        if (Theme.Confirm("Choose accommodation photos from your computer now?"))
-        {
-            var selectedImages = Theme.PickImages();
-            if (selectedImages.Length > 0) { v[8] = selectedImages[0]; if (selectedImages.Length > 1) v[12] = selectedImages[1]; if (selectedImages.Length > 2) v[13] = selectedImages[2]; }
-        }
         if (v[0] == "" || v[1] == "") { Theme.Error("Name and category are required."); return false; }
         if (!decimal.TryParse(v[4], out decimal price) || price < 0) { Theme.Error("Price must be a valid number."); return false; }
         if (!int.TryParse(v[5], out int cap) || cap < 0 || !int.TryParse(v[7], out int max) || max < 0) { Theme.Error("Guests and max units must be whole numbers (0 or more)."); return false; }
