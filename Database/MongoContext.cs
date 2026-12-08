@@ -113,7 +113,6 @@ public sealed class MongoContext
             r.Col.UpdateMany(Builders<T>.Filter.Exists("CreatedAt", false), Builders<T>.Update.Set(x => x.CreatedAt, DateTime.UtcNow));
         Backfill(Admins); Backfill(Customers); Backfill(Accommodations); Backfill(Deals); Backfill(Bookings);
         Backfill(Amenities); Backfill(Reviews); Backfill(Concerns); Backfill(Info);
-        MigrateAccommodationImages();
     }
 
     static void MigrateAccommodationImages()
