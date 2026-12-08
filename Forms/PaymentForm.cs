@@ -144,6 +144,13 @@ public partial class PaymentForm : Form
 
     private void InitializeComponent()
     {
+        SuspendLayout();
+        // 
+        // PaymentForm
+        // 
+        ClientSize = new Size(284, 261);
+        Name = "PaymentForm";
+        ResumeLayout(false);
 
     }
 
